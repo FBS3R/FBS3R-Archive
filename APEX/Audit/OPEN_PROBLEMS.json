@@ -1,0 +1,104 @@
+[
+ {
+  "id": "PXP-field",
+  "statement": "sum_n Tr(A_n+mu N)^k z^n = P_k(mu,z)/(1-z-z^2)^(k+1)",
+  "status": "PROVED for all k (APEX-PXP-9, kernel-checked): exponent k+1, deg_z <= dz(k), mu-degree <= k",
+  "next": "sharpness of dz(k) and periodic fields (numerical); parity rule PROVED (APEX-PXP-10)"
+ },
+ {
+  "id": "blockade-range-r",
+  "statement": "for range-r blockade chains the moment GFs have denominator (1-z-z^(r+1))^(m+1)",
+  "status": "CONJECTURE (r=2, 2m<=4)",
+  "next": "state = last r trajectories; generalise Good induction"
+ },
+ {
+  "id": "universal-automaton",
+  "statement": "for any nearest-neighbour constraint automaton with single-site flip dynamics, sum_n Tr A_n^k z^n has denominator det(I - z T_0)^(floor(k/2)+1), T_0 the transfer matrix of constant trajectories",
+  "status": "CONJECTURE (APEX-16 universality question)",
+  "next": "abstract the proof over a finite compatibility graph"
+ },
+ {
+  "id": "PXP-eighth",
+  "statement": "preprint eq. (8th) in Lean",
+  "status": "NUMERICAL_ONLY",
+  "next": "kernel evaluation of Tr A_n^8 for n<=10 is too slow via Matrix.trace; use the verified transfer g instead"
+ },
+ {
+  "id": "Millennium",
+  "statement": "Yang-Mills mass gap, Navier-Stokes regularity, Riemann hypothesis, Hodge, BSD, P vs NP",
+  "status": "OPEN; YM reduced exactly to BP0(n_N,varpi) along tuning + 3 named lemmas (YM_AUDIT §8); no gap claimed",
+  "next": "see NEXT_MISSIONS.md"
+ },
+ {
+  "id": "Collatz",
+  "statement": "Collatz conjecture",
+  "status": "OPEN; archive argument refuted (A1)",
+  "next": "see NEXT_MISSIONS.md"
+ },
+ {
+  "id": "MLC",
+  "statement": "local connectivity of the Mandelbrot set",
+  "status": "OPEN; archive argument refuted (A5)",
+  "next": "none in this round"
+ },
+ {
+  "id": "PXP-top-m5",
+  "statement": "|top coeff P_5| = 14560",
+  "status": "PROVED (APEX-PXP-8: coeff_{3m-2}P_m=(-1)^{m-1}#chains, kernel-checked; 14560 reproduced)",
+  "next": "closed form of the EGF (see PXP-top-EGF)"
+ },
+ {
+  "id": "GAUSS",
+  "statement": "weak convergence of empirical spectral measures to N(0,sigma_r^2)",
+  "status": "PARTIAL: all moments proved (Blockade.Gaussian); weak convergence (method of moments) pending formalization",
+  "next": "moment asymptotics from rationality + root lemma; method of moments"
+ },
+ {
+  "id": "DIAMOND",
+  "statement": "||E-V0||_diamond = 2[1-(1-l)p0]",
+  "status": "PROVED for the archive noise model (APEX QI-5: standard diamond distance = 2(1-(1-l)p0)); general CPTP library still absent",
+  "next": "general channels"
+ },
+ {
+  "id": "S3-sphere",
+  "statement": "-Delta_S3 Y_n = n(n+2) Y_n analytically",
+  "status": "PARTIAL: harmonics dense in C(S^3) and L^p (APEX-S3-3), dim (n+1)^2; holomorphic Beltrami/Maxwell fields (APEX-ARC-W087, frame model); L^2 orthogonality and Riemannian identification OPEN",
+  "next": "polar decomposition of the Laplacian"
+ },
+ {
+  "id": "YM-BP0",
+  "statement": "hexagon v7 Definition 62 BP(n,varpi) with varpi independent of n along the asymptotic-freedom tuning (BP0)",
+  "status": "OPEN",
+  "next": "prove BP0 for 4D SU(N) Wilson action; then Lemma 63 transfer, Cor. 65, Thm 66 non-dyadic"
+ },
+ {
+  "id": "PXP-top-EGF",
+  "statement": "sum #chains_m s^m/m! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)-sinh(s/2)sin(s/2))",
+  "status": "CONJECTURE (checked to m=12)",
+  "next": "bijective/transfer-matrix proof of the chain EGF"
+ },
+ {
+  "id": "LAMBDA-principle",
+  "statement": "a selection principle fixing q* without observed Lambda/H0/Omega_Lambda/292 or fitted coefficients",
+  "status": "OPEN; 11 mechanisms audited, none selects (Cosmology_Provenance); COS-3 no-go shift theorems",
+  "next": "derive breaking term from a microscopic model"
+ },
+ {
+  "id": "QG-nonpert",
+  "statement": "non-perturbative existence/positivity of the QG model (not mere absence of extra free poles)",
+  "status": "OPEN; BRST Q^2=0 iff closure (QG-1), sharp threshold spectral bounds (SPC-5/6)",
+  "next": "OS positivity for an interacting regularisation"
+ },
+ {
+  "id": "FIB-universality",
+  "statement": "Fibonacci anyon braid image is dense in SU(2) (Freedman-Larsen-Wang)",
+  "status": "PARTIAL: infinitude of linear and projective image kernel-checked (APEX-ANY-3); density OPEN in Lean",
+  "next": "closed-subgroup classification of SU(2)/SO(3)"
+ },
+ {
+  "id": "AKLT-gap",
+  "statement": "spin-1 AKLT chain: ground space exactly 4-dimensional and uniform spectral gap",
+  "status": "PARTIAL: frustration-free, MPS ground states, dim >= 4 (APEX-AKLT-3)",
+  "next": "intersection property of bond kernels; Knabe/martingale gap bound"
+ }
+]
