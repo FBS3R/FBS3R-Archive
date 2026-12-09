@@ -1,0 +1,154 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor}
+\usepackage{hyperref,xurl}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!40!black,citecolor=blue!45!black,
+  pdfauthor={Andrei Preece and Boris Batenin},
+  pdftitle={Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances}}
+\newtheorem{theorem}{Theorem}[section]
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Sharp curvature intervals for the principal-branch\\ FLRW distance-sum rule with uncertain leg distances}
+\author{Andrei Preece and Boris Batenin\\[-1pt]
+\small AI-assisted mathematical research}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed total distance in the Friedmann--Lema\^itre--Robertson--Walker (FLRW) distance-sum rule, which curvature values are compatible with interval bounds on the two leg distances? On the branch with nonnegative signed cosines, we characterize exactly when squaring the distance-sum rule preserves the original equation. The admissibility conditions clip the rectangle of squared leg distances to a strip. We prove that the curvature values on the resulting set fill a closed interval and give explicit formulas for both endpoints. The maximum occurs at one of two componentwise extreme points. The minimum reaches $-1/S$, where $S$ is the squared total distance, precisely when the two squared legs can sum to $S$. We also give a quantitative gap above this floor when it is excluded. Rational input bounds and rational $S$ admit rational witnesses for both extrema.
+\end{abstract}
+
+\section{Distance-sum rule and branch selection}
+The FLRW distance-sum rule relates the transverse comoving distances of two successive segments to the distance across both segments. R\"as\"anen, Bolejko and Finoguenov used this relation to test FLRW geometry and infer spatial curvature \cite{rasanen}. Applications include strong-lensing time delays combined with supernova distances \cite{collett} and distance calibration with simulated gravitational-wave standard sirens \cite{gw}. Here the input consists of deterministic bounds on the two legs and a fixed total distance. In the terminology of interval analysis \cite{interval}, we seek the exact range of the inverse curvature map over all admissible inputs. We use $\kappa=-k$ relative to the curvature sign convention in \cite{rasanen}. Let the squared positive leg distances be $A,B>0$, total distance $c>0$, and $S=c^2$. The nonnegative signed-cosine branch is described by
+\begin{equation}\label{branch}
+c=\sqrt{A(1+\kappa B)}+\sqrt{B(1+\kappa A)},
+\end{equation}
+with real nonnegative square roots. The sign branch is an assumption on the geometric configuration; it is not automatically determined by three positive measured distances. In particular, we do not assert this sum form for an arbitrary signed closed-universe configuration.
+
+\begin{theorem}[Exact branch equivalence]\label{thm:branch}
+For positive $A,B,c$, the nonnegative-root relation (\ref{branch}) holds if and only if
+\begin{align}
+S+A-B&\ge0,\qquad S+B-A\ge0,\label{signs}\\
+S^2-2(A+B)S+(A-B)^2&=4SAB\kappa.\label{poly}
+\end{align}
+Consequently the principal branch is admissible precisely for $|A-B|\le S$ when curvature is not otherwise restricted, and its unique curvature coefficient is
+\begin{equation}\label{curvature}
+K(A,B;S)=\frac{1}{S}\left(\frac{(S-A-B)^2}{4AB}-1\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write the nonnegative radicals as $p,q$. They satisfy $p+q=c$ and $p^2-q^2=A-B$. Therefore
+\[
+p=\frac{S+A-B}{2c},\qquad q=\frac{S+B-A}{2c}.
+\]
+Nonnegativity yields (\ref{signs}); squaring either expression yields (\ref{poly}). Conversely, define $p,q$ by these rational expressions under (\ref{signs})--(\ref{poly}). They are nonnegative, sum to $c$, and squaring them gives exactly $p^2=A(1+\kappa B)$ and $q^2=B(1+\kappa A)$. Thus the radicands are nonnegative and (\ref{branch}) follows. Solving (\ref{poly}) gives (\ref{curvature}).
+\end{proof}
+For example, leg lengths $2,1$ and total length $1$ give $A=4,B=1,S=1$ and $\kappa=0$ from the polynomial, but $S+B-A=-2<0$. The flat principal-branch total is $3$, not $1$. Thus an implementation based only on the squared formula can accept an inadmissible branch.
+
+\section{Sharp one-leg uncertainty}
+For fixed positive $S,B$, expand (\ref{curvature}) as
+\begin{equation}\label{oneleg}
+K(A,B;S)=\frac{A+(S-B)^2/A-2(S+B)}{4SB}.
+\end{equation}
+Intersect the measured positive closed interval for $A$ with $[B-S,B+S]$. If nonempty, write the resulting positive interval as $[L,U]$ with $L>0$. Put $h=|S-B|$ and $g(t)=t+h^2/t$ for $t>0$. The difference identity
+\[
+xy[g(y)-g(x)]=(y-x)(xy-h^2)
+\]
+shows strict decrease below $h$ and strict increase above it; equivalently, $g(t)-2h=(t-h)^2/t\ge0$. The exact minimum of $K$ occurs at $\max(L,\min(U,h))$, and its maximum is the greater of the values at $L,U$. These statements include $h=0$ and degenerate intervals.
+
+For $S=4,B=1,A\in[2,4]$, all inputs are admissible and the minimum is $-1/4$ at $A=3$, whereas the endpoint values are $-7/32$ and $-15/64$. Endpoint-only propagation misses the attainable interior minimum. This rational example is a demonstration of the mathematics, not an observed distance triple.
+
+\section{Joint uncertainty: the full attainable interval}
+Let the two squared legs vary independently in closed positive intervals $[l_A,u_A]$ and $[l_B,u_B]$ with $0<l_A\le u_A$, $0<l_B\le u_B$. The admissible set is the convex polygon (possibly a segment or point)
+\begin{equation}\label{domain}
+\mathcal F=[l_A,u_A]\times[l_B,u_B]\ \cap\ \{|A-B|\le S\}.
+\end{equation}
+For fixed $S>0$, define two points
+\begin{align*}
+L&=(\max(l_A,l_B-S),\ \max(l_B,l_A-S)),\\
+U&=(\min(u_A,u_B+S),\ \min(u_B,u_A+S)).
+\end{align*}
+\begin{theorem}[Clipped feasibility and sharp joint extrema]\label{thm:joint}
+The set $\mathcal F$ is nonempty if and only if $l_A\le u_B+S$ and $l_B\le u_A+S$. When nonempty, its curvature image is precisely the closed interval $[\kappa_{\min},\kappa_{\max}]$, where
+\begin{align}
+\kappa_{\max}&=\max\{K(L;S),K(U;S)\},\label{jointmax}\\
+\kappa_{\min}&=\begin{cases}
+K(L;S),&L_A+L_B\ge S,\\
+K(U;S),&U_A+U_B\le S,\\
+-1/S,&L_A+L_B<S<U_A+U_B.
+\end{cases}\label{jointmin}
+\end{align}
+The cases agree when both apply. In the last case, any point of $\mathcal F$ on $A+B=S$ attains the floor. If $S$ and the interval bounds are rational, all extrema admit rational squared-leg witnesses and rational curvature values.
+\end{theorem}
+\begin{proof}
+Necessity of the feasibility conditions follows directly from (\ref{domain}). Conversely the stated conditions put both coordinates of $L$ in their respective intervals. Each coordinate is at most the other plus $S$: for instance both $l_A$ and $l_B-S$ are at most $L_B+S$ by the definition of $L_B$. Thus $L\in\mathcal F$. The same argument with upper bounds gives $U\in\mathcal F$. Every feasible point is componentwise between $L$ and $U$, since each original bound and the strip bounds are necessary. Therefore $L,U$ are the least and greatest feasible points in the componentwise order.
+
+Direct differentiation of (\ref{curvature}) gives
+\begin{align}
+\partial_A K&=\frac{(A+B-S)(S+A-B)}{4SB A^2},\label{deriva}\\
+\partial_B K&=\frac{(A+B-S)(S+B-A)}{4SA B^2}.\label{derivb}
+\end{align}
+On $\mathcal F$ the factors $S+A-B,S+B-A$ are nonnegative, so both partial derivatives are nonpositive when $A+B\le S$ and nonnegative when $A+B\ge S$. Consider an arbitrary feasible point $P$. If its coordinate sum is at most $S$, the segment from $L$ to $P$ lies in the convex subregion with sum at most $S$, and is componentwise nondecreasing. Along it curvature is nonincreasing, hence $K(P;S)\le K(L;S)$. If the sum of $P$ is at least $S$, the segment from $P$ to $U$ is componentwise nondecreasing in the upper half-region, and $K(P;S)\le K(U;S)$. This proves (\ref{jointmax}) with actual attaining points.
+
+If the whole feasible region is above the line $A+B=S$, the segment from $L$ to each point proves $K(P;S)\ge K(L;S)$; if below the line, use the segment to $U$. Otherwise the segment $L\to U$ intersects the line. Formula (\ref{curvature}) implies $K\ge -1/S$ everywhere and equality exactly on that line, proving (\ref{jointmin}). Compactness, convexity and continuity imply that the image contains every intermediate value. For rational inputs, $L,U$ are rational. When a line crossing is needed, its interpolation parameter is $(S-L_A-L_B)/(U_A+U_B-L_A-L_B)$, a rational number in $(0,1)$; the resulting witness is rational. The expression (\ref{curvature}) then gives rational extrema.
+\end{proof}
+
+\begin{theorem}[Exact attainability of the floor]\label{thm:floor}
+For positive closed leg boxes, there is a feasible pair with $\kappa=-1/S$ if and only if $l_A+l_B\le S\le u_A+u_B$. A witness is
+\[
+ A=\max(l_A,S-u_B),\qquad B=S-A.
+\]
+\end{theorem}
+\begin{proof}
+The necessity follows from equality in (\ref{curvature}). Under the two inequalities, $A\le u_A$ and $A\le S-l_B$, whereas $A\ge l_A$ and $A\ge S-u_B$. Thus $A,B$ are in their positive boxes and $A+B=S$. Positive legs summing to $S$ satisfy $|A-B|< S$. Theorem~\ref{thm:branch} provides admissibility, and (\ref{curvature}) gives the floor.
+\end{proof}
+The clipping in Theorem~\ref{thm:joint} removes any corners that violate the branch conditions. To illustrate the endpoint formulas, take $S=4$, $A\in[2,4]$, $B\in[1,2]$. This gives $L=(2,1)$, $U=(4,2)$, $\kappa_{\min}=-1/4$ at $(2,2)$ and $\kappa_{\max}=-7/32$ at $(2,1)$. 
+
+\subsection{Quantitative separation from the floor}
+\begin{theorem}[Uniform gap and sharp below-line minimum]\label{thm:gap}
+For any feasible point in a positive closed box, let
+\[
+ \delta=\max(0,l_A+l_B-S,S-u_A-u_B).
+\]
+Then
+\[
+ \kappa\ge -1/S+\frac{\delta^2}{4S u_Au_B}.
+\]
+If $\delta>0$ the floor is uniformly excluded. If $u_A+u_B\le S$, the bound is sharp and attained at $(u_A,u_B)$.
+\end{theorem}
+\begin{proof}
+The curvature formula gives $4AB(1+S\kappa)=(S-A-B)^2$. The box implies $|S-A-B|\ge\delta$, while $AB\le u_Au_B$ and $1+S\kappa\ge0$. Therefore $\delta^2\le4u_Au_B(1+S\kappa)$, proving the bound. If $u_A+u_B\le S$, the upper corner satisfies the branch signs because $|u_A-u_B|<u_A+u_B\le S$, and both inequalities become equalities.
+\end{proof}
+For example, $S=4$ and both squared legs in $[1,3/2]$ give $\delta=1$ and the sharp minimum $-2/9$, strictly above $-1/4$.
+
+\subsection{Derivative-free ordered-path proof}
+The joint extremum theorem admits an algebraic proof of its monotonicity step. Set $T=A+B$, $D=A-B$ and write $K=(S^2-2ST+D^2)/(S(T^2-D^2))$. Along a diagonal increment at fixed $D$, for $S\le T_1\le T_2$ and $|D|\le S$, direct expansion yields
+\begin{align*}
+&S(K_2-K_1)(T_1^2-D^2)(T_2^2-D^2)\\
+&=(T_2-T_1)\bigl\{(S^2-D^2)(T_1+T_2-2S)\\
+&\hspace{35mm}+2S(T_1-S)(T_2-S)\bigr\}\ge0.
+\end{align*}
+For $T_1\le T_2\le S$, the expression $1+SK=(S-T)^2/(T^2-D^2)$ is nonincreasing because its nonnegative numerator decreases and its positive denominator increases. Given two componentwise ordered feasible points in the same half-region, first increase both legs by the smaller coordinate increment, then increase the remaining leg. The diagonal preserves $D$, the intermediate point stays between the endpoints, and the final axis segment stays in the convex feasible half-region. On an axis segment the one-leg formula applies: above the sum line the smaller moving leg is at least $|S-B|$ (or $|S-A|$), by the branch and sum inequalities; below the line the larger moving leg is at most that value. Thus the needed ordered-pair monotonicity follows without differentiating.
+
+\section{Consistency tests and limitations}
+For fixed $A,B>0$, $K$ as a function of the admissible total $S$ is strictly increasing: for $T>S\ge |A-B|$,
+\[
+K(A,B;T)-K(A,B;S)=\frac{(T-S)(ST-(A-B)^2)}{4ABST}>0.
+\]
+When a leg varies instead, the factors in \eqref{deriva} and \eqref{derivb} determine where the direction of monotonicity changes.
+
+For independently variable, admissible distance triples, each of the intervals above is an exact image of its uncertainty set. A common curvature value exists in the algebraic model if and only if their intervals intersect. For actual observations the distances may be shared or correlated, and a common FLRW expansion history can impose additional constraints. The separate interval intersection then gives at most a necessary test, not a sufficient physical reconstruction. The derivation assumes a specified sign branch and distance calibration, with no astrophysical likelihood or uncertainties in lens mass modelling. It supplies neither a measurement of $\Omega_K$ nor a test result on real cosmological data.
+
+\section{Scope of formal verification}
+The \href{https://github.com/FBS3R/FBS3R-Research-Archive/blob/14dd99849c27cb9fb765f7955822527a14a122be/APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md}{public proof index} records the Lean checks for this work. For rational inputs, the checked statements cover the branch equivalence with nonnegative rational witnesses, monotonicity in the total distance, and the sharp one-leg inequalities. Four further statements concern joint uncertainty: the scaled floor and its equality condition, attainment of the floor in a box, the quantitative gap, and the sharp minimum below the line $A+B=S$. These checks use Lean~4.36.0. The full interval image over the reals in Theorem~\ref{thm:joint}, including attainment of every intermediate value, is established by the analytic proof above. The corresponding Lean formalization is partial.
+
+\paragraph{AI assistance.}
+AI tools assisted with the mathematical investigation, formalization, and preparation of the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{rasanen} S. R\"as\"anen, K. Bolejko and A. Finoguenov, ``New test of the Friedmann--Lema\^itre--Robertson--Walker metric using the distance sum rule,'' \emph{Physical Review Letters} \textbf{115}, 101301 (2015). \href{https://doi.org/10.1103/PhysRevLett.115.101301}{doi:10.1103/PhysRevLett.115.101301}.
+\bibitem{collett} T. Collett, F. Montanari and S. R\"as\"anen, ``Model-independent determination of $H_0$ and $\Omega_{K0}$ from strong lensing and type Ia supernovae,'' \emph{Physical Review Letters} \textbf{123}, 231101 (2019). \href{https://doi.org/10.1103/PhysRevLett.123.231101}{doi:10.1103/PhysRevLett.123.231101}.
+\bibitem{gw} Y.-J. Wang, J.-Z. Qi, B. Wang, J.-F. Zhang, J.-L. Cui and X. Zhang, ``Cosmological model-independent measurement of cosmic curvature using distance sum rule with the help of gravitational waves,'' \emph{Monthly Notices of the Royal Astronomical Society} \textbf{516}, 5187--5195 (2022). \href{https://doi.org/10.1093/mnras/stac2556}{doi:10.1093/mnras/stac2556}.
+\bibitem{interval} R. E. Moore, R. B. Kearfott and M. J. Cloud, \emph{Introduction to Interval Analysis}, Society for Industrial and Applied Mathematics, Philadelphia (2009). \href{https://doi.org/10.1137/1.9780898717716}{doi:10.1137/1.9780898717716}.
+\end{thebibliography}
+\end{document}
