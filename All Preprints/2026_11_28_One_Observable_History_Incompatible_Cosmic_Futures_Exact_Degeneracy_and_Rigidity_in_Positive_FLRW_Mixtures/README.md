@@ -1,15 +1,13 @@
-# FB(S³)R–APEX Ω²
+# One Observable History, Incompatible Cosmic Futures: Exact Degeneracy and Rigidity in Positive FLRW Mixtures
 
-Новая исследовательская рукопись (английский, REVTeX), не финальная публикация. Четыре основных теоремы и дополнительные аналитические следствия. Главное отличие от C5 предыдущего исследования: уже ускоряющийся фон, конечные производные и расстояния, вакуумный вес от 0 до 0.7, условная фантомная ветвь и строгая обратная теорема идентифицируемости.
+[Read the paper (PDF)](https://github.com/FBS3R/FBS3R-Archive/blob/main/All%20Preprints/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures.pdf) · [LaTeX source](https://github.com/FBS3R/FBS3R-Archive/blob/main/All%20Preprints/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures.tex)
 
-## Воспроизведение
+## Abstract
 
-- `python -m pip install sympy numpy matplotlib` (в отдельном venv при необходимости)
-- `python replay.py`: 8 символьных тождеств, 33768 рациональных проверок на 4221 модели, строгие оценки и контрпример для трёх отсчётов.
-- `python figure.py`: синтетический график (не наблюдательные данные).
-- `pdflatex Omega2.tex` дважды: нужен REVTeX 4.2.
-- `./acquire_sources.sh`: извлечь оригинальные Lean-файлы из закреплённой ревизии GitHub и проверить Git blob SHA. Этот скрипт в контейнере не выполнялся.
-- `FORMALIZATION.md`: точные этапы полной сертификации.
-- `EndpointCandidate.lean`: непроверенные ядра; никакого заявления о прохождении Lean.
+Can a finite record of cosmic expansion determine the fate of an accelerating universe? For any finite choice of expansion-rate derivatives and distance measurements, we construct synthetic data that are reproduced exactly by a continuous family of spatially flat FLRW models. The models share the same present acceleration, yet their vacuum energy fractions range continuously down to zero. If the mixture also allows a positive-density phantom component, the same data admit a universe that reaches a Big Rip in finite proper time.
 
-Рукопись не утверждает уникальность в мировой литературе, не определяет фактический состав Вселенной и не подтверждает фантомную микрофизику. Сохраняет авторов и аффилиацию предыдущей работы, требуется согласование обоими авторами. Репозитории не менялись.
+We also identify a case in which four measurements suffice. When all component exponents are nonnegative, four consecutive samples equally spaced in log scale factor uniquely identify a dust–vacuum expansion history, even when the number of components is unrestricted.
+
+## Research package
+
+The ZIP includes the manuscript, symbolic verification and figure-generation scripts, a verification log, checksums, and materials for Lean formalization. The Lean file is a candidate for formal verification. [Download the complete package (ZIP)](https://github.com/FBS3R/FBS3R-Archive/raw/refs/heads/main/All%20Preprints/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures.zip)
