@@ -1,0 +1,110 @@
+\documentclass[aps,prd,preprint,notitlepage,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{amsthm,graphicx,xcolor,hyperref,booktabs}
+\hypersetup{colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\title{One Observable History, Incompatible Cosmic Futures: Exact Degeneracy and Rigidity in Positive FLRW Mixtures}
+\author{Andrei Preece}
+\altaffiliation{ORCID: 0009-0004-5978-795X}
+\author{Boris Batenin}
+\altaffiliation{ORCID: 0009-0000-7027-8583}
+\affiliation{Independent Researchers, Berlin, Germany}
+\date{November 28, 2026}
+\begin{abstract}
+We extend the finite-observation nonidentifiability construction of the preceding FB(S$^3$)R cosmology manuscript to accelerating flat FLRW backgrounds. For arbitrary finite expansion jets and distance measurements we construct a common synthetic data vector, with fixed present acceleration, admitting a continuous range of normalized vacuum weights, including zero. If positive-density phantom fluids are permitted, the same data also admit finite-proper-time Big Rip solutions. The alternatives converge uniformly in relative expansion error over the entire past as the replacing exponent tends to zero. Conversely, a boundary moment certificate proves exact identifiability of a dust--vacuum background from four consecutive log-scale samples, without an order bound, when all exponents are nonnegative. These results distinguish existence of degeneracy, instability under measurement error, and exact rigidity of specific data. An explicit rational example and reproducible symbolic checks supplement the analytical proofs. The paper is a research draft; no observational fit, new Lean kernel certification, or priority claim is made.
+\end{abstract}
+\makeatletter
+\let\savedpreprintstyle\preprintsty@sw
+\let\preprintsty@sw\@secondoftwo
+\maketitle
+\let\preprintsty@sw\savedpreprintstyle
+\makeatother
+\raggedbottom
+\section{Setting and scope}
+Assume standard spatially flat FLRW dynamics with separately conserved, constant-equation-of-state positive-density fluids. Let $x=\log a$, $a=1$ now, $H_0>0$, and
+\begin{equation}
+F(x)=H(x)^2/H_0^2=\sum_i c_i e^{-n_i x},\quad c_i>0,\quad F(0)=1,
+\end{equation}
+where $n_i=3(1+w_i)$. Unless explicitly allowed otherwise, $n_i\ge0$. The vacuum fraction $v(F)$ is the sum of weights at $n=0$, not a unique separation into geometric $\Lambda$ and matter vacuum stress. The flat distance observable in units $c/H_0$ is $D(y)=\int_y^0 e^{-x}F(x)^{-1/2}\dd x$ for $y<0$. Here $c$ is light speed. The expansion jet observables are $F^{(r)}(x_j)$ for finitely many nonnegative integer orders at finitely many past $x_j\le0$. Include $F(0)$ and $F'(0)$ as measurements even if not requested; this fixes both $H_0$ and $q_0=-1-F'(0)/2$.
+
+The preceding manuscript \cite{previous} used an implicit-function argument for finite point and distance data, with an always-decelerating baseline. We extend it to acceleration, jets, an entire interval of vacuum weights, a past-uniform metric, and conditional phantom alternatives. The distinction between data ambiguity and exact uniqueness on specific fibers is crucial. Related observational degeneracies and future scenarios have a substantial history \cite{fate,maor}. We do not claim priority over that literature.
+\section{Exact degeneracy around an accelerating background}
+\begin{theorem}[Uniform family on a single observational fiber]\label{t:family}
+Fix any finite collection of past expansion jets and flat distance observations as above. There exist $v=7/10$, a finite set $n_i\in(2,4)$, a fixed $m>0$, positive baseline coefficients $b_i$, and $\delta>0$ such that for every $u\in[0,v]$ and $|\epsilon|<\delta$ there are positive $b_i(u,\epsilon)$ with
+\begin{equation}\label{eq:family}
+F_{u,\epsilon}(x)=m e^{-4x}+\sum_i b_i(u,\epsilon)e^{-n_i x}+v-u+u e^{-\epsilon x}
+\end{equation}
+sharing all prescribed observations exactly with $F_*=F_{0,0}$. Zero-weight terms are omitted. All models share $q_0<0$. For $\epsilon>0$ their normalized vacuum weight (and late-time limit of $F$) is $v-u$, spanning $[0,v]$; for $u=v$ there is no vacuum. For $\epsilon<0$ and $u>0$ the positive-density phantom term causes a Big Rip in finite proper time. The latter branch is outside the nonphantom class.
+\end{theorem}
+\begin{proof}
+Remove duplicated jet observations and replace ordered distances by differences over intervals with disjoint interiors. This is an invertible linear re-expression of the distance data. Let $N$ be the number of resulting scalar observations. At the initial background $G(x)=v+(1-v)e^{-4x}$, their derivatives in direction $h$ are the jet evaluations $h^{(r)}(x_j)$ and the interval functionals
+\begin{equation}
+-\tfrac12\int_I e^{-x}G(x)^{-3/2}h(x)\dd x.
+\end{equation}
+These functionals are independent on smooth functions on a compact interval containing the observations: first use smooth bumps supported inside each distance interval away from jet locations to isolate its coefficient, then localized polynomials times smooth cutoff functions to isolate each jet. Endpoints can be included by extending the interval slightly.
+
+Their values on $e^{-nx}$ are independent analytic functions of $n$ on $(2,4)$. Otherwise a nontrivial linear combination $L$ would annihilate all those exponentials. The function $L(e^{-nx})$ is entire (finite jets and compactly supported integrals); all its derivatives at $n=0$ would vanish, so $L$ would annihilate all polynomials. Polynomials are dense in $C^r$ on the compact interval, where $r$ is the largest jet order: approximate the $r$th derivative uniformly by polynomials and integrate $r$ times, matching initial lower derivatives. Since $L$ is continuous in this norm, it would vanish on smooth functions, a contradiction.
+
+Consequently the evaluation vectors span $\R^N$, so select $N$ distinct $n_i\in(2,4)$ giving an invertible observation Jacobian. Insert small positive $b_i$ and set $m=1-v-\sum_i b_i>0$. The Jacobian with respect to $b_i$ remains invertible by continuity. The baseline $F_*$ has $-F_*'(0)<4(1-v)<2$, hence $q_0<0$.
+
+Define the observation map of $m e^{-4x}+\sum_i (b_i+d_i)e^{-n_ix}+v+u(e^{-\epsilon x}-1)$ minus its baseline value. On the compact observed interval it is smooth near $d=0$, $\epsilon=0$, for every $u\in[0,v]$, since the density remains positive. At $\epsilon=0$ it vanishes with the same invertible derivative in $d$ for all $u$. The parameterized implicit function theorem gives local smooth $d(u,\epsilon)$. Compactness of $[0,v]$ gives a common sufficiently small $\delta>0$; the local solutions can be chosen in a common uniqueness neighborhood of $d=0$ (equivalently use the uniform contraction from the fixed inverse Jacobian), and hence agree on overlaps. Shrinking $\delta$ preserves positivity of all $b_i+d_i$. The observation of $F(0)$ gives $m+\sum_i b_i(u,\epsilon)=1-v$, and the observation of $F'(0)$ fixes $q_0$. Dominant-exponent asymptotics prove the stated vacuum and phantom conclusions; the lifetime integral is given below.
+\end{proof}
+The result is existential in the observed vector, not a claim that an arbitrary actual data vector or an exact two-component $\Lambda$CDM model admits all alternatives. The number and exponents of compensating fluids are freely selectable; independent bounds on the fluid spectrum or perturbations can remove the degeneracy.
+\section{Instability, time and causal geometry}
+\begin{theorem}[Uniform past convergence and minimax ambiguity]\label{t:past}
+For the family in Theorem~\ref{t:family}, as $\epsilon\to0$,
+\begin{equation}
+\sup_{u\in[0,v]}\sup_{x\le0}\left|\frac{F_{u,\epsilon}(x)}{F_*(x)}-1\right|=O(|\epsilon|).
+\end{equation}
+The same relative convergence holds for $H$ and all positive past distances $D(y)$. No scalar estimator from the common finite observation vector has worst-case absolute error in the vacuum fraction below $v/2$ over the nonphantom family. The same lower bound holds for all-past expansion measurements with any nonzero uniform relative error tolerance, in the deterministic bounded-error model.
+\end{theorem}
+\begin{proof}
+Smoothness and compactness give $\sum_i |d_i|\le K|\epsilon|$ uniformly in $u$ for small $\epsilon$. Write $t=-x\ge0$ and use $F_*(-t)\ge m e^{4t}$. Since $n_i<4$, the coefficient correction divided by $F_*$ is bounded by $K|\epsilon|/m$. The replacing term is bounded by $v|\epsilon|t e^{|\epsilon|t}$, giving relative bound $v|\epsilon|/[em(4-|\epsilon|)]$. Square roots preserve uniform relative convergence near one. The distance integrands are positive and their ratios converge uniformly to one, so their integrals do as well, for all finite $y<0$. The two models with $u=0$ and $u=v$, $\epsilon>0$, have identical finite observations and vacuum fractions $v$ and zero. A common estimate has maximum error at least $v/2$. For all-past measurements choose $\epsilon$ small enough that the measured function $F_*$ is within the allowed relative error of both true models (using the reciprocal ratio if the tolerance is normalized by the true function). The same two-point argument applies.
+\end{proof}
+\begin{theorem}[Three future geometries and a singular lifetime limit]\label{t:fate}
+The expanding solutions in Theorem~\ref{t:family} with $u=v$ and $\epsilon$ respectively zero, positive, and negative have de Sitter asymptotics, accelerated power-law asymptotics, and a Big Rip. For fixed $0<u\le v$ and $\lambda=-\epsilon\downarrow0$ on the phantom branch, the remaining proper time $T$ satisfies
+\begin{equation}
+\lim_{\lambda\downarrow0}\lambda H_0 T=2\int_0^1\frac{\dd t}{\sqrt{u+(v-u)t^2}}.
+\end{equation}
+For $u=v$ the right side equals $2/\sqrt v$; for $0<u<v$ it equals $2\operatorname{arsinh}\sqrt{(v-u)/u}/\sqrt{v-u}$.
+\end{theorem}
+\begin{proof}
+Shrink $\delta$ below 1. With $u=v$, the leading term for positive $\epsilon$ gives $a(t)\sim C t^{2/\epsilon}$; zero gives $H\to H_0\sqrt v$. For $\epsilon=-\lambda<0$, $F\ge u e^{\lambda x}$, so $T=H_0^{-1}\int_0^\infty F^{-1/2}\dd x\le 2/(\lambda H_0\sqrt u)$. As $a\to\infty$, $H$ diverges, as does the scalar curvature $6(2H^2+\dot H)/c^2$. Rescale $y=\lambda x$. At each $y>0$ the positive-exponent fluid terms tend to zero (their coefficients remain bounded), leaving $v-u+u e^y$. The scaled integrand is dominated by $u^{-1/2}e^{-y/2}$, which is integrable. Dominated convergence and substitution $t=e^{-y/2}$ give the formula.
+\end{proof}
+In all three cases the future conformal interval is finite. With dominant exponent $\nu<2$, the physical event-horizon radius $R=c a\int_a^\infty [s^2H(s)]^{-1}\dd s$ satisfies $HR/c\to(1-\nu/2)^{-1}$ by bounding $H(s)$ above and below by arbitrarily close multiples of its leading power. Thus $R$ tends to a positive constant, diverges, or tends to zero for the de Sitter, power-law, or Big Rip alternatives, respectively. In the nonphantom class, acceleration today implies $q'(x)=-\operatorname{Var}(n)/2\le0$ and $H(x)\le H_0$ for $x\ge0$, yielding $c/H_0\le R(1)\le c/(-q_0 H_0)$. No contradiction exists between horizon existence and vacuum nonidentifiability.
+\section{A rational example}
+At four past samples $x_j=-j\log2$, $j=0,1,2,3$, take $z_i=4,8,16,32$, $b_i=3/40$, and $v=7/10$. Write $s=2^\epsilon$ and let $L_i$ be the Lagrange cardinal polynomials on the four nodes. Define
+\begin{equation}
+b_i(s,u)=\frac{3}{40}-u[L_i(s)-L_i(1)].
+\end{equation}
+For every $s\in[99/100,101/100]$ and $u\in[0,7/10]$ the common moments are
+\begin{equation}
+\sum_i b_i(s,u) z_i^j+v-u+us^j=\sum_i\tfrac{3}{40}z_i^j+v.
+\end{equation}
+These equal $(1,26/5,1027/10,28087/10)$. The identity follows from polynomial interpolation, including $j=0$, so the adjusted weights sum to $3/10$. Every denominator in $L_i$ has absolute value at least 768, and each numerator factor on the stipulated interval has absolute value below 32. Hence $|L_i'|\le4$ and $b_i(s,u)\ge47/1000>0$. Also $\log_2 s<1/2$, so the weighted mean exponent is less than $5(3/10)+(7/10)/2<2$, giving present acceleration in every example. These four-point examples do not claim equality of distances or jets; Theorem~\ref{t:family} establishes their simultaneous exact matching separately.
+\begin{figure}[htbp]
+\centering\includegraphics[width=.93\linewidth]{future.pdf}
+\caption{Synthetic four-sample-equivalent backgrounds. A slowly diluting component, residual constant, or phantom component produces different asymptotic expansion. The horizontal axis is log scale factor, not proper time. No observational data are plotted.}
+\end{figure}
+The replay checks eight symbolic identities and 33,768 rational positivity and moment assertions across 4,221 parameter pairs. The uniform coefficient and acceleration proofs do not depend on grid sampling.
+\section{The converse: moment rigidity without a model-order prior}
+\begin{theorem}[Endpoint certificate]\label{t:rigid}
+Suppose a nonphantom positive mixture has $p$ distinct nodes $z_i=2^{n_i}\ge1$, one of which is 1, with all weights positive. Then its $2p$ samples $M_j=F(-j\log2)$, $j=0,\ldots,2p-1$, determine it uniquely among all positive finite mixtures with nonnegative exponents, regardless of their order. If the reference support has no endpoint node, $2p+1$ samples suffice. The result also holds for positive measures with the relevant finite moments.
+\end{theorem}
+\begin{proof}
+For the endpoint case the polynomial $P(z)=(z-1)\prod_{z_i>1}(z-z_i)^2$ is nonnegative on $[1,\infty)$, has degree $2p-1$, and vanishes precisely on the reference support there. Equal moments give $\int P\dd\mu=0$ for any competing positive measure. Nonnegativity forces concentration on the same zero set. The first $p$ moments determine the weights by the invertible Vandermonde matrix, including positivity. For the no-endpoint case use the product of all squared factors, of degree $2p$. The argument works equally for arbitrary real exponents with positive nodes if the endpoint factor is replaced by its square, using one extra sample.
+\end{proof}
+For dust plus vacuum with weights $3/10,7/10$ and nodes $8,1$, the four-sample certificate is $P(z)=(z-1)(z-8)^2=z^3-17z^2+80z-64$. The first three samples alone do not suffice: the positive mixture on nodes $2,137/11$ with weights $1029/1150,121/1150$ shares $M_0,M_1,M_2$ exactly and has no constant term. This provides both a sharp counterexample and the fourth-sample rigidity in this example. Under noise the exact zero certificate is no longer a uniqueness proof; Theorem~\ref{t:past} also illustrates why endpoints are difficult to distinguish from nearby support without a positive gap. More explicitly, if $\left|\widehat M_j-M_j\right|\le\eta_j$ and $P=\sum p_j z^j$, then $\mu(\{P\ge\alpha\})\le(\sum p_j\widehat M_j+\sum |p_j|\eta_j)/\alpha$ for $\alpha>0$ by nonnegativity. The bound localizes mass away from the zeros but does not separate the endpoint from arbitrarily nearby exponents.
+\section{Interpretation and formal certification}
+The same inverse problem contains nonidentifiable fibers, rigid fibers, and unstable inverse maps. A universal claim that every finite dataset permits alternate cosmic fates is false. A universal claim that enough finite samples always settle the fate is also false without a spectral restriction. Exact statements here apply to homogeneous backgrounds; perturbation stability, phantom microphysics, CMB transfer functions, and actual data constraints require independent derivations.
+
+The pinned Lean foundation \cite{apex} contains the Prony finite-order reconstruction theorem \texttt{prony\_identifiable} and trace-free vacuum shift \texttt{TFEq\_vacuum\_shift}, not the new nonlinear theorem. The source paths and blob hashes are recorded in the supplement. The new endpoint argument requires a positive finite sum and Vandermonde invertibility; the parametric theorem additionally requires finite jets, polynomial density in $C^r$, compactness, and the implicit function theorem. The lifetime limit needs a dominated-convergence bridge. No new Lean executable was available and no repository changes were made. The supplement provides an exact arithmetic replay and a formalization specification. This work uses synthetic examples only and makes no empirical claim or verified claim of novelty. Author names and affiliation are carried over from the preceding manuscript; both authors must review and approve this draft before submission. AI assistance: GPT-6.2 assisted with mathematical derivation, literature screening, code, and writing under user direction.
+\begin{thebibliography}{9}
+\bibitem{previous} A. Preece and B. Batenin, \emph{The Observable Universe and Its Hidden Futures}, unpublished FB(S$^3$)R research draft (2026), results C4--C6, C13--C19.
+\bibitem{fate} \emph{The Fate of Dark Energy}, \href{https://arxiv.org/abs/astro-ph/0211544}{arXiv:astro-ph/0211544} (2002); Phys. Lett. B (2003).
+\bibitem{maor} I. Maor, R. Brustein, J. McMahon, and P. J. Steinhardt, Phys. Rev. D \textbf{65}, 123003 (2002), \href{https://doi.org/10.1103/PhysRevD.65.123003}{doi:10.1103/PhysRevD.65.123003}.
+\bibitem{apex} FB(S$^3$)R APEX, \href{https://github.com/FBS3R/FBS3R-Research-Archive/tree/7954b76b480ca731736cf872787eb9dd9b656d15/APEX}{revision 7954b76b480c} (2026).
+\end{thebibliography}
+\end{document}
