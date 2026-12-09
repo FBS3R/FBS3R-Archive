@@ -1,0 +1,454 @@
+% Research manuscript, 2026-11-05. Authors must confirm name, affiliations and disclosures.
+% Human author(s), affiliations, and disclosure text require final approval.
+% Physical Lean theorem checked by the author's macOS kernel, 5 Nov 2026. Source SHA-256: 6586b54bd2588357b580bd21c5444f19e6dd36c5fb2a7d87fe22c4a8d21456f2.
+\documentclass[aps,pra,reprint,onecolumn,amsmath,amssymb,superscriptaddress]{revtex4-2}
+\usepackage{amsmath,amssymb,bm,graphicx}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\title{Exact Diamond Distance to Equilibrium for a Qubit Generalized-Amplitude-Damping Channel}
+\author{Author information to be supplied before submission}
+\affiliation{Affiliation to be confirmed by the human author}
+\date{5 November 2026}
+\begin{abstract}
+We determine the \emph{unhalved} completely bounded trace norm of the
+difference between a qubit generalized-amplitude-damping (GAD) channel
+and its stationary replacer, allowing arbitrary system--ancilla
+entanglement. For stationary excited-state population \(p\in[0,1]\) and
+coherence factor \(r\in[0,1]\), the exact expression is
+
+\[\boxed{\|\Phi_{p,r}-R_p\|_\diamond=\frac{2r[1-p(1-p)r^2]}{2-r}.}\]
+
+We give two independent, explicit analytic certificates. First, a
+three-Kraus channel \(\Lambda_{p,r}\) satisfies
+\(\Phi_{p,r}-R_p=\frac{\delta}{2}(\mathrm{id}-\Lambda_{p,r})\) and a
+two-qubit pure state perfectly distinguishes \(\mathrm{id}\) from
+\(\Lambda_{p,r}\). Second, a \(4\times4\) dual matrix factors \(Z\pm J\)
+into nonnegative rank-one terms, providing the same upper bound by
+diamond-norm SDP duality. The argument includes \(r=0\) and \(r=1\). A consolidated Lean proof for the physical finite-ancilla norm equality
+compiled successfully in the author's pinned project on 5 November 2026
+(\texttt{EXIT=0}); the reported \texttt{\#print axioms} output lists only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The exact source hash and a read-only replay protocol are supplied. The
+present manuscript-assembly environment did not independently rerun Lean.
+\end{abstract}
+\keywords{quantum channels, diamond norm, generalized amplitude damping, Lean formalization}
+\maketitle
+
+\section{Definitions and
+conventions}\label{definitions-and-conventions}
+
+Let \(\mathsf M_2\) denote the complex \(2\times2\) matrices. The
+coherence parameter \(r\) is an \emph{amplitude} factor, not the
+population survival probability; consequently diagonal deviations decay
+as \(r^2\). We use the basis \(|0\rangle,|1\rangle\), with \(p\) the
+excited-state probability of the fixed point. Define
+
+\[\tau_p=\operatorname{diag}(1-p,p),\qquad R_p(X)=\operatorname{Tr}(X)\tau_p,\]
+
+and, for \(X=\begin{pmatrix}a&c\\e&b\end{pmatrix}\),
+
+\[\Phi_{p,r}(X)=\begin{pmatrix}
+r^2a+(1-p)(1-r^2)(a+b)&rc\\
+re&r^2b+p(1-r^2)(a+b)
+\end{pmatrix}.\tag{1}\]
+
+This is the usual thermal/amplitude-damping qubit channel; it is
+completely positive and trace preserving for \(0\le p,r\le1\), with
+\(\Phi_{p,0}=R_p\) and \(\Phi_{p,1}=\mathrm{id}\). Its difference
+\(\Delta_{p,r}:=\Phi_{p,r}-R_p\) is
+
+\[\Delta_{p,r}(X)=\begin{pmatrix}
+r^2[pa-(1-p)b]&rc\\re&-r^2[pa-(1-p)b]
+\end{pmatrix}.\tag{2}\]
+
+For a linear map \(T:\mathsf M_2\to\mathsf M_2\), we take
+
+\[\|T\|_\diamond=\sup_{m\ge1}\ \sup_{X\in \mathsf M_2\otimes\mathsf M_m,\,X\ne0}
+\frac{\|(T\otimes\mathrm{id}_m)(X)\|_1}{\|X\|_1},\tag{3}\]
+
+where \(\|X\|_1=\operatorname{Tr}\sqrt{X^\dagger X}\). No factor of
+\(1/2\) is included. All bounds below hold for \textbf{every complex
+input matrix}, not merely density matrices, and for all finite ancillary
+dimensions.
+
+Define the convenient scalars
+
+\[\begin{aligned}
+h&=2-r, &u&=1-pr, &v&=1-(1-p)r,\\
+s&=1-p(1-p)r^2, &\delta&=\frac{2rs}{h}.
+\end{aligned}\tag{4}\]
+
+Elementary bounds are \(h\ge1\), \(u,v\ge0\), \(s\ge 3/4>0\), and the
+useful identities are
+
+\[u+v=h,\qquad u^2+prh=s,\qquad v^2+(1-p)rh=s,\qquad s+uv=h.\tag{5}\]
+
+The last three identities are straightforward polynomial expansions; no
+division by \(p\), \(r\), \(u\) or \(v\) is needed.
+
+\section{Main theorem}\label{main-theorem}
+
+\textbf{Theorem 1 (exact stabilized distance).} For all \(0\le p\le1\)
+and \(0\le r\le1\), the qubit maps in (1) obey
+
+\[\boxed{\|\Delta_{p,r}\|_\diamond=\delta(p,r)=\frac{2r[1-p(1-p)r^2]}{2-r}.}\tag{6}\]
+
+This holds with stabilization over an arbitrary finite ancillary system;
+a \emph{two-dimensional} ancillary space is sufficient to attain the
+optimum. We prove the theorem constructively in Sections 3--5 and
+independently certify its upper bound with an SDP witness in Section 6.
+
+\section{An auxiliary three-Kraus CPTP
+channel}\label{an-auxiliary-three-kraus-cptp-channel}
+
+Introduce the three matrices
+
+\[D=\begin{pmatrix}u&0\\0&-v\end{pmatrix},\qquad
+E_{10}=|1\rangle\langle0|,\qquad E_{01}=|0\rangle\langle1|,\]
+
+\[K_0=\frac{D}{\sqrt s},\qquad
+K_1=\sqrt{\frac{prh}{s}}\ E_{10},\qquad
+K_2=\sqrt{\frac{(1-p)rh}{s}}\ E_{01}.\tag{7}\]
+
+All square roots are well-defined in the entire closed physical
+rectangle by (4)--(5). Using
+\(D^\dagger D=\operatorname{diag}(u^2,v^2)\),
+
+\[\begin{aligned}
+\sum_{j=0}^2K_j^\dagger K_j
+&=\frac1s\begin{pmatrix}u^2+prh&0\\0&v^2+(1-p)rh\end{pmatrix}\\
+&=I_2.
+\end{aligned}\tag{8}\]
+
+Hence \(\Lambda_{p,r}(X):=\sum_{j=0}^2 K_j X K_j^\dagger\) is CPTP.
+Write the weighted (unnormalized) CP numerator
+
+\[\mathcal N_{p,r}(X)=D X D^\dagger+prh E_{10}XE_{10}^\dagger+(1-p)rh E_{01}XE_{01}^\dagger=s\Lambda_{p,r}(X).\tag{9}\]
+
+Its matrix entries are
+
+\[\mathcal N_{p,r}(X)=\begin{pmatrix}
+u^2a+(1-p)rh b &-uv c\\ -uv e&v^2b+prh a
+\end{pmatrix}.\tag{10}\]
+
+\textbf{Lemma 2 (physical factorization).} The following equality holds
+as an equality of linear maps on \emph{all} complex matrices:
+
+\[\boxed{\Delta_{p,r}=\frac r h(s\,\mathrm{id}-\mathcal N_{p,r})
+=\frac\delta2(\mathrm{id}-\Lambda_{p,r}).}\tag{11}\]
+
+\emph{Proof.} In the \((0,0)\) entry,
+\((s-u^2)a-(1-p)rh b=prh a-(1-p)rh b\), giving \(r^2[pa-(1-p)b]\) after
+multiplication by \(r/h\). The \((1,1)\) entry is the negative. An
+off-diagonal entry becomes \(\frac r h(s+uv)c=rc\) by (5). This is
+exactly (2). Scalar rearrangement with \(\delta=2rs/h\) proves the
+second equality. The equality persists after tensoring with every
+\(\mathrm{id}_m\). \(\square\)
+
+The factorization is meaningful even at \(r=0\): both sides vanish,
+while \(\Lambda_{p,0}\) remains well defined.
+
+\section{Universal upper bound}\label{universal-upper-bound}
+
+A CPTP map is completely contractive in the trace norm: for every finite
+\(m\) and every complex \(X\),
+
+\[\|(\Lambda_{p,r}\otimes\mathrm{id}_m)(X)\|_1\le\|X\|_1.\tag{12}\]
+
+This standard fact follows, for example, from a Stinespring isometry,
+contractivity under partial trace and the trace-norm inequality
+\(\|AXB\|_1\le\|A\|_\infty\|X\|_1\|B\|_\infty\). Identity is also
+completely contractive. From (11), the triangle inequality and (12),
+
+\[\begin{aligned}
+\|(\Delta_{p,r}\otimes\mathrm{id}_m)(X)\|_1
+&=\frac\delta2\|X-(\Lambda_{p,r}\otimes\mathrm{id}_m)(X)\|_1\\
+&\le\frac\delta2(\|X\|_1+\|(\Lambda_{p,r}\otimes\mathrm{id}_m)(X)\|_1)\\
+&\le\delta\|X\|_1.
+\end{aligned}\tag{13}\]
+
+This is a bound for \textbf{every} \(m\) and \textbf{every} \(X\), so by
+(3)
+
+\[\boxed{\|\Delta_{p,r}\|_\diamond\le\delta.}\tag{14}\]
+
+\section{Saturation by a normalized two-qubit
+input}\label{saturation-by-a-normalized-two-qubit-input}
+
+The normalized Schmidt vector
+
+\[|\psi_*\rangle=\sqrt{v/h}\,|00\rangle+\sqrt{u/h}\,|11\rangle,\quad
+\rho_*=|\psi_*\rangle\langle\psi_*|\tag{15}\]
+
+is well-defined and of unit length because \(u+v=h\). Consequently
+\(\rho_*\) is a positive rank-one projector with
+\(\operatorname{Tr}\rho_*=\|\rho_*\|_1=1\). Here the first register is
+the system and the second is a two-dimensional ancilla. Define
+\(\sigma_*=(\Lambda_{p,r}\otimes\mathrm{id}_2)(\rho_*)\).
+
+For the first Kraus branch,
+
+\[\langle\psi_*|(K_0\otimes I)|\psi_*\rangle
+=\frac{uv-vu}{h\sqrt s}=0.\tag{16}\]
+
+For \(K_1\propto E_{10}\) and \(K_2\propto E_{01}\), the vectors
+\((K_1\otimes I)|\psi_*\rangle\) and \((K_2\otimes I)|\psi_*\rangle\)
+are multiples of \(|10\rangle\) and \(|01\rangle\), respectively, and
+are therefore also orthogonal to \(|\psi_*\rangle\). It follows that
+\(\rho_*\sigma_*=\sigma_*\rho_*=0\). Both \(\rho_*\) and \(\sigma_*\)
+are positive with trace one, because \(\Lambda\) is CPTP. Thus the
+positive and negative parts of \(\rho_*-\sigma_*\) act on orthogonal
+supports and
+
+\[\|\rho_*-\sigma_*\|_1=\operatorname{Tr}\rho_*+\operatorname{Tr}\sigma_*=2.\tag{17}\]
+
+For completeness, the same lower bound can be obtained without
+explicitly diagonalizing \(\rho_*-\sigma_*\): the Hermitian unitary
+\(U=2\rho_*-I_4\) satisfies \(U\rho_*=\rho_*\) and
+\(U\sigma_*=-\sigma_*\). By trace/nuclear duality,
+\(\|H\|_1\ge|\operatorname{Tr}(UH)|\) for every \(H\), hence
+
+\[\|\rho_*-\sigma_*\|_1\ge |\operatorname{Tr}[U(\rho_*-\sigma_*)]|=2.\tag{18}\]
+
+The upper bound of \(2\) follows from the triangle inequality. Using
+(11),
+
+\[\begin{aligned}
+\|(\Delta_{p,r}\otimes\mathrm{id}_2)(\rho_*)\|_1
+&=\frac\delta2\|\rho_*-\sigma_*\|_1\\&=\delta.
+\end{aligned}\tag{19}\]
+
+Because \(\|\rho_*\|_1=1\), Eq. (3) yields
+\(\|\Delta_{p,r}\|_\diamond\ge\delta\). Combining with (14) proves
+Theorem 1. \(\blacksquare\)
+
+\textbf{Boundary cases.} At \(r=0\), \(\Delta=0\) and \(\delta=0\), and
+the construction remains valid. At \(r=1\), \(\Phi=\mathrm{id}\) and
+\(s=1-p(1-p)\); the same witnesses work even at \(p=0\) or \(p=1\),
+where some Kraus branches vanish. No limiting argument is required.
+
+\section{Independent SDP dual
+certificate}\label{independent-sdp-dual-certificate}
+
+For a convention check, take the \textbf{unnormalized} Choi matrix of
+\(\Delta\) with input register first:
+
+\[J(\Delta)=\sum_{i,j=0}^1 |i\rangle\langle j|\otimes\Delta(|i\rangle\langle j|)
+=\begin{pmatrix}
+a&0&0&r\\0&-a&0&0\\0&0&-b&0\\r&0&0&b
+\end{pmatrix},\quad a=pr^2,\ b=(1-p)r^2.\tag{20}\]
+
+In particular, there is \textbf{no} factor \(-1/2\) in (20). Other Choi
+conventions must be explicitly defined before comparing code.
+
+Set \(\delta=2rs/h\) as above and define the Hermitian matrix
+
+\[Z=\begin{pmatrix}
+\delta-a&0&0&\delta-r\\0&a&0&0\\0&0&b&0\\\delta-r&0&0&\delta-b
+\end{pmatrix}.\tag{21}\]
+
+Let \(w_+=|00\rangle+|11\rangle\) and \(w_-=u|00\rangle-v|11\rangle\).
+The \textbf{exact} factorizations
+
+\[\boxed{Z+J=\delta\,|w_+\rangle\langle w_+|},\tag{22}\]
+
+\[\boxed{Z-J=\frac{2r}{h}|w_-\rangle\langle w_-|
++2a\,|01\rangle\langle01|+2b\,|10\rangle\langle10|}\tag{23}\]
+
+follow from (5). Because \(\delta,r/h,a,b\ge0\), these are positive
+semidefinite operators, i.e.~\(Z\succeq\pm J\). A direct partial trace
+gives
+
+\[\operatorname{Tr}_{\mathrm{out}}Z=\delta I_2.\tag{24}\]
+
+The dual characterization of the diamond norm for Hermiticity-preserving
+maps bounds \(\|\Delta\|_\diamond\) by
+\(\|\operatorname{Tr}_{\mathrm{out}}Z\|_\infty\) for any Hermitian \(Z\)
+satisfying \(Z\succeq\pm J\) (see Watrous, 2009, and its simpler SDP
+formulations). The explicit feasible point (21) therefore gives
+
+\[\|\Delta\|_\diamond\le\|\delta I_2\|_\infty=\delta.\tag{25}\]
+
+The primal pure-state witness (15) attains the bound. This gives a
+second, independent analytic proof of Theorem 1. \textbf{For a complete
+SDP-based Lean certificate}, Eqs. (22)--(24) must be connected to the
+actual complex-matrix positive-semidefiniteness predicate and an
+implemented SDP/diamond-norm weak-duality theorem; polynomial matrix
+equalities alone do not discharge these formal bridges. Our constructive
+proof does not require this SDP infrastructure.
+
+\section{Independent multi-qubit
+consequences}\label{independent-multi-qubit-consequences}
+
+For \(N\ge1\) independent qubit channels \(\Phi_k\) and their stationary
+replacers \(R_k\), set \(\delta_k=\|\Phi_k-R_k\|_\diamond\) as in (6).
+Since \(\|\Phi_k\|_\diamond=\|R_k\|_\diamond=1\), a telescoping sum and
+the triangle inequality give
+
+\[\left\|\bigotimes_{k=1}^N\Phi_k-\bigotimes_{k=1}^N R_k\right\|_\diamond
+\le\min\left\{2,\sum_{k=1}^N\delta_k\right\}.\tag{26}\]
+
+For a lower bound, choose one site \(j\), use its optimal
+system--ancilla input (15), and prepare the stationary state
+\(\tau_{p_k}\) on every other site. Both \(\Phi_k\) and \(R_k\) fix
+those latter states, while the two full outputs on site \(j\) differ by
+\(\delta_j\) in trace norm. Therefore
+
+\[\boxed{\max_{1\le k\le N}\delta_k\ \le\
+\left\|\bigotimes_{k=1}^N\Phi_k-\bigotimes_{k=1}^N R_k\right\|_\diamond
+\le\min\left\{2,\sum_{k=1}^N\delta_k\right\}.}\tag{27}\]
+
+\textbf{Do not confuse distinct maps.} Multiplicativity yields
+\(\|(\Phi-R)^{\otimes N}\|_\diamond=\delta^N\), but in general
+
+\[\bigotimes_k\Phi_k-\bigotimes_k R_k\ne\bigotimes_k(\Phi_k-R_k).\tag{28}\]
+
+Thus \(\delta^N\) is \textbf{not} the physical product-channel mixing
+distance.
+
+If \(r_k(t)=e^{-\gamma_k t}\), \(\gamma_k>0\) and \(N\) is fixed, then
+\(r_k\le\delta_k\le2r_k\) by (6), so with \(\gamma_*=\min_k\gamma_k\),
+
+\[e^{-\gamma_*t}\le
+\left\|\bigotimes_k\Phi_{k,t}-\bigotimes_k R_k\right\|_\diamond
+\le\min\{2,2N e^{-\gamma_*t}\}.\tag{29}\]
+
+Consequently the exact exponential decay rate is
+
+\[\boxed{\lim_{t\to\infty}-\frac1t\log
+\left\|\bigotimes_k\Phi_{k,t}-\bigotimes_k R_k\right\|_\diamond=\gamma_*.}\tag{30}\]
+
+These statements are \textbf{mathematical corollaries}; they are not
+automatically end-to-end Lean-certified by compiling the single-qubit
+algebra.
+
+\section{Lean 4 formal verification and proof provenance}
+\label{sec:formal}
+The supplemental source \path{PhysicalExactDiamond.LEAN_VERIFIED.lean}
+(1,573 lines; exact SHA-256 recorded in the release manifest)
+defines
+\path{finiteAncillaDiamond} as the infimum of
+nonnegative uniform Schatten-one bounds for every finite ancillary
+space and arbitrary complex input matrix. The map
+\path{gadDifference p r} is the difference of
+the actual four-Kraus GAD map at parameters $(p,r)$ and its $r=0$
+stationary replacer, both extended by the identity. Neither is
+defined using the target formula.
+
+The kernel-checked conclusion is
+\begin{equation}
+\begin{split}
+&\texttt{finiteAncillaDiamond (gadDifference p r)}\\
+&\qquad=\texttt{gadExactValue p r}
+=\frac{2r[1-p(1-p)r^2]}{2-r}.
+\end{split}\tag{31}
+\end{equation}
+The Lean theorem \texttt{BinduGADFinal.physical\_gad\_exact\_diamond}
+assumes precisely $0\leq p\leq1$ and $0\leq r\leq1$. Its proof uses a
+universal CPTP upper bound, the normalized Schmidt witness, a
+self-adjoint unitary reflection, a Schatten-one trace-duality
+inequality, and an exact entrywise calculation for the physical
+four-Kraus channel. The final upper and lower bounds are combined by
+\texttt{le\_antisymm}.
+
+In the author-supplied terminal transcript dated 5 November 2026,
+\texttt{lake env lean} compiled the byte-identical source with
+\texttt{EXIT=0}. Eight terminal theorems were inspected with
+\texttt{\#print axioms}; each listed only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The exact source was separately reconstructed by the manuscript
+preparation process and its SHA-256 matched the successful kernel run.
+The terminal transcript is primary evidence of the author's
+successful formal compilation; an independent rerun in the present
+manuscript-assembly environment was not possible because Lean is not
+installed there. The release includes a fail-closed replay script.
+
+This certification applies to Eq.~(31), the finite-ancilla norm of
+the physical qubit map. It does not claim that the separate analytic
+SDP proof in Sec.~\ref{independent-sdp-dual-certificate}, the
+multiqubit corollaries, or equivalence to any additional external
+library's named diamond norm have themselves been kernel-checked.
+The earlier file \texttt{GAD\_Exact\_Diamond\_Complete.lean} is
+excluded from the proof dependency chain because its last statement
+was merely a scalar reflexive equality and its SDP block proof remained
+unfinished.
+
+\section{Reproducibility, applications, and scope}
+The companion bundle contains the successfully compiled consolidated Lean proof source,
+byte-level source hashes for all 8,469 extracted archive files, a
+source-tree snapshot, and a read-only kernel-replay script.
+All research claims in Eqs.~(6)--(30) can also be checked analytically,
+independently of Lean. Numerical or symbolic examples help expose indexing
+mistakes but do not establish machine certification.
+
+For uniformly likely one-shot hypotheses $\Phi_{p,r}$ versus $R_p$,
+the optimal error probability is
+\begin{equation}
+P_{\mathrm{err}}^{\mathrm{opt}}=\frac12-\frac{\delta(p,r)}4.\tag{32}
+\end{equation}
+Thus the formula gives a direct benchmark for finite-temperature noise
+characterization, optimal single-use discrimination and conservative
+multi-qubit mixing-time bounds. It does not establish experimental
+performance, a scalable optimal $N$-qubit input, quantum computational
+advantage, a fundamental cosmological law, or practical benefits
+independent of a specified noise model.
+
+The result contains the zero-temperature case $p=0$ or $p=1$ as a
+specialization of known amplitude-damping discrimination results
+\cite{Pereira2021}; earlier studies of GAD information theory are
+reported in Ref.~\cite{Khatri2020}. The complete finite-temperature
+closed form and its particular transparent three-Kraus factorization
+were not found to be identical to an earlier formula in a bounded
+literature search; this observation is \emph{not} a proof of priority
+or uniqueness. The general notion of channel diamond distance and
+its operational interpretation are standard
+\cite{Watrous2009,Gilchrist2005}.
+
+\section*{Data availability}
+No experimental data were produced. Full derivations, scripts, the
+finite-ancilla Lean source and its SHA-256 manifests are included in
+the accompanying research files. A persistent public repository identifier
+must be inserted at submission time and cited according to APS guidance.
+
+\section*{AI-assisted research and manuscript preparation}
+ChatGPT (GPT-6) and Gemini 4 Argon High were used substantively for
+mathematical exploration, Lean proof development, log review and
+manuscript drafting. Their output was directed toward exact symbolic
+checks, identifiable theorem statements, source hashing and compiler-log
+review. The successful author-side Lean build and its exact source hash are
+recorded; independent replay remains possible via the attached verifier. The human author is responsible for a final verification
+and for ensuring the disclosure records all tools and versions actually
+used; no AI system is credited as an author.
+
+\section*{Formal verification declaration}
+A complete analytic proof is provided. The author's macOS Lean run on 5 November 2026 compiled the exact
+physical-norm theorem with exit code zero and only standard Lean axioms.
+The supplied proof source has been reconstructed and hash-matched to
+that run. The separate manuscript-assembly environment has not itself
+replayed the Lean kernel; the package includes the full input,
+compiler log excerpt, and a fail-closed reproducibility script.
+
+\begin{thebibliography}{9}
+\bibitem{Watrous2009}
+J. Watrous, ``Semidefinite Programs for Completely Bounded Norms,''
+Theory of Computing \textbf{5}, 217 (2009),
+\href{https://doi.org/10.4086/toc.2009.v005a011}{doi:10.4086/toc.2009.v005a011}.
+\bibitem{Pereira2021}
+J. L. Pereira and S. Pirandola,
+``Bounds on Amplitude-Damping-Channel Discrimination,''
+Phys. Rev. A \textbf{103}, 022610 (2021),
+\href{https://doi.org/10.1103/PhysRevA.103.022610}{doi:10.1103/PhysRevA.103.022610}.
+\bibitem{Khatri2020}
+S. Khatri, K. Sharma, and M. M. Wilde,
+``Information-theoretic aspects of the generalized amplitude-damping channel,''
+Phys. Rev. A \textbf{102}, 012401 (2020),
+\href{https://doi.org/10.1103/PhysRevA.102.012401}{doi:10.1103/PhysRevA.102.012401}.
+\bibitem{Gilchrist2005}
+A. Gilchrist, N. K. Langford, and M. A. Nielsen,
+``Distance measures to compare real and ideal quantum processes,''
+Phys. Rev. A \textbf{71}, 062310 (2005),
+\href{https://doi.org/10.1103/PhysRevA.71.062310}{doi:10.1103/PhysRevA.71.062310}.
+\end{thebibliography}
+\end{document}
