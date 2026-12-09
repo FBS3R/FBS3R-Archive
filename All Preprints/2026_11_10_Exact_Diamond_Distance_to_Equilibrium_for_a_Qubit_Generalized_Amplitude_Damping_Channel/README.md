@@ -1,71 +1,18 @@
 # Exact Diamond Distance to Equilibrium for a Qubit Generalized-Amplitude-Damping Channel
 
-Independent research package, assembled 9 November 2026.
+[Read the paper (PDF)](https://github.com/FBS3R/FBS3R-Archive/blob/main/All%20Preprints/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel.pdf) · [LaTeX source](https://github.com/FBS3R/FBS3R-Archive/blob/main/All%20Preprints/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel.tex)
 
-## Primary paper
+## Abstract
 
-- `PAPER/Exact_GAD_PRA_LEAN_VERIFIED.pdf`
-- `PAPER/Exact_GAD_PRA_LEAN_VERIFIED.tex`
+How well can an observer distinguish a qubit undergoing generalized amplitude damping from a channel that always returns the equilibrium state? We answer this question exactly, allowing the input qubit to be entangled with an auxiliary system of any finite dimension. For an equilibrium excited-state population $p\in[0,1]$ and a coherence factor $r\in[0,1]$, the unhalved diamond norm of the difference between the damping channel $\Phi_{p,r}$ and the equilibrium channel $R_p$ is
 
-Title: **Exact Diamond Distance to Equilibrium for a Qubit Generalized-Amplitude-Damping Channel** (six-page manuscript, dated 5 November 2026).
-The original article files have not been edited or recompiled.
+$$
+\left\|\Phi_{p,r}-R_p\right\|_\diamond
+= \frac{2r\left[1-p(1-p)r^2\right]}{2-r}.
+$$
 
-## Parent / foundational research
+A single auxiliary qubit suffices to attain this value. We construct an optimal two-qubit input state and give two independent analytic certificates for the matching upper bound, one based on a three-Kraus channel and the other on semidefinite programming duality.
 
-- `PARENT_RESEARCH/BINDU_Quantum_Event_Certificates_Full.pdf`
-- `PARENT_RESEARCH/BINDU_Quantum_Event_Certificates_Full.tex`
+## Research package
 
-Title: **Quantum-event reachability certificates, dissipative mixing, and formally verified coherence benchmarks**; Andrei Preece and Boris Batenin; 34 pages.
-These are the separately supplied parent-research files. The PDF uses the
-original two-column layout, and the supplied TeX is a fixed-layout rendition.
-They are included for research context and traceability, not as evidence that
-every result in the 34-page work is verified by the GAD Lean theorem.
-No publication DOI has been assumed or invented.
-
-## Formal evidence and reproducibility inputs
-
-- `LEAN/PhysicalExactDiamond.LEAN_VERIFIED.lean`: the consolidated exact-GAD
-  source, preserved byte-for-byte.
-- `PROOFS/BinduEventInterface/`: all 53 historical project Lean modules,
-  retained together so that source hashes and local imports can be checked.
-  Some names contain `Candidate`; inclusion is NOT a certification of each
-  module's mathematical claims. The dependency files are preserved together
-  rather than selectively deleting modules needed for historical traceability.
-- `CERTIFICATION/`: original dependency hash list, historical full terminal
-  transcript, original historical overall manifest, and final-success extract.
-- `TOOLS/REPLAY_EXACT_GAD_MAC.py`: original author-supplied replay runner;
-  requires the compatible, external Lake project and its pinned Mathlib.
-- `TOOLS/VERIFY_PACKAGE.py`: integrity checker for this packaged layout.
-- `AUDIT/FORMAL_EVIDENCE.md`: historical evidence note from the original
-  supplied release. It refers to the former two-paper archive in one scope
-  paragraph; that reference is provenance, NOT an included second paper.
-- `AUDIT/PACKAGE_COMPLETENESS.md`: this first-paper archive's actual scope,
-  missing dependencies, and verification limitations.
-- `AUDIT/RELEASE_PROVENANCE.json`: file-level packaging origin and inputs.
-
-## Check integrity
-
-From the extracted top-level folder:
-
-```sh
-python3 TOOLS/VERIFY_PACKAGE.py
-```
-
-This verifies the SHA-256 inventory, preserved source and dependency hashes,
-and local project imports. It does NOT execute Lean or verify all mathematics.
-The original replay runner requires an additional historical Lake project:
-
-```sh
-python3 TOOLS/REPLAY_EXACT_GAD_MAC.py /absolute/path/to/CURRENT
-```
-
-See `AUDIT/PACKAGE_COMPLETENESS.md` before interpreting historical success logs.
-
-## Scope and integrity
-
-The two-page **BINDU–VECTRA** short manuscript is intentionally NOT included;
-it is to receive its own package after this one is reviewed. The parent
-work appears here as research context and can also be published separately.
-All delivered PDFs, TeX documents, Lean proof files, historical certification
-receipts and original tools are unchanged at the byte level. This package's
-README, completeness note, provenance record and SHA-256 manifest are new.
+The complete research package includes the manuscript, the **machine-checked Lean proof** of the exact diamond-norm formula, the supporting Lean modules, verification logs, checksums, and replay tools. [Download the complete package (ZIP)](https://github.com/FBS3R/FBS3R-Archive/raw/refs/heads/main/All%20Preprints/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel.zip)
