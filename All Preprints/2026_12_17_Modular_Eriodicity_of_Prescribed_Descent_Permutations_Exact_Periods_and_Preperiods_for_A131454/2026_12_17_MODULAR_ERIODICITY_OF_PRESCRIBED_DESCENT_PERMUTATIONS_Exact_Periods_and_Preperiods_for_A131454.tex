@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Modular periodicity of prescribed-descent permutations},pdfauthor={Andrei Preece; Boris Batenin}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\per}{\operatorname{per}}
+\title{Modular periodicity of prescribed-descent permutations:\\ exact periods and preperiods for A131454}
+\author{Andrei Preece\thanks{\href{mailto:andre.preece@web.de}{andre.preece@web.de}; ORCID \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}.}\qquad Boris Batenin\thanks{\href{mailto:batenin@web.de}{batenin@web.de}; ORCID \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}.}\\[3pt]\normalsize Independent researchers, Germany}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove eventual periodicity modulo every positive integer for the numbers of permutations with any ultimately periodic prescribed ascent--descent signature. For the two-up, two-down counts $a_n$ (OEIS A131454), we give a period witness $p^{r-1}(p^2-1)/4$ from index $\lfloor r/4\rfloor$ at every odd prime power $p^r$, and a shorter witness when $p\equiv1\pmod4$. A finite moment formula gives the least preperiod, and centered moments in residue clusters characterize all eventual shifts in both the split and inert cases. At odd primes the least period is the least common multiple of the orders of the active fourth-power modes. We prove that the least preperiods at $3^r$ and $7^r$ are exactly $\lfloor r/4\rfloor$ and evaluate the least periods at $3^r,5^r,7^r,13^r$. At powers of two we establish the stronger pointwise identity $v_2(a_{n+t}-a_n)=1+v_2(t)$ for $t>0$. We prove the decimal congruences proposed by Peter Bala in 2007 and derive exact arithmetic of a coefficient of the spectral-moment generating function of Fibonacci-cube adjacency matrices (the PXP model). The principal results are accompanied by Lean formalizations; two additional preperiod counterexamples are verified by exact integer computation. Uniform elementary evaluation of the odd-prime-power moment criteria remains open.
+\end{abstract}
+\noindent\textbf{Keywords:} prescribed descents, permutation enumeration, Hurwitz series, modular periodicity, Gaussian rings, formal proof.\\
+\textbf{MSC 2020:} 05A05, 05A15, 11B50, 11B75.
+
+\section{Introduction and notation}
+For a permutation $\pi\in S_d$, write $\operatorname{Des}(\pi)=\{j:1\le j<d,\ \pi_j>\pi_{j+1}\}$. A signature specifies this set, not just a set containing it. We consider infinite signatures that are ultimately periodic, and the number of permutations of $d$ labels realizing the first $d-1$ comparisons. The classical alternating-permutation case is represented by the Euler up/down numbers. Periodic de Bruijn triangles and their generating functions have been studied by Shapiro, Shapiro and Vainshtein~\cite{Shapiro}. Modular periodicity of the Euler numbers is treated by Ramassamy~\cite{Ramassamy}, and the recent work of G\"ule\c{c}~\cite{Gulec} uses finite Gaussian modes to evaluate periods at odd prime powers for the Euler sequence. Kallat~\cite{Kallat} proves congruences for the distinct sequence A158690. Our object here is A131454, and the general signature theorem allows arbitrary finite initial segments.
+
+Let $a_n$ count permutations of $4n+3$ labels with comparison word $(UUDD)^nUU$, with $n\ge0$. This is A131454 in the OEIS~\cite{Bala}; its first terms are $1,71,\ldots$. Bala proposed three decimal congruences and eventual periodicity modulo arbitrary integers. We establish the congruences, prove modular periodicity for all moduli, and determine exact period/preperiod criteria. For a sequence modulo $m\ge1$, denote its least positive eventual period by $d(m)$, and its least preperiod by $s(m)$ (the smallest starting index of any periodic tail). A pair $(S,t)$ with $t>0$ is admissible if $a_{n+t}\equiv a_n\pmod m$ for every $n\ge S$.
+
+\begin{theorem}[Summary of the evaluated cases]\label{thm:summary}
+For every $r\ge1$,
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+Modulus & Least period $d(m)$ & Least preperiod $s(m)$\\\midrule
+$2^r$ & $2^{r-1}$ & $0$\\
+$3^r$ & $2\cdot3^{r-1}$ & $\lfloor r/4\rfloor$\\
+$5^r$ & $5^{r-1}$ & given by Theorem~\ref{thm:exact}\\
+$7^r$ & $12\cdot7^{r-1}$ & $\lfloor r/4\rfloor$\\
+$13^r$ & $3\cdot13^{r-1}$ & given by Theorem~\ref{thm:exact}\\\bottomrule
+\end{tabular}
+\end{center}
+For arbitrary odd prime powers, Theorems~\ref{thm:exact} and~\ref{thm:cluster} give exact finite criteria without presuming that the displayed pattern continues. The least period of $a_n$ modulo 1000 is 100 and its preperiod is zero.
+\end{theorem}
+The proofs are developed below. We use ordinary formal power series over $\mathbb Q$ for the generating-function identity, and Hurwitz series over finite rings for modular arguments. The latter avoid division by factorials in positive characteristic.
+
+\section{A finite-state theorem for arbitrary signatures}\label{sec:general}
+For a commutative ring $R$, the Hurwitz ring consists of sequences with product
+\[
+(f*g)_k=\sum_{j=0}^k\binom{k}{j} f_j g_{k-j}.
+\]
+Its unit is $\delta=(1,0,0,\ldots)$, and the shift $\partial f=(f_{k+1})_{k\ge0}$ is a derivation by Pascal's identity. This is the standard Hurwitz-series construction~\cite{Keigher}. A sequence has a finite linear shift model if it is a linear combination of coordinates of a finite-dimensional state vector satisfying $v_{k+1}=Mv_k$ over $R$.
+\begin{lemma}\label{lem:hurwitz}
+Over $R=\Z/m\Z$, finite linear shift models are closed under sums, Hurwitz products, and inversion of a sequence with constant term 1. Every such sequence is eventually periodic.
+\end{lemma}
+\begin{proof}
+Sums use a direct sum of state spaces. Closure under Hurwitz multiplication for recurrent sequences is also discussed in~\cite{Alecci}. For products, convolve the coordinates of two state vectors $v,w$ using the Hurwitz product. The derivation rule gives the transition matrix $M\otimes I+I\otimes N$ on the resulting tensor coordinates. A normalized sequence $U$ satisfies $\partial(U^m)=mU^{m-1}\partial U=0$, so $U^m$ has no positive-index entries; its constant term is 1. Thus $U^{-1}=U^{m-1}$, with powers in the Hurwitz ring. In the case $m=1$ the assertions are trivial. Finally, a deterministic trajectory in a finite state space must eventually repeat, and so must each linear observation of that trajectory.
+\end{proof}
+\begin{theorem}[Ultimately periodic signatures]\label{thm:general}
+Suppose $P:\mathbb N_{>0}\to\{0,1\}$ satisfies $P(j+L)=P(j)$ for all sufficiently large $j$, where $L>0$. Let $A_d$ be the number of permutations of $d$ labels whose descents occur exactly at positions $j$ with $P(j)=1$. For every $m\ge1$, the sequence $(A_d\bmod m)_{d\ge1}$ is eventually periodic.
+\end{theorem}
+\begin{proof}
+For a cursor $a\ge0$, let $A(a,d)$ be the count with relative cuts $0<j<d$ satisfying $P(a+j)=1$. Multiply this count by $(-1)^{\#\{j:0<j<d,\ P(a+j)=1\}}$ and call the result $B(a,d)$; put $B(a,0)=0$.
+For a subset of the prescribed cuts, the number of permutations whose descents are contained in that subset is the multinomial coefficient of the consecutive block lengths: choose the labels of each block, then place them in increasing order. Inclusion--exclusion, followed by grouping nonempty subsets according to their first cut, gives
+\begin{equation}\label{eq:firstcut}
+B(a,d)=\mathbf1_{d>0}-\sum_{\substack{0<j<d\\P(a+j)=1}}\binom dj B(a+j,d-j).
+\end{equation}
+Choose $K\ge1$ so that periodicity holds for $j\ge K$. Replace a cursor $a\ge K$ by $K+((a-K)\bmod L)$, leaving earlier cursors unchanged. There are $K+L$ states and a deterministic advance map $\tau$. For states $u,v$ let $E_{uv}(j)=1$ when $j>0$, $\tau^j(u)=v$, and $v$ is a descent state; otherwise let it be zero. The value at state zero, if needed, is irrelevant because no positive advance reaches it. Each $E_{uv}$ has a finite linear shift model: the state indicators of the finite deterministic orbit give a shift matrix, and the restriction $j>0$ can be implemented by adjoining a one-step initial state. The sequence $g(d)=\mathbf1_{d>0}$ also has such a model.
+Equation~\eqref{eq:firstcut} becomes the matrix equation $(I+E)B=g\mathbf1$ over the Hurwitz ring. The constant term of $I+E$ is the identity matrix. Consequently its determinant is normalized, and its adjugate expresses each component of $B$ as a normalized quotient of finite linear shift models. Lemma~\ref{lem:hurwitz} applies modulo $m$. The prefix sign that recovers $A_d$ has an eventual period dividing $2L$, since any two full periods of the signature contain an even total number of descents. The product of two eventually periodic scalar sequences is eventually periodic, proving the result.
+\end{proof}
+
+\section{The two-up, two-down sequence and decimal congruences}\label{sec:decimal}
+\begin{lemma}[Generating function and integer recurrence]\label{lem:egf}
+The actual permutation counts satisfy
+\begin{align}
+\sum_{n\ge0}a_n\frac{x^{4n+3}}{(4n+3)!}
+ &=\frac{\sinh x-\sin x}{1+\cos x\cosh x},\label{eq:egf}\\
+a_n&=1+\sum_{j=1}^n2(-4)^{j-1}\binom{4n+3}{4j}a_{n-j}.\label{eq:rec}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the signature $(UUDD)^nUU$, cuts lie at positions congruent to 0 or 3 modulo 4. There are $2n$ cuts, so the signed count for these lengths equals the unsigned count. Set
+\[
+A=(\cos x+\cosh x)/2-1,\quad B=(\sinh x-\sin x)/2,\quad C=(\sinh x+\sin x)/2.
+\]
+The signed cut-path sums divided by the factorial of their length, starting in phases 0 and 3 and ending in phase 3 with positive length, have series $X,Y$. The first-cut expansion~\eqref{eq:firstcut} gives $X=B-AX-BY$ and $Y=A-CX-AY$, because the positive block lengths from phases 0 to 0 and 3 to 3 have residue 0, from 0 to 3 residue 3, and from 3 to 0 residue 1. Eliminating $Y$ gives $X((1+A)^2-BC)=B$. The determinant is $(1+\cos x\cosh x)/2$, yielding~\eqref{eq:egf}. The normalized denominator has constant term 1 and Hurwitz coefficient $(-4)^j/2$ at degree $4j$ for $j\ge1$ (and zero otherwise). Coefficient comparison yields~\eqref{eq:rec}.
+\end{proof}
+\begin{theorem}[Bala's decimal congruences]\label{thm:bala}
+For every $n\ge0$,
+\[
+a_n\equiv 1+70n+200n(n-1)\pmod{1000}.
+\]
+In particular $a_n\equiv1+70n\pmod{100}$ and $a_n\equiv1\pmod{10}$.
+\end{theorem}
+\begin{proof}
+Put $P(n)=1+70n+200n(n-1)$ and let $U(n)$ be the right-hand side of~\eqref{eq:rec} with $P$ substituted for $a$. Set
+\[
+S(n)=\sum_{j=0}^n(-4)^j\binom{4n+3}{4j}P(n-j).
+\]
+Then $P(n)-U(n)=(P(n)+S(n))/2-1$. With $y=1+i$ and $q=4n+3$, the fourth-roots-of-unity filter gives
+\[
+4S(n)=\sum_{\zeta\in\{1,-1,i,-i\}}\sum_{j=0}^{q}
+\binom qj (\zeta y)^j P(n-j/4).
+\]
+The polynomial on the right is quadratic in $j,n$. Applying the binomial identities for $1,j,j(j-1)$ shows that the inner sum is $(1+\zeta y)^q$ times a polynomial in $n$ of degree at most two with constant complex coefficients. Here $(1+\zeta y)^4$ ranges over $1, -7+24i,-7-24i$. Thus the integer sequence $16(P(n)-U(n))$ obeys the monic recurrence with characteristic polynomial
+\[
+(X-1)^3(X^2+14X+625)^3.
+\]
+The first nine values are zero modulo 16000, by direct substitution into the finite sum defining $U$ (the supplied arithmetic script checks these nine residues). The integer recurrence propagates the congruence to every index. Hence $U(n)\equiv P(n)\pmod{1000}$, and induction using~\eqref{eq:rec} completes the proof. Reduction gives the two other congruences.
+\end{proof}
+
+\section{Prime-power period bounds}\label{sec:bounds}
+\begin{theorem}[Dyadic shift identity]\label{thm:dyadic}
+For $n\ge0,t>0$, $v_2(a_{n+t}-a_n)=1+v_2(t)$. In particular $a_{n+t}\equiv a_n\pmod{2^r}$ if and only if $2^{r-1}\mid t$ for every $r\ge1$.
+\end{theorem}
+\begin{proof}
+Fix $s\ge0$ and write $q=2^s$. Work modulo $4q$ and denote the weight of $a_{n-j}$ in~\eqref{eq:rec} by $B_j(n)=2(-4)^{j-1}\binom{4n+3}{4j}$ for $j\ge1$. The coefficient is zero if $j>n$. Vandermonde expands $B_j(n+q)-B_j(n)$ using positive indices $i\le\min(4q,4j)$ in $\binom{4q}{i}$. For $1\le i\le4q$, its valuation is $s+2-v_2(i)$, since $\binom{4q-1}{i-1}$ is odd. For $j\ge2$, $v_2(i)\le2j-1$; the weight $2(-4)^{j-1}$ therefore makes every term divisible by $4q$. For $j=1$ only $i=4$ contributes, with residue $2q$. Thus $B_j(n+q)\equiv B_j(n)+2q\mathbf1_{j=1}\pmod{4q}$.
+All $a_n$ are odd by~\eqref{eq:rec}. Induct on $n$, extending both sums to $n+q$ with zero weights where needed. For $j\le n$, the earlier differences $a_{n+q-j}-a_{n-j}\equiv2q$ are multiplied by even $B_j(n)$ and vanish modulo $4q$; for $j>n$ those weights are zero. The extra $2q$ at $j=1$ multiplies an odd coefficient. Hence $a_{n+q}-a_n\equiv2q\pmod{4q}$, including $n=0$. Expressing $t$ as an odd multiple of $q$ and telescoping gives the stated valuation.
+\end{proof}
+
+For odd $p$ and $m=p^r$, use the Gaussian ring $G_m=(\Z/m\Z)[i]$, $i^2=-1$, and its group algebra on the additive group $G_m^+$. Denote the basis element at $b$ by $E_b$. The evaluation $E_b\mapsto(b^k)_{k\ge0}$ is a Hurwitz-ring homomorphism by the binomial theorem (with $0^0=1$). The normalized numerator and denominator of~\eqref{eq:egf} are represented by
+\begin{equation}\label{eq:FD}
+D=\tfrac12 E_0+\tfrac18\sum_{\epsilon,\eta=\pm1}E_{\epsilon+\eta i},\qquad
+F=\tfrac14(E_1-E_{-1})-\tfrac1{4i}(E_i-E_{-i}).
+\end{equation}
+After coefficient reduction modulo $p$, the group still has additive exponent dividing $p^r$. Frobenius and the augmentation $D\mapsto1$ give $D^{p^r}=1$ after that reduction. Since the kernel of reduction is the ideal $(p)$, binomial lifting gives $D^{p^{2r-1}}=1$ over $G_m$. In particular
+\begin{equation}\label{eq:weights}
+W=FD^{p^{2r-1}-1}=\sum_{b\in G_m}w_b E_b,
+\qquad a_n=\sum_b w_b b^{4n+3}\quad\text{in }G_m.
+\end{equation}
+The equality follows from the normalized Hurwitz quotient and recurrence uniqueness. The scalar embedding $\Z/m\Z\to G_m$ is injective.
+
+\begin{theorem}[Odd prime powers]\label{thm:odd}
+Let $p$ be odd, $r\ge1$, and put $N=\lfloor r/4\rfloor$, $T=p^{r-1}(p^2-1)/4$. Then $(N,T)$ is admissible. If $p\equiv1\pmod4$, one may instead take $T=p^{r-1}(p-1)/4$.
+\end{theorem}
+\begin{proof}
+When $p\equiv3\pmod4$, $G_m$ is local with residue field $\F_{p^2}$. An element with zero residue is divisible by $p$ and its $r$-th power is zero. Every other element is a unit; its $(p^2-1)$-st power is 1 modulo $p$, and binomial lifting makes its $p^{r-1}(p^2-1)$-st power 1 modulo $p^r$. When $p\equiv1\pmod4$, a root $\iota^2=-1$ exists modulo $p^r$ by lifting a simple root modulo $p$. The Gaussian ring splits by $a+bi\mapsto(a+b\iota,a-b\iota)$; the inverse uses averaging and signed difference. Each scalar factor is local, with residue field $\F_p$, and the same argument applies with $p-1$ in place of $p^2-1$. In particular a nonzero element of the split residue ring need not be a unit. In either case, apply the argument term by term in~\eqref{eq:weights} (componentwise in the split case). At $n\ge N$, $4n+3\ge r$, so nilpotent contributions vanish and the unit contributions have period $T$ in $n$.
+\end{proof}
+\begin{corollary}\label{cor:all}
+The sequence $a_n$ is eventually periodic modulo every $m\ge1$. In particular the pair $(N,(m^2)!)$ is admissible whenever $m^2\le4N+3$.
+\end{corollary}
+\begin{proof}
+Factor $m$ into prime powers and apply the Chinese remainder theorem. The local periods in Theorems~\ref{thm:dyadic} and~\ref{thm:odd} are at most the squares of their respective moduli, hence divide $(m^2)!$. The cutoff condition dominates all local cutoffs. The case $m=1$ is immediate.
+\end{proof}
+
+\section{Exact classification by finite and centered moments}\label{sec:exact}
+We use the following elementary fact about periodic tails. If $(N,T)$ is admissible, its least eventual period $d$ divides $T$, and the least-period identity holds already from $N$. Indeed, a tail with period $T$ can be regarded as a periodic word; if an identity holds sufficiently far along it, adding large multiples of $T$ transports the identity back to any index at least $N$. The set of shifts preserving that periodic word is a subgroup of $\Z$, generated by its least positive member. Also a multiple of the least period cannot start earlier than the least-period tail: on an earlier tail preserved by that multiple, translate the least-period identity from a sufficiently large index. Thus the earliest start for every admissible positive shift is the same. In particular $s(m)$ and $d(m)$ combine by maximum and least common multiple, respectively, over coprime factors of $m$.
+
+For $m=p^r$ and $N,T$ as in Theorem~\ref{thm:odd}, put
+\[
+M_t(n)=\sum_{b\in G_m}w_b b^{4n+3}(b^{4t}-1).
+\]
+\begin{theorem}[Exact finite formulas]\label{thm:exact}
+With weights from~\eqref{eq:weights},
+\begin{align*}
+s(m)&=\max\bigl(\{0\}\cup\{n+1:0\le n<N,\ M_T(n)\ne0\}\bigr),\\
+d(m)&=\min\{t>0:t\mid T,\ M_t(N+j)=0\text{ for }0\le j<m^2\}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+The first formula tests exactly the failing indices before the known cutoff, using the periodic-tail fact above. For the second, $M_t$ is a sum of at most $m^2$ exponential modes with bases $b^4$. It satisfies the monic recurrence with characteristic polynomial $\prod_{b\in G_m}(X-b^4)$. Vanishing on $m^2$ consecutive indices therefore forces vanishing at every subsequent index, over the ring as well as over a field. Conversely every eventual shift vanishes on the tested window if it is a period of the periodic word from $N$. The candidate set is nonempty because it contains $T$.
+\end{proof}
+
+For a compressed test, choose a local ring $R$ as follows: use $G_m$ for an inert prime and $\Z/m\Z$ for a split prime, evaluating $i$ at a chosen root $\iota$. Its maximal ideal is $(p)$ and its residue field is denoted by $k$. Let $w_b$ now denote the quotient weights in the corresponding group algebra over $R$. Write $\lambda_b=b^4$ and $u_b=w_b b^3$. For each nonzero residue $c\in k$, choose a lift $t_c\in R$.
+\begin{theorem}[Centered residue-cluster criterion]\label{thm:cluster}
+A pair $(S,t)$, $t>0$, is admissible modulo $m$ if and only if $S\ge s(m)$ and, for every nonzero $c\in k$ and $0\le j<r$,
+\begin{equation}\label{eq:cluster}
+\sum_{\bar\lambda_b=c}u_b(\lambda_b^t-1)(\lambda_b-t_c)^j=0\quad\text{in }R.
+\end{equation}
+Here the bar denotes reduction to $k$. In the split case one scalar evaluation suffices because the represented sequence is scalar. Equivalently one can work componentwise under the Gaussian CRT isomorphism.
+\end{theorem}
+\begin{proof}
+Nilpotent bases disappear eventually. The difference sequence on the remaining unit modes is periodic from zero, so eventual vanishing is equivalent to vanishing everywhere for this unit-mode part. For a residue cluster $c$, let $f_c(n)=\sum_{\bar\lambda_b=c}u_b(\lambda_b^t-1)\lambda_b^n$. The polynomial $(X-t_c)^r$ annihilates $f_c$ when $X$ is the forward shift. For distinct residues the differences $t_c-t_{c'}$ are units. Consequently the powers $(X-t_c)^r$ are pairwise comaximal in $R[X]$ (first the linear factors are comaximal, then their powers are). Polynomial CRT provides a shift operator that is the identity on the chosen cluster and zero on all other clusters. Thus $\sum_c f_c=0$ if and only if each $f_c=0$.
+Inside one cluster the binomial theorem and nilpotence give
+\[
+f_c(n)=\sum_{j=0}^{r-1}\binom nj t_c^{n-j}\sum_{\bar\lambda_b=c}u_b(\lambda_b^t-1)(\lambda_b-t_c)^j,
+\]
+where terms with $j>n$ are omitted. If all moments vanish, so does $f_c$. Conversely, testing $f_c(0),\ldots,f_c(r-1)$ successively gives a triangular system with diagonal coefficient 1, so all moments vanish. This proves the equivalence for eventual shifts; the cutoff condition follows from the periodic-tail fact. The argument uses no cancellation of a nonunit in the split ring.
+\end{proof}
+\begin{corollary}[Odd primes]\label{cor:prime}
+For $r=1$, group the modes by their common fourth power $\lambda$ in the residue field and set $C_\lambda=\sum_{b^4=\lambda}w_b b^3$. Then $s(p)=0$ and
+\[
+d(p)=\lcm\{\ord(\lambda):\lambda\ne0,\ C_\lambda\ne0\},
+\]
+with empty least common multiple 1. If a known period is $T$ and more than $T/2$ distinct modes are active, then it is minimal.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:odd} gives the zero cutoff. At precision one,~\eqref{eq:cluster} is precisely $C_\lambda(\lambda^t-1)=0$ in a field. Thus each active mode must have order dividing $t$. If $d<T$, then $d\mid T$ and $d\le T/2$; a polynomial $X^d-1$ of degree $d$ cannot vanish at more than $T/2$ distinct elements. The last sufficient condition is not asserted to hold for every prime.
+\end{proof}
+
+\section{Evaluation of several prime-power towers}\label{sec:towers}
+\begin{lemma}[Lifting a sharp seed period]\label{lem:lift}
+Let $p$ be odd. Set $e=(p^2-1)/4$ in the inert case and $e=(p-1)/4$ in the split case. If $d(p)=e$ and the shift $e$ fails to be an eventual period modulo $p^2$, then $d(p^r)=ep^{r-1}$ for every $r\ge1$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{thm:odd} provides the upper witness $ep^{r-1}$. Reducing any eventual period modulo $p$ shows that it is divisible by $e$. For $r\ge2$, it suffices to rule out the penultimate shift $ep^{r-2}$. Work in the local ring used in Theorem~\ref{thm:cluster}, choosing compatible scalar roots in the split case. Write $L=4e$. A unit $b$ satisfies $b^L=1+pv_b$, so
+\[
+b^{Lp^{r-2}}-1\equiv p^{r-1}v_b\pmod{p^r}.
+\]
+At sufficiently large $n$, the nonunits have disappeared. The difference at the penultimate shift is therefore $p^{r-1}$ times the sum of $w_b b^{4n+3}v_b$ over units. Reduced modulo $p$, this sum depends only on the quotient coefficients reduced modulo $p$ and on frequency positions modulo $p^2$: $v_b\bmod p$ is determined by $b\bmod p^2$. Quotient reduction is compatible with the group algebra maps, since they preserve $F,D$ and the inverse of $D$. Hence the reduced sum is the same one that detects failure of shift $e$ modulo $p^2$. That failure occurs at arbitrarily large indices (the latter sequence has a pure period by Theorem~\ref{thm:odd}). The same indices, chosen beyond the nilpotent cutoff at precision $r$, witness failure of the penultimate shift because multiplication by $p^{r-1}$ detects a nonzero residue in the local ring. The least eventual period is a divisor of $ep^{r-1}$ and a multiple of $e$, so it must equal $ep^{r-1}$.
+\end{proof}
+
+\begin{theorem}[Four exact towers]\label{thm:four}
+For all $r\ge1$, $d(3^r)=2\cdot3^{r-1}$, $d(5^r)=5^{r-1}$, $d(7^r)=12\cdot7^{r-1}$, and $d(13^r)=3\cdot13^{r-1}$.
+\end{theorem}
+\begin{proof}
+Use the recurrence~\eqref{eq:rec} to check the pure residue words at precision one. For $p=3,5,7,13$ and corresponding $e=2,1,12,3$, they are respectively
+\[
+(1,2),\quad(1),\quad(1,1,6,6,3,1,2,4,4,5,6,3),\quad(1,6,2).
+\]
+None has a proper period dividing its length. At precision two, the respective differences $a_{n+e}-a_n\bmod p^2$ at $n=1,0,2,0$ are $3,20,28,130$, all nonzero. Lemma~\ref{lem:lift} gives the claim. The recurrence and finite word tests are also provided in the computational supplement.
+\end{proof}
+
+We next distinguish the least preperiod from its upper bound. In the inert case use Gaussian coordinates at modulus $p^2$; in the split case use a scalar root of $-1$ at modulus $p^2$. Reduce quotient coefficients modulo $p$ while retaining frequency positions modulo $p^2$. In this mixed group algebra the quotient is
+\begin{equation}\label{eq:mixed}
+V=FD^{p^2-1}=FD^{p-1}(D^{(p)})^{p-1},
+\end{equation}
+where $D^{(p)}$ is obtained by multiplying frequency positions by $p$. The equality uses Frobenius and the fact that the coefficients of $D$ are scalar. For $k>0$ define
+\[
+H_k=\sum_{b\in pG_{p^2}}V_b (b/p)^k\pmod p
+\]
+in the inert case, with the analogous scalar sum in the split case. The residue of $b/p$ is well defined. At precision $p^r$ use the same local factor and let $b=pu$ denote a nilpotent mode. Its contribution at Hurwitz index $k=4n+3$ is $p^k$ times its weight times $u^k$. For the reference shift $T$ of Theorem~\ref{thm:odd}, $4(n+T)+3\ge r$ whenever $n\ge0$; unit terms are unchanged, and the shifted nilpotent terms vanish. The negative of the difference is the sum of the unshifted nilpotent terms. For $k<r$ its value after factoring $p^k$ and reducing modulo $p$ is exactly $H_k$, by the same quotient transport as in Lemma~\ref{lem:lift}. In particular $H_k\ne0$ forces failure at $n$. If $k=r-1$, vanishing of $H_k$ also proves that the difference itself vanishes modulo $p^r$.
+
+\begin{theorem}[Exact preperiods at 3 and 7]\label{thm:pre}
+For all $r\ge1$, $s(3^r)=s(7^r)=\lfloor r/4\rfloor$.
+\end{theorem}
+\begin{proof}
+For $p=3$ and $7$, nonzero residues of the Gaussian field have orders dividing $p^2-1$. Thus $H_{4n+3}$ is periodic in $n$ with period dividing 2 and 12, respectively. Using~\eqref{eq:FD} and~\eqref{eq:mixed}, the corresponding vectors of moments (represented by their scalar residues) are
+\begin{align*}
+p=3 &: (2,1),\\
+p=7 &: (6,6,1,1,4,6,5,3,3,2,1,4).
+\end{align*}
+They are computed by finite convolutions on $(\Z/p^2\Z)^2$ followed by the displayed sum; an exact implementation is provided with the paper. These nonzero vectors and their transport from the original coefficients are also formalized in Lean. Set $N=\lfloor r/4\rfloor$. If $N=0$, the known bound is exact. Otherwise at $n=N-1$, $k=4N-1<r$ and the normalized moment is nonzero, so the reference shift fails there. The exact preperiod formula in Theorem~\ref{thm:exact} then gives $s(p^r)=N$.
+\end{proof}
+
+\begin{theorem}[Two counterexamples to a universal sharp cutoff]\label{thm:counter}
+The least preperiod modulo $11^{28}$ is 6, and the least preperiod modulo $89^{40}$ is 9. These differ from $\lfloor r/4\rfloor$.
+\end{theorem}
+\begin{proof}
+Compute~\eqref{eq:mixed} and its normalized moments by exact integer arithmetic: start with $E_0$, multiply by the five-term $D$ exactly $p-1$ times and by its dilated version exactly $p-1$ times, and then by $F$. Reduce coefficients modulo $p$ after each operation. In the split case the scalar frequency group has size $p^2$ and a root of $-1$ is found modulo $p^2$; otherwise use pairs. This yields
+\[
+\begin{array}{c|cc}
+ p & \text{earlier nonzero moment}&\text{last moment before cutoff}\\\hline
+ 11&H_{23}=1&H_{27}=0\\
+ 89&H_{35}=85&H_{39}=0.
+\end{array}
+\]
+All entries can be independently reproduced by the finite arithmetic script. At $r=28,40$, respectively, the last moments correspond to $k=r-1$, so those differences vanish. The earlier moments are nonzero and correspond to the immediately preceding index, so those differences do not vanish. Theorem~\ref{thm:exact} gives the stated preperiods. These finite computations are not claimed as separately kernel-checked Lean theorems.
+\end{proof}
+This completes the proof of Theorem~\ref{thm:summary}: the decimal period 100 follows by CRT from the pure dyadic period modulo 8, the period $25$ modulo 125 (Theorem~\ref{thm:four}), and the zero cutoff from Theorem~\ref{thm:odd} at $r=3$.
+
+\section{Application to a spectral-moment coefficient}\label{sec:pxp}
+Let $A_\ell$ be the adjacency matrix of the graph on binary strings of length $\ell$ with no adjacent ones, adjacent when they differ in a single position. This is the unit-coupling, open-chain PXP adjacency matrix. For $m\ge1$ put
+\[
+\sum_{\ell\ge0}\operatorname{tr}(A_\ell^{2m})z^\ell
+   =\frac{P_m(z)}{(1-z-z^2)^{m+1}}.
+\]
+The polynomial existence and degree bound $\deg P_m\le3m-2$ are established by the finite walk and trajectory recurrence in the accompanying formal development. Let $c_m=(-1)^{m-1}[z^{3m-2}]P_m(z)$ and $C_n=c_{2n+2}$. We use the exact formal identity $C_n=4(n+1)a_n$. For precision, this identity follows in the development by identifying the top coefficient with the chain count of $m$ compatible two-flip trajectories, then evaluating its generating function:
+\[
+c_{m+1}=(2m+2)(2m+1)!\,[x^{2m+1}]
+\frac{\sinh x-\sin x+\sin x\cosh x+\cos x\sinh x}{1+\cos x\cosh x}.
+\]
+The last two numerator terms together have support only at degrees $1\pmod4$, and the denominator has support only at degrees $0\pmod4$. Taking $m=2n+1$ and using~\eqref{eq:egf} gives the identity. The source proofs of the walk recurrence and the chain generating function are included in the supplement, with their exact declarations identified in the crosswalk. The arithmetic result below needs only the definition $C_n=4(n+1)a_n$.
+\begin{corollary}[Exact spectral coefficient arithmetic]\label{cor:pxp}
+For every $n,t\ge0$,
+\begin{align*}
+ C_n&\equiv4Q(n)\pmod{1000},\qquad Q(X)=200X^3+70X^2-129X+1,\\
+ C_{n+t}&\equiv C_n\pmod{1000}\quad\Longleftrightarrow\quad250\mid t.
+\end{align*}
+Moreover, $2^s\mid C_n$ if and only if $2^s\mid4(n+1)$ for $s\ge0$. The normalized residues $C_n/4\bmod250$ form a permutation of all 250 residues in one period.
+\end{corollary}
+\begin{proof}
+Multiply Theorem~\ref{thm:bala} by $4(n+1)$. The polynomial difference $Q(n+t)-Q(n)$ is $t$ times an integer congruent to $1\pmod{10}$, hence a unit modulo 250. This gives the pointwise collision criterion and the permutation assertion. All $a_n$ are odd, which gives the dyadic divisibility. The period is arithmetic of a specified coefficient, not a physical revival period.
+\end{proof}
+
+\section{Formal verification and scope}
+The accompanying source package uses Lean 4.36.0~\cite{Lean4} and the pinned Mathlib revision~\cite{Mathlib}. The arithmetic development comprises 81 project modules. The archived joint project build includes these modules, and its filtered axiom records are supplied with the arithmetic sources; the recorded audits permit only \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}. The theorem crosswalk identifies the principal formal statements, including the actual permutation-count interpretation, the split and inert cutoff-and-shift theorems, and both exact preperiod towers. Corollary~\ref{cor:prime} is presented here as a mathematical consequence of the centered criterion. The two counterexamples in Theorem~\ref{thm:counter} are independent exact finite computations, distinguished from the formal certificates. The source package also identifies the PXP counting and generating-function declarations and provides a build and audit procedure. No new Lean run is implied by the editorial preparation of this article.
+
+The exact criteria in Theorems~\ref{thm:exact} and~\ref{thm:cluster} leave the finite weights to be evaluated; they do not imply a complexity bound for generating those weights. Uniform elementary formulas depending only on $p,r$ are a separate problem. The counterexamples show why the upper cutoff cannot simply be substituted for the true preperiod. The work extends the study of modular permutation enumeration to arbitrary ultimately periodic signatures and supplies exact local arithmetic for A131454; the known generating functions, Hurwitz-series machinery and related Euler-number results are not claimed as new.
+
+\paragraph{Data availability.} The supplementary archive contains Lean sources, exact dependency revisions, a theorem crosswalk, recorded arithmetic audit excerpts, and integer verification scripts. The Lean toolchain and Mathlib dependencies are obtained from the identified public sources. No experimental data were generated. No public deposit identifier has yet been assigned to this supplement.
+\paragraph{Use of AI tools.} AI tools assisted proof search, formal proof development, coding, literature search and manuscript preparation. The authors are responsible for reviewing the arguments, attribution and scientific claims.
+
+\begin{thebibliography}{99}
+\bibitem{Bala} P. Bala, Sequence A131454, \emph{The On-Line Encyclopedia of Integer Sequences}, 13 July 2007. \url{https://oeis.org/A131454}.
+\bibitem{Keigher} W. F. Keigher, On the ring of Hurwitz series, \emph{Comm. Algebra} \textbf{25} (1997), 1845--1859. \href{https://doi.org/10.1080/00927879708825957}{doi:10.1080/00927879708825957}.
+\bibitem{Alecci} G. Alecci, S. Barbero and N. Murru, Some notes on the algebraic structure of linear recurrent sequences, \emph{Ricerche Mat.}, published online 2023. \href{https://doi.org/10.1007/s11587-023-00826-5}{doi:10.1007/s11587-023-00826-5}.
+\bibitem{Shapiro} B. Shapiro, M. Shapiro and A. Vainshtein, Periodic de Bruijn triangles: exact and asymptotic results, \emph{Discrete Math.} \textbf{298} (2005), 321--333. \href{https://arxiv.org/abs/math/0302202}{arXiv:math/0302202}.
+\bibitem{Ramassamy} S. Ramassamy, Modular periodicity of the Euler numbers and a sequence by Arnold, \emph{Arnold Math. J.} \textbf{3} (2017), 519--524. \href{https://doi.org/10.1007/s40598-018-0079-0}{doi:10.1007/s40598-018-0079-0}.
+\bibitem{Gulec} B. G\"ule\c{c}, Modular periodicity of the Euler up/down numbers at odd prime powers, preprint, 2026. \href{https://arxiv.org/abs/2608.27058}{arXiv:2608.27058}.
+\bibitem{Kallat} A. Kallat, A proof of Bala's congruence conjectures for A158690, preprint, 2026. \href{https://arxiv.org/abs/2609.07238}{arXiv:2609.07238}.
+\bibitem{Lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}, Springer, 2021, pp. 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, ACM, 2020, pp. 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}
