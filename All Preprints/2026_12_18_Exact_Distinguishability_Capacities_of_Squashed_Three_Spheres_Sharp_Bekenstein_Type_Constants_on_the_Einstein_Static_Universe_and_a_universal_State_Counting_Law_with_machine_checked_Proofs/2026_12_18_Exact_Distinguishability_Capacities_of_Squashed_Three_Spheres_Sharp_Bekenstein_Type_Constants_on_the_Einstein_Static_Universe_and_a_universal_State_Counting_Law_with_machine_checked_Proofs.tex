@@ -1,0 +1,1159 @@
+\documentclass[aps,prd,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\Sthree}{S^{3}}
+
+\hypersetup{pdftitle={Exact distinguishability capacities of squashed three-spheres, sharp Bekenstein-type constants on the Einstein static universe, and a universal state-counting law, with machine-checked proofs},pdfauthor={Andrei Preece; Boris Batenin},pdfsubject={Spectral geometry and microcanonical state counting}}
+\begin{document}
+\sloppy
+
+\title{Exact distinguishability capacities of squashed three-spheres, sharp
+Bekenstein-type constants on the Einstein static universe, and a universal
+state-counting law, with machine-checked proofs}
+
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\date{17 December 2026}
+
+\begin{abstract}
+We establish exact state-counting results on squashed and round three-spheres
+and verify the counting theorems in Lean~4. For a Berger sphere
+\(S^3_{R,t}\), \(0<t\le1\), the scalar mode count at grain \(\varepsilon\)
+equals the base-sphere count if and only if
+\(t^{-2}+2>R^2/\varepsilon^2\); otherwise at least four additional modes
+contribute. For the conformal scalar, Maxwell and Dirac fields on the
+Einstein static universe, the corresponding cutoff-uniform bounds are
+\(F(n)^4\le61^n\), \(F(n)^6\le660^n\) and \(F(n)^3\le9^n\), with the
+field-specific energy units and sharp attaining cutoffs given in the text.
+For the unrestricted decoupled photon--Dirac model the sharp bound is
+\(F(n)^8\le422^n\). A bosonic ladder with at most \(Dk^2\) modes at its
+\(k\)-th frequency satisfies \(F(n)\le(4D)^n\); we also determine the
+optimal rate for each positive integer \(D\). The scalar count admits
+a separate sub-extensive entropy bound. The formalized inputs include
+explicit frame operators, the full complex spectrum of the closed
+round frame Dirac realization, and the self-adjoint weakly transverse
+Maxwell realization in the reference Hilbert space. The round volume,
+smooth associated spinor model and its chart transitions are checked,
+including the connection's Clifford contraction to the round Dirac
+expression. We state separately the physical assumptions needed for
+an interpretation as information capacity.
+\end{abstract}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Fundamental limits on information storage and processing combine three ingredients. The first
+is an entropy bound, such as Bekenstein's $S\le2\pi ER/\hbar c$~\cite{Bekenstein1981} or
+holographic bounds~\cite{Bousso1999}. The second is a speed limit for quantum evolution, the
+Margolus--Levitin theorem~\cite{MargolusLevitin1998}. The third is the thermodynamic cost of
+erasure~\cite{Landauer1961}. Together they lead to Lloyd's ``ultimate laptop''~\cite{Lloyd2000}.
+These bounds are usually stated with constants of order one and established by thermodynamic or
+asymptotic arguments.
+
+Here we look at a setting in which everything can be counted exactly: fields on a round or
+squashed three-sphere. The round-sphere capacity formulation of Ref.~\cite{W060} motivates this study. We study how the count of band-limited scalar modes changes when the Hopf fibres are
+squashed, and when the count reduces exactly to that of the base two-sphere.
+We answer these questions for the Berger family. We then pass from mode counts to quantum state counts and
+determine the optimal constant in a Bekenstein-type inequality for the conformal scalar on the
+Einstein static universe, for the Maxwell field, for the Dirac field with Pauli
+exclusion, and for the decoupled photon--Dirac Fock model, in which photons and electrons share the energy budget
+(Sec.~\ref{sec:composite}, Table~\ref{tab:fields}).
+
+The encoded counting claims listed in Table~\ref{tab:lean} are kernel-checked in
+Lean~4.36.0~\cite{Lean4} using the core library. The geometric and spectral
+formalizations use the pinned Mathlib revision~\cite{Mathlib}; see
+Sec.~\ref{sec:input}. Within the specified realizations, Lean checks the
+intrinsic Berger graph closure, the equality of the round reference
+measure with induced Riemannian volume, the Dirac and Maxwell resolvents
+and closed domains, and the intrinsic weak Hodge description of the
+Maxwell space. In the explicit round spinor model Lean also checks the
+smooth associated bundle, its four sheet-chart transitions, the gauge
+law for the bundled Levi--Civita lift, and the equality of its Clifford
+contraction to the previously verified round Dirac expression on
+differentiable sections. This is a result for the specified model, not
+an arbitrary-manifold spin or Hodge theorem. The audit accepts only the
+standard axioms \lean{propext}, \lean{Quot.\allowbreak sound} and
+\lean{Classical.\allowbreak choice}; agreement with empirical physics and claims of
+priority are outside the kernel check (Sec.~\ref{sec:discussion}).
+
+%% ===========================================================================
+\section{Spectral input}\label{sec:input}
+
+\paragraph{Berger spheres.}
+Let $S^3_{R,t}$ be the three-sphere of radius $R$ whose metric is rescaled by $t^2$ along the
+Hopf fibres, with the base $S^2(R/2)$ fixed. The scalar Laplacian has eigenvalues
+\begin{equation}
+\lambda_{k,j}=\frac{k(k+2)+(t^{-2}-1)(k-2j)^2}{R^2},
+\label{eq:berger}
+\end{equation}
+for $k\ge0$ and $0\le j\le k$, each with multiplicity $k+1$~\cite{Tanno1979,BettiolPiccione2013}. At $t=1$ one recovers the
+round spectrum $k(k+2)/R^2$ with multiplicity $(k+1)^2$.
+
+\paragraph{Conformal scalar.}
+On the Einstein static universe $S^3_R\times\R$, the conformally coupled massless scalar has
+single-particle frequencies $\omega_k=kc/R$, $k=1,2,\dots$, with degeneracy
+$k^2$~\cite{BirrellDavies,Ford1975}. A Fock state assigns an occupation number to each mode. In
+units of $\hbar c/R$ its energy (measured from the vacuum) is a nonnegative integer.
+
+\paragraph{Status of the spectral input: formal derivations.}
+All four spectra are derived in the Mathlib-based formal development supplied as Supplemental Material
+(Lean~4.36.0 and the pinned Mathlib revision), with the standard axioms only. Write $H_k$ for the harmonic
+homogeneous polynomials of degree $k$ on $\R^4$ and $E_1,E_2,E_3$ for the left-invariant frame
+of $S^3=SU(2)$, $E_1=L_{01}+L_{32}$, $E_2=L_{02}+L_{13}$, $E_3=L_{03}+L_{21}$ with
+$L_{ab}=x_a\partial_b-x_b\partial_a$.
+\begin{itemize}
+\item \emph{Scalar} (\lean{APEX.\allowbreak S3.\allowbreak SpectrumS3.\allowbreak scalar\_\allowbreak spectrum\_\allowbreak S3}): $\dim H_k=(k+1)^2$; the
+spherical Laplacian acts on $H_k$ by $-k(k+2)$; $H_k\perp H_l$ in $L^2(S^3)$ for $k\ne l$ with
+respect to the surface measure (proved by Gaussian integration by parts and polar
+coordinates, \lean{APEX.\allowbreak S3.\allowbreak Orth.\allowbreak sphere\_\allowbreak orthogonal}); $\bigoplus_k H_k$ is dense in
+$L^2(S^3)$. Hence the conformal frequencies $k$ with degeneracy $k^2$
+(\lean{conformal\_\allowbreak frequency}).
+\item \emph{Berger} (\lean{APEX.\allowbreak S3.\allowbreak Berger.\allowbreak berger\_\allowbreak eigen}, \lean{berger\_\allowbreak multiplicity}): the
+bigraded spaces $H_{p,q}$ in $z,\bar z$ have dimension $p+q+1$ and are eigenspaces of
+$\Delta_S+(t^{-2}-1)V^2$ ($V$ the Hopf field) with eigenvalue
+$-(k(k+2)+(t^{-2}-1)(p-q)^2)$, which is Eq.~\eqref{eq:berger}.
+\item \emph{Dirac} (\lean{APEX.\allowbreak S3.\allowbreak Dirac.\allowbreak dirac\_\allowbreak spectrum}, \lean{dirac\_\allowbreak degeneracy}): the
+frame satisfies $[E_1,E_2]=2E_3$ (cyclic) and $E_1^2+E_2^2+E_3^2=\Delta_S$; on
+$H_k\otimes\mathbb C^2$ the operator $D_0=\sum_a\sigma_aE_a$ obeys $D_0^2=2iD_0-k(k+2)$ and
+$\operatorname{tr}D_0=0$, so $D=iD_0+\tfrac32$ has eigenvalues $k+\tfrac32$ (multiplicity
+$(k+1)(k+2)$) and $-(k+\tfrac12)$ (multiplicity $k(k+1)$); each $|D|=n+\tfrac32$ has multiplicity
+$2(n+1)(n+2)$.
+\item \emph{Maxwell} (\lean{APEX.\allowbreak S3.\allowbreak Maxwell.\allowbreak maxwell\_\allowbreak spectrum}, \lean{maxwell\_\allowbreak degeneracy}): on
+$H_k\otimes\mathbb C^3$ the frame curl $(\mathrm{curl}\,a)_i=\epsilon_{ijk}E_ja_k-2a_i$ satisfies
+$\mathrm{curl}\circ\mathrm{grad}=0$ and $\mathrm{div}\circ\mathrm{curl}=0$; for $k\ge1$ its
+eigenvalues are $0$ (multiplicity $(k+1)^2$, exactly the gradients), $k$ (multiplicity
+$(k-1)(k+1)$) and $-(k+2)$ (multiplicity $(k+1)(k+3)$), and the nonzero eigenspaces are
+divergence-free. The transverse modes with $|\mathrm{curl}|=n$, i.e.\ photon frequency $n$,
+therefore span $2(n^2-1)$ dimensions for every $n\ge2$.
+\end{itemize}
+\paragraph{Frame geometry (formal).}
+The link between these operators and the round metric is also proved, as polynomial
+identities on $\R^4$ with $q=\sum_ix_i^2$ (\lean{APEX.\allowbreak S3.\allowbreak Frame.\allowbreak *}). Let
+$F_1=L_{01}+L_{23}$, $F_2=L_{02}+L_{31}$, $F_3=L_{03}+L_{12}$ be the second $SU(2)$ family.
+For both families: the fields are tangent to every sphere ($E_aq=0$, \lean{E\_\allowbreak tangent});
+their components satisfy $\sum_cE_a(x_c)E_b(x_c)=\delta_{ab}\,q$ (\lean{E\_\allowbreak gram}), so on $S^3$
+they form an orthonormal frame; the component matrix is antisymmetric (\lean{E\_\allowbreak killing}), so
+each field is a Killing field of $S^3$, and both its ambient divergence and the normal term
+vanish (\lean{E\_\allowbreak div}, \lean{E\_\allowbreak normal}), so its divergence on $S^3$ is zero. Moreover
+$\sum_aF_a^2=\Delta_S$, $[F_1,F_2]=-2F_3$ (cyclic), $[E_a,F_b]=0$ (\lean{F\_\allowbreak casimir},
+\lean{EF\_\allowbreak comm}), and $F_2^2+F_3^2+t^{-2}F_1^2=\Delta_S+(t^{-2}-1)F_1^2$ (\lean{berger\_\allowbreak frame}).
+
+\paragraph{Intrinsic Berger Hessian trace and its closure (formal).}
+For $t>0$, the complexified intrinsic Hessian trace on restrictions of
+ambient $C^2$ functions is the weighted sum of actual frame squares, with
+weights $t^{-2},1,1$. Invariance of the round measure under the frame flows
+and the product rule give integration by parts. The intrinsic operator is
+therefore symmetric on the stated domain in $L^2(S^3,\sigma;\mathbb C)$,
+where $\sigma$ is round measure. Testing against each element of the
+complete polynomial eigenbasis puts every smooth-domain graph pair in
+the maximal spectral graph. Conversely, every finite linear combination
+of the polynomial modes belongs to that domain, so the two graph closures
+coincide. The exact audited statements are
+\lean{BergerAmbientHessian.\allowbreak laplace\_\allowbreak ambient\_\allowbreak complex} and
+\lean{BergerHessianSymmetry.\allowbreak smooth\_\allowbreak graph\_\allowbreak closure}. The closed graph
+equals its adjoint graph in this round-measure realization
+(\lean{BergerClosedAdjoint.\allowbreak closure\_\allowbreak eq\_\allowbreak adjoint}).
+The Hopf-field coordinate intertwining is proved separately by
+\lean{BergerComplexBridge.\allowbreak hopf\_\allowbreak intertwine}.
+
+\paragraph{Volume density and smooth Maxwell and Dirac expressions (formal).}
+For any tangent triple the square root of the determinant of its Berger
+Gram matrix is $t$ times the same density for the round metric. The
+identity includes degenerate triples and therefore applies to
+common-chart densities. The resulting density-relative Berger measure
+formed from the round reference measure $\sigma$ is $t\sigma$
+(\lean{BergerVolumeDensity.\allowbreak relativeVolume\_\allowbreak eq}). For every pole,
+the production measure \(\sigma\) equals the pushforward of the
+induced-metric Gram density under the inverse stereographic chart.
+In Mathlib's chart coordinates, the density is
+\((4/(\lVert x\rVert^2+4))^3\,d^3x\).
+The proof uses the manifold chart differential, the radial Jacobian,
+change of variables, and nullity of the missing point
+(\lean{ChartMetricVolume.\allowbreak sigma\_\allowbreak eq\_\allowbreak chart\_\allowbreak round\_\allowbreak volume}).
+
+On restrictions of ambient $C^1$ coefficient functions, the actual
+Cartan $\ast d$ on the round tangent bundle has the stated curl
+coefficients; its global integral pairing is symmetric
+(\lean{RoundMaxwellGeometric.\allowbreak geom\_\allowbreak eq\_\allowbreak curl},
+\lean{RoundMaxwellGeometric.\allowbreak geom\_\allowbreak symmetric}).
+The operator defined by the Levi--Civita connection and the Clifford
+action in the chosen round global frame has the stated Pauli differential
+expression, and its sum of two global integral pairings is likewise
+symmetric (\lean{RoundDiracSmooth.\allowbreak pointwise},
+\lean{RoundDiracSmooth.\allowbreak geometric\_\allowbreak symmetry}).
+
+\paragraph{Exact geometric action on polynomial field blocks (formal).}
+The derivative along each actual left frame direction acts on complex
+polynomials by its corresponding polynomial derivation
+(\lean{RoundDiracPolynomial.\allowbreak X\_\allowbreak ambientEval}). In particular the
+Levi--Civita and Clifford expression intertwines the harmonic
+spinor blocks, with signed eigenvalue equations
+$k+3/2$ and $-k-1/2$ on the two algebraic branches.
+The Cartan curl likewise intertwines every harmonic vector block
+(\lean{RoundMaxwellPolynomial.\allowbreak geometric\_\allowbreak intertwine}).
+These are pointwise equations over all of $S^3$, not computations on
+a sample of points. They do not by themselves prove nonvanishing or
+preservation of the global Hilbert multiplicities.
+
+For a maximal diagonal graph in an orthonormal Hilbert basis, a
+separate Lean theorem identifies the domain by weighted square
+summability and the spectrum by the closure of the range of the
+diagonal values. If the set of diagonal values in any bounded ball is
+finite, the range itself is the spectrum
+(\lean{ApexHilbertDiagonal.\allowbreak spectrum\_\allowbreak eq\_\allowbreak range\_\allowbreak of\_\allowbreak finite\_\allowbreak norm\_\allowbreak sublevels}).
+Application to the geometric field operators requires identification
+of the completed Hilbert bases and their domains. The classical
+comparison targets are the round spin Dirac spectrum~\cite{KlingSchueth2022}
+and the signed coexact curl spectrum~\cite{Baer2019}.
+
+The $L^2(\sigma)$ graphs of the geometric frame Dirac and Cartan curl
+on ambient-restrictable $C^1$ coefficients are closable: their graph
+closures are single-valued (\lean{RoundDiracL2.\allowbreak closure\_\allowbreak single\_\allowbreak valued},
+\lean{RoundMaxwellTransverse.\allowbreak closure\_\allowbreak single\_\allowbreak valued}).
+For curl, the entire closed graph has range orthogonal to the span
+of the smooth exact gradients used in the formalization; curl
+annihilates those gradients. This is only one inclusion and does not
+identify the closed weakly transverse space with the full coexact
+Hodge range.
+
+\paragraph{Closed geometric frame Dirac graph and full spectrum (formal).}
+The frame-geometric Dirac operator on the unit round sphere acts
+diagonally in a complete orthonormal eigenbasis in reference \(L^2(\sigma)\).
+The closure of its graph on ambient-restrictable \(C^1\) coefficients is
+exactly the maximal weighted-square-summability graph. The signed
+eigenvalues are \(\pm(k+3/2)\), \(k\ge0\), with complex multiplicity
+\((k+1)(k+2)\) each. Outside these values the shifted graph defines a unique
+bounded inverse for every right-hand side. Thus the exclusion is for the
+full complex spectrum of this realization
+(\lean{RoundDiracSpectrum.\allowbreak full\_\allowbreak spectrum}), not just for point spectrum.
+
+\paragraph{Closed geometric Maxwell graph (formal).}
+The closed span of smooth Cartan-curl outputs is the orthogonal complement
+of the smooth gradient span. Its nonzero harmonic modes form a dense
+family in that space. The actual restricted geometric graph closes to
+precisely the modal graph, which equals its Hilbert adjoint; the analogous
+full graph equality includes the gradient modes
+(\lean{RoundMaxwellCore.\allowbreak geometric\_\allowbreak transverse\_\allowbreak closed\_\allowbreak domain},
+\lean{RoundMaxwellCore.\allowbreak geometric\_\allowbreak transverse\_\allowbreak self\_\allowbreak adjoint}).
+
+The full closed kernel is the closure of the stipulated smooth exact
+gradients. Every reference \(L^2\) one-form splits orthogonally into
+a vector in that kernel and a weakly transverse vector. The closed
+transverse graph equals the part of the full closed graph on the
+transverse space
+(\lean{MaxwellKernelSplitting.\allowbreak geometric\_\allowbreak kernel\_\allowbreak eq\_\allowbreak exact\_\allowbreak closure},
+\lean{MaxwellKernelSplitting.\allowbreak transverse\_\allowbreak closed\_\allowbreak is\_\allowbreak full\_\allowbreak part}).
+This is a graph decomposition in the specified Hilbert realization;
+it does not import an unverified global Hodge-star identification.
+
+
+
+For this same closed weakly transverse realization, the signed point
+spectrum is exactly \(\{\pm n:n=2,3,\ldots\}\), with complex
+multiplicity \(n^2-1\) for each sign. The finite polynomial eigenspaces
+embed injectively and exhaust the corresponding global point
+eigenspaces
+(\lean{RoundMaxwellExactPoint.\allowbreak point\_\allowbreak spectrum\_\allowbreak exact},
+\lean{RoundMaxwellExactPoint.\allowbreak exact\_\allowbreak paired\_\allowbreak multiplicities}).
+The signed eigenvectors form a complete orthonormal basis of this
+weakly transverse Hilbert space. The maximal closed domain consists
+exactly of the vectors with \(\sum_i|\lambda_i\widehat u_i|^2<\infty\).
+Outside the displayed set the shifted closed graph has a unique bounded
+inverse. Thus the set is the full complex spectrum, not only the point
+spectrum of this realization
+(\lean{RoundMaxwellSpectrum.\allowbreak modes\_\allowbreak dense},
+\lean{RoundMaxwellSpectrum.\allowbreak exact\_\allowbreak closed\_\allowbreak domain},
+\lean{RoundMaxwellSpectrum.\allowbreak full\_\allowbreak spectrum}).
+
+\paragraph{Intrinsic Maxwell core and weak Hodge splitting (formal).}
+Coefficient extension from manifold-\(C^1\) forms to ambient \(C^1\) forms
+does not restrict the intrinsic test graph; the same holds for
+manifold-\(C^2\) exact potentials. Testing the adjoint on that intrinsic
+graph identifies the range of the weak degree-two codifferential with
+the orthogonal complement of the intrinsic exact span. The harmonic
+one-form term vanishes
+(module \lean{IntrinsicMaxwellHodge}, declarations
+\lean{intrinsicDeltaTwo\_\allowbreak range}, \lean{intrinsic\_\allowbreak hodgeOne}, and
+\lean{intrinsic\_\allowbreak harmonic\_\allowbreak zero}).
+The volume comparison above identifies the reference \(L^2\) measure
+with induced round volume; this statement is specific to the round
+sphere and does not formalize an arbitrary-manifold Hodge theorem.
+
+\paragraph{Global round spinor model and connection.}
+The norm-one quaternions are algebraically identified with
+\(\mathrm{SU}(2)\). Their rotation action is a surjective topological
+double cover of \(\mathrm{SO}(3)\) with antipodal fibers. Four open
+Cayley charts cover the entire rotation group. Lean verifies the
+smoothness of the forward map and of both inverse branches in the
+embedded real coordinates, and that these branches exhaust each fiber
+(module \lean{FourSpinSectionCharts}).
+The associated quotient in the chosen frame has a global topological
+product identification for the actual Pauli action on \(\mathbb C^2\).
+The lifted round Levi--Civita coefficients are skew-Hermitian and
+satisfy the exact Clifford commutator
+(module \lean{RoundSpinConnectionCompatibility}).
+The associated quotient is equipped with a smooth manifold structure
+by transporting the product atlas; both maps of the global
+trivialization are smooth. In the four sheet charts the actual Pauli
+transition matrices are locally constant central signs and satisfy
+the triple-overlap cocycle. The bundled round covariant derivative is
+the trivial-bundle differential plus the one-form built from the
+lifted Levi--Civita coefficients. For differentiable changes of frame
+the Fr\'echet product rule yields
+\(A'=g^{-1}Ag+g^{-1}\mathrm d g\). On the four sheet overlaps the
+inhomogeneous term vanishes in every tangent direction. Finally, the
+Clifford contraction of the bundled derivative agrees pointwise on
+differentiable sections with the previously certified round Dirac
+expression (\lean{bundledDirac\_\allowbreak eq\_\allowbreak round}). This construction is stated
+in the chosen global spinor model and all four checked overlap charts.
+It is not a classification of spin connections on arbitrary manifolds.
+The physical inputs (including the Margolus--Levitin interpretation,
+\(\varepsilon=\ell_P\), and the interpretation of counts as information
+capacity) remain explicitly stated hypotheses. The decoupled photon--Dirac
+model is not interacting or gauge-constrained QED.
+
+\paragraph{Capacity.}
+Following Ref.~\cite{W060}, we define the spectral capacity at grain $\varepsilon$ of a closed manifold as the
+number of Laplace eigenmodes, counted with multiplicity, with $\sqrt\lambda\le1/\varepsilon$.
+
+%% ===========================================================================
+\section{Capacity of Berger spheres}
+
+For the integer formalization, write $t^{-2}-1=a/d$ with $a,d\in\N$ and $d\ge1$.
+The spectral formula itself holds for all real $0<t\le1$; the elementary comparisons below
+also apply directly to its real-valued summands. By Eq.~\eqref{eq:berger}
+the grain condition reads $d\,k(k+2)+a(k-2j)^2\le d R^2/\varepsilon^2$. The left-hand side is
+an integer, so the condition is equivalent to $d\,k(k+2)+a(k-2j)^2\le L$ with
+$L:=\lfloor dR^2/\varepsilon^2\rfloor$. Hence
+\begin{equation}
+\begin{aligned}N_\varepsilon(S^3_{R,t})={}&\sum_{k\ge0}\sum_{j=0}^{k}(k+1)\\&\times 
+\mathbf 1\!\left[d\,k(k+2)+a(k-2j)^2\le L\right].\end{aligned}
+\label{eq:cap}
+\end{equation}
+The sum is finite: terms with $k>L$ vanish (\lean{capK\_\allowbreak stable}). Define $M$ by
+$k<M\Leftrightarrow d\,k(k+2)\le L$ (for $d=1$, $M=\lfloor\sqrt{1+R^2/\varepsilon^2}\rfloor$),
+and $P$ by $l<P\Leftrightarrow 4d\,l(l+1)\le L$.
+
+\begin{theorem}[Monotonicity]\label{thm:mono}
+For fixed $R,\varepsilon$, $N_\varepsilon(S^3_{R,t})$ is nondecreasing in $t\in(0,1]$.
+\end{theorem}
+\begin{proof}
+Increasing $t^{-2}-1$ can only switch spectral-cutoff indicators from $1$ to $0$;
+for a fixed rational denominator this is increasing $a$ in Eq.~\eqref{eq:cap}.
+(\lean{cap\_\allowbreak antitone})
+\end{proof}
+
+\begin{theorem}[Round sphere]\label{thm:round}
+At $t=1$, $6N_\varepsilon=M(M+1)(2M+1)$.
+\end{theorem}
+\begin{proof}
+For $a=0$ the inner sum is $(k+1)^2\mathbf 1[d\,k(k+2)\le L]$. The condition holds
+exactly for $k<M$, and $6\sum_{k<M}(k+1)^2=M(M+1)(2M+1)$. (\lean{cap\_\allowbreak round}) This reproduces the round-sphere count in Ref.~\cite{W060}.
+\end{proof}
+
+\begin{theorem}[Collapse below the grain]\label{thm:collapse}
+If $t^{-2}-1>R^2/\varepsilon^2$, i.e.\ $a>L$, then $N_\varepsilon(S^3_{R,t})=P^2$. This is
+the scalar capacity of the base $S^2(R/2)$ at the same grain, whose eigenvalues are
+$4l(l+1)/R^2$ with multiplicity $2l+1$.
+\end{theorem}
+\begin{proof}
+If $k\ne2j$ then $a(k-2j)^2\ge a>L$, so only $k=2l$, $j=l$ survives. The surviving term
+contributes $2l+1$ iff $4d\,l(l+1)\le L$, i.e.\ iff $l<P$, and $\sum_{l<P}(2l+1)=P^2$.
+(\lean{cap\_\allowbreak collapse})
+\end{proof}
+
+Theorem~\ref{thm:collapse} gives a sufficient condition. The exact threshold is shifted by
+$3$ in the dimensionless squared-frequency cutoff.
+
+\begin{theorem}[Exact collapse threshold]\label{thm:threshold}
+$N_\varepsilon(S^3_{R,t})=P^2$ if and only if $L<3d+a$, i.e.\ iff
+\begin{equation}
+t^{-2}+2>\frac{R^2}{\varepsilon^2}.
+\label{eq:threshold}
+\end{equation}
+If the condition fails, $N_\varepsilon(S^3_{R,t})\ge P^2+4$.
+\end{theorem}
+\begin{proof}
+Since $3d+a$ is an integer, $\lfloor dR^2/\varepsilon^2\rfloor<3d+a$ iff
+$dR^2/\varepsilon^2<3d+a$, which is Eq.~\eqref{eq:threshold}. A mode with $k\ne2j$ has $k\ge1$,
+hence $k(k+2)\ge3$ and $(k-2j)^2\ge1$, so $d\,k(k+2)+a(k-2j)^2\ge3d+a$; if $L<3d+a$ every such
+mode is excluded and the proof of Theorem~\ref{thm:collapse} applies. Conversely, if
+$3d+a\le L$, the two modes $(k,j)=(1,0),(1,1)$, each of multiplicity $2$, are admitted. They are
+absent from the base count, whereas all the base modes remain unchanged, so
+$N_\varepsilon\ge P^2+4$. (\lean{cap\_\allowbreak collapse\_\allowbreak iff}; checks: $d=1$, $L=100$ gives $N=25$ at
+$a=98$ and $N=29$ at $a=97$.)
+For arbitrary real $t$, the least nonbase squared frequency in units $R^{-2}$ is
+$t^{-2}+2$, attained at the same two labels. This proves Eq.~\eqref{eq:threshold}
+directly without a rationality assumption.
+\end{proof}
+
+\begin{corollary}[Sandwich]\label{cor:sandwich}
+For every $t\le1$: $P^2\le N_\varepsilon(S^3_{R,t})\le M(M+1)(2M+1)/6$.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{thm:mono}--\ref{thm:collapse}. (\lean{cap\_\allowbreak sandwich})
+\end{proof}
+
+\begin{remark}
+For fixed $t>0$ in the limit $R/\varepsilon\to\infty$, Weyl's law gives
+$N_\varepsilon\simeq t\,(R/\varepsilon)^3/3$, since the volume is $2\pi^2R^3t$. An independent
+count at $R^2/\varepsilon^2=10^4$ gives $N=33\,122$ at $t=0.1$, against the Weyl value
+$33\,333$. Past the threshold of Theorem~\ref{thm:threshold}, $N=P^2\simeq(R/2\varepsilon)^2
+=A_{\rm base}/(4\pi\varepsilon^2)$. In this model volume scaling therefore turns into area
+scaling through Kaluza--Klein reduction of the fibre. The area is that of the base, and the
+constant is not the Bekenstein--Hawking $1/4\ell_P^2$. This is a spectral mode-counting result; it does not identify mode counting with gravitational
+entropy.
+\end{remark}
+
+%% ===========================================================================
+\section{Fock-state counting on the Einstein static universe}
+
+Let $\mathcal L_N$ be the list of modes with $k\le N$, where frequency $k$ appears $k^2$
+times. Let $F_N(n)$ be the number of occupation vectors on $\mathcal L_N$ with energy at most
+$n$ (in units $\hbar c/R$). In Lean, $F$ is defined by the recursion
+$F_{f::r}(n)=F_r(n)+\mathbf 1[1\le f\le n]\,F_{f::r}(n-f)$: either the first mode is empty, or
+one quantum is removed from it. Modes with $k>n$ do not contribute, so $F(n):=F_N(n)$ is
+independent of $N\ge n$. Its values $1,2,7,21,61,162,428,1077,\dots$ are the partial sums of
+OEIS A023871~\cite{OEIS}, the Euler transform of the squares.
+
+\begin{lemma}[Last quantum]\label{lem:last}
+For any mode list $L$ and any sublist $h$ peeled off the front,
+$F_{h\cdot L}(n)\le F_L(n)+\sum_{g\in h,\,g\le n}F_{h\cdot L}(n-g)$.
+\end{lemma}
+
+\begin{lemma}[Truncated generating function]\label{lem:gf}
+For any finite list $L$ and all $n$,
+$F_L(n)\prod_{f\in L}(2^f-1)\le2^n\prod_{f\in L}2^f$. That is,
+$F_L(n)\le2^n\prod_{f\in L}(1-2^{-f})^{-1}$.
+\end{lemma}
+\begin{proof}
+Induct on $L$ and, inside, on $n$. Use the recursion for $F$ and
+$(2^f-1)+1=2^f$. (\lean{fock\_\allowbreak prod\_\allowbreak bound})
+\end{proof}
+
+\begin{theorem}[Uniform exponential bound]\label{thm:four}
+For every cutoff $N$ and every $n$: $F_N(n)\le4^n$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:last} with $h=\mathcal L_N$ and strong induction reduce the claim to
+$1+\sum_{k=1}^{n}k^24^{n-k}\le4^n$. This follows from the identity
+$27\sum_{k=1}^{n}k^24^{n-k}=20\cdot4^n-9n^2-24n-20$. (\lean{fock\_\allowbreak conformal\_\allowbreak le})
+\end{proof}
+
+\begin{theorem}[Sharp constant]\label{thm:sharp}
+For every cutoff $N$ and every $n\ge0$,
+\begin{equation}
+F_N(n)^4\le61^n,
+\end{equation}
+and $F_N(4)=61$ for every $N\ge4$. Consequently
+\begin{equation}
+\sup_{n\ge1}\frac{\ln F(n)}{n}=\frac{\ln61}{4}=1.02772\ldots,
+\end{equation}
+and the supremum is attained at $n=4$.
+\end{theorem}
+\begin{proof}
+\emph{Low modes.} Let $\mathcal L_{20}$ be the list of the $2870$ modes with $k\le20$.
+Lemma~\ref{lem:gf} gives $F_{\mathcal L_{20}}(n)\le C_{20}2^n$ with
+$C_{20}=\prod_{k\le20}(1-2^{-k})^{-k^2}$. The integer inequality
+$10\prod 2^f\le6471\prod(2^f-1)$ is checked exactly by the kernel, so $C_{20}\le647.1$.
+(\lean{low\_\allowbreak const}, \lean{fock\_\allowbreak low})
+
+\emph{High modes.} Apply Lemma~\ref{lem:last} with $h$ the modes $20<k\le N$ and induct on
+$n$. With the closed form
+\begin{equation}
+\sum_{k=21}^{n}k^22^{n-k}=486\cdot2^{n-20}-n^2-4n-6\qquad(n\ge20),
+\end{equation}
+the high-mode sum is at most $2^n/1000$. Hence $9990\,F_N(n)\le6471000\cdot2^n$ uniformly in
+$N$ (\lean{fock\_\allowbreak two\_\allowbreak pow}). Since $6471000^4\,16^{20}\le9990^4\,61^{20}$ and $16<61$, this
+gives $F_N(n)^4\le61^n$ for $n\ge20$.
+
+\emph{Small energies.} For $n\le19$ only modes with $k\le19$ contribute. A dynamic programme
+\lean{compRow} is proved equal to $F$ (\lean{compRow\_\allowbreak correct}) and evaluated by the kernel
+(\lean{decide +kernel}, about $20$\,s). It returns $F(0..19)=1,2,7,21,61,\dots,18660219$, and
+each value satisfies $F(n)^4\le61^n$, with equality at $n=4$. (\lean{fock\_\allowbreak sharp},
+\lean{fock\_\allowbreak four})
+\end{proof}
+
+\begin{corollary}[Entropy and cost per bit]\label{cor:bits}
+For a real cutoff $E\ge0$, let $n=\lfloor ER/(\hbar c)\rfloor$ and let $S=\ln F(n)$ be the microcanonical entropy. The integer bound and $n\le ER/(\hbar c)$ give
+\begin{equation}
+S\le\frac{\ln61}{4}\,\frac{ER}{\hbar c}=0.1636\times\frac{2\pi ER}{\hbar c}.
+\end{equation}
+This is a factor $6.1$ below Bekenstein's bound, uniformly in the cutoff. Storing $b$ bits
+requires $E\ge(4\ln2/\ln61)\,b\,\hbar c/R=0.674\,b\,\hbar c/R$. The weaker integer form
+$b\le2n$ is kernel-checked (\lean{bits\_\allowbreak le\_\allowbreak twice\_\allowbreak energy}).
+\end{corollary}
+
+\begin{remark}[Speed--memory balance]
+By the Margolus--Levitin theorem~\cite{MargolusLevitin1998}, a system with mean energy $E$
+above its ground state needs at least $\pi\hbar/2E$ to evolve into an orthogonal state. With
+$E=n\hbar c/R$, the antipodal light-travel time $\pi R/c$
+therefore allows at most $2n$ orthogonal steps, while Corollary~\ref{cor:bits} allows at most
+$1.483\,n$ bits. These are two separate ceilings at the same energy, in the spirit of
+Lloyd~\cite{Lloyd2000}. Their quotient $2/1.483\approx1.35$ compares the ceilings; it is
+\emph{not} a bound on the ratio of steps to bits for a given state, which can take any value
+(a stationary state makes no orthogonal step at all). The Margolus--Levitin step is physical
+input and is not formalized.
+\end{remark}
+
+\begin{remark}[Asymptotics]
+Meinardus' theorem~\cite{Meinardus1954,Kotesovec2015} gives
+$\ln F(n)\sim\frac43(\pi^4/15)^{1/4}n^{3/4}\approx2.128\,n^{3/4}$. The ratio $\ln F/n$
+therefore tends to zero. Theorem~\ref{thm:sharp} is a statement about the worst case, which
+occurs at the small energy $n=4$.
+\end{remark}
+
+%% ===========================================================================
+\section{A universal state-counting law}\label{sec:universal}
+
+Theorem~\ref{thm:four} uses only the size of the degeneracies, not their origin. Let $L$ be any
+finite list of positive integers (single-particle frequencies in units of $\omega_0$), and let
+$c_k(L)$ be the number of entries equal to $k$.
+
+\begin{theorem}[Universal law]\label{thm:universal}
+If $c_k(L)\le Dk^2$ for all $k\ge1$, with $D\ge1$, then $F_L(n)\le(4D)^n$ for all $n$.
+\end{theorem}
+\begin{proof}
+Regroup the last-quantum sum by frequency:
+$1+\sum_{k=1}^{n}c_k(4D)^{n-k}\le1+D^n\sum_{k=1}^{n}k^24^{n-k}\le D^n4^n$. The first step
+uses $D\cdot D^{n-k}\le D^n$; the second uses the closed form of Theorem~\ref{thm:four}.
+(\lean{fock\_\allowbreak universal})
+\end{proof}
+
+\begin{lemma}[Lowering frequencies]\label{lem:lower}
+If $L'$ is obtained from $L$ by lowering each frequency while keeping it $\ge1$, then
+$F_L(n)\le F_{L'}(n)$. (\lean{fock\_\allowbreak lower})
+\end{lemma}
+
+\paragraph{Consequences.} The spectra in items (b) and (c) are derived in Lean
+(Sec.~\ref{sec:input}); item (d) takes the spectral hypotheses as input.
+(a)~\emph{Field content adds}: the degeneracy bounds of independent fields add, so
+$D_{\rm tot}=\sum_iD_i$.
+(b)~\emph{Maxwell field on $S^3_R$}: frequencies $kc/R$, $k\ge2$, with degeneracy
+$2(k^2-1)$~\cite{BirrellDavies} (\lean{APEX.\allowbreak S3.\allowbreak Maxwell.\allowbreak maxwell\_\allowbreak degeneracy}). Hence $D=2$ and
+$F(n)\le8^n$; the sharp constant is Theorem~\ref{thm:maxwell}.
+(c)~\emph{Weyl or Dirac fermion on $S^3_R$}: the Dirac eigenvalues are $\pm(k+\tfrac32)/R$
+with multiplicity $(k+1)(k+2)$~\cite{CamporesiHiguchi1996}. In units $\omega_0=c/2R$ the
+frequencies are $m=2k+3$, and the single-particle degeneracy (particles and antiparticles) is
+at most $m^2-1$. Pauli exclusion only removes states, so $D=1$ and
+$F(E\le N\hbar c/2R)\le4^N$; with Pauli exclusion taken into account the sharp constant is
+$\tfrac13\ln9$ (Theorem~\ref{thm:dirac}).
+(d)~\emph{Any closed three-manifold}: suppose a field has spectral gap $\omega\ge\omega_0$ and
+at most $Dk^2$ modes in each window $k\omega_0\le\omega<(k+1)\omega_0$. Rounding the spectrum
+down to the ladder and applying Lemma~\ref{lem:lower} and Theorem~\ref{thm:universal} gives
+\begin{equation}
+S\le\ln(4D)\,\frac{E}{\hbar\omega_0}.
+\label{eq:universal}
+\end{equation}
+For an elliptic frequency operator on a smooth closed three-manifold, an $O(\omega^2)$
+Weyl remainder implies $O(k^2)$ counts in fixed-width windows. The leading Weyl
+asymptotic alone does not imply a window-by-window asymptotic; the quadratic window
+bound remains an explicit hypothesis here. Equation~\eqref{eq:universal} is the
+invariant content of the bound: it depends only on the gap and on the quadratic growth of
+the spectral density, not on the geometry. The sharp constant of
+Theorem~\ref{thm:sharp} shows that the factor $\ln4$ is not optimal for $D=1$; the optimal
+constant for every $D$ is determined in Sec.~\ref{sec:kappa}.
+
+%% ===========================================================================
+\section{End-to-end semantics and the optimal constant of each class}\label{sec:kappa}
+
+\paragraph{Semantics and generating function.}
+Let \lean{vecs}~$L\,n$ be the explicit list of occupation vectors produced by the recursion
+over modes, and let $E_L(v)=\sum_iv_if_i$.
+
+\begin{theorem}[Counting semantics]\label{thm:semantics}
+For every mode list $L$ with all frequencies $\ge1$ and every $n$: (a) $v$ is listed iff it has
+length $|L|$ and $E_L(v)\le n$; (b) no vector is listed twice; (c) the number of listed vectors
+is $F_L(n)$; and (d) $F_{f::r}(n)=\sum_{j=0}^{\lfloor n/f\rfloor}F_r(n-jf)$. Item (d) is the
+cumulative form of $\sum_nF_L(n)x^n=(1-x)^{-1}\prod_{f\in L}(1-x^f)^{-1}$.
+(\lean{mem\_\allowbreak vecs}, \lean{nodup\_\allowbreak vecs}, \lean{length\_\allowbreak vecs}, \lean{fock\_\allowbreak gf})
+\end{theorem}
+
+From (d), adjacent modes commute (\lean{fock\_\allowbreak swap}, by exchanging a double sum). So $F_L$
+depends only on the multiset of frequencies. If every frequency occurs in $L$ at most as often
+as in $L'$, then $F_L\le F_{L'}$ (\lean{fock\_\allowbreak dominated}). Every list of the class
+$\mathcal C_D$, in which all frequencies are $\ge1$ and at most $Dk^2$ equal $k$, is therefore
+dominated by the extremal list with exactly $Dk^2$ modes at each $k\le N$
+(\lean{class\_\allowbreak dominated}).
+
+\begin{theorem}[Optimal constants]\label{thm:kappa}
+Let $\kappa(D)=\sup\{n^{-1}\ln F_L(n):L\in\mathcal C_D,\ n\ge1\}$. Then
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$D$ & $\kappa(D)$ & attained at & $F$\\
+\midrule
+$1$ & $\tfrac14\ln61\approx1.0277$ & $n=4$ & $61$\\
+$2$ & $\tfrac12\ln14\approx1.3195$ & $n=2$ & $14$\\
+$3$ & $\tfrac12\ln22\approx1.5455$ & $n=2$ & $22$\\
+$4$ & $\tfrac12\ln31\approx1.7170$ & $n=2$ & $31$\\
+$5$ & $\tfrac12\ln41\approx1.8568$ & $n=2$ & $41$\\
+$6$ & $\tfrac12\ln52\approx1.9756$ & $n=2$ & $52$\\
+$7$ & $\ln8\approx2.0794$ & $n=1,2$ & $8,\,64$\\
+$8$ & $\ln9\approx2.1972$ & $n=1$ & $9$\\
+$9$ & $\ln10\approx2.3026$ & $n=1$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every $L\in\mathcal C_D$ and every $n$, $F_L(n)^{e}\le T^{n}$ with the listed
+$T=F$ and $e$ equal to the attaining $n$ ($e=4$, $T=61$ for $D=1$), and equality is attained by
+the extremal list. (\lean{kappa\_\allowbreak 1}, \dots, \lean{kappa\_\allowbreak 9})
+\end{theorem}
+\begin{proof}
+For $D\ge2$, a single generic theorem (\lean{sharp\_\allowbreak generic}) turns four certificates into
+the bound for all $n$ and all cutoffs. The certificates are: an exact integer bound on
+$\prod_{k\le13}(1-3^{-k})^{-Dk^2}$; the tail estimate $k^22^k\le3^k$ ($k\ge13$), which gives
+$2^{13}\sum_{k>13}k^23^{n-k}\le3^n$; one inequality at the threshold $n_0\in[11,15]$; and the
+exact values $F(n)$ for $n<n_0$. The exact values come from the verified dynamic programme of
+Theorem~\ref{thm:sharp}. All certificates are checked by the kernel.
+\end{proof}
+
+For $2\le D\le7$ the maximum sits at $n=2$, where $F=1+5D+D(D+1)/2$ (vacuum, one quantum at
+$k=1$ or $k=2$, two quanta at $k=1$). For $D\ge7$ it sits at $n=1$, where $F=D+1$. The two
+coincide at $D=7$. The pattern continues for every $D\ge7$, now with a machine-checked proof
+for symbolic $D$.
+
+\begin{lemma}[Energy identity]\label{lem:energy}
+For every mode list $L$ and every $n$,
+\[
+n\,F_L(n)=\sum_{m<n}F_L(m)+\sum_{g\in L,\,g\ge1}\ \sum_{j\ge1,\ jg\le n}g\,F_L(n-jg).
+\]
+(\lean{fock\_\allowbreak energy})
+\end{lemma}
+\begin{proof}
+Sum the energy over all states of energy $\le n$ in two ways. Per state it is
+$\sum_ig_iv_i$; a mode $g$ contributes $g$ once for every $j\le v_g$, and the states with
+$v_g\ge j$ and energy $\le n$ are counted by $F_L(n-jg)$. Per energy level $m$ it is
+$\sum_m m\,p(m)=nF_L(n)-\sum_{m<n}F_L(m)$. In Lean the identity is proved by induction on
+$L$ and strong induction on $n$, from the recursion defining $F_L$. It is the cumulative form
+of the classical $np(n)=\sum_js(j)p(n-j)$, $s(j)=\sum_{g\mid j}g$.
+\end{proof}
+
+\begin{theorem}[All $D\ge7$]\label{thm:kappaall}
+For every $D\ge7$, every mode list $L$ with at most $Dk^2$ modes at each frequency $k$, and
+every $n$, $F_L(n)\le(D+1)^n$, with equality at $n=1$ for the extremal list. Hence
+$\kappa(D)=\ln(D+1)$ for all $D\ge7$. (\lean{fock\_\allowbreak class\_\allowbreak le}, \lean{kappa\_\allowbreak ge7})
+\end{theorem}
+\begin{proof}
+Put $r=D+1$ and assume $F_L(m)\le r^m$ for $m<n$. Group the inner sum of
+Lemma~\ref{lem:energy} by frequency. For $1\le k\le n$ the geometric tail obeys
+$D\sum_{j\ge1,\,jk\le n}r^{n-jk}+1\le r^{n+1-k}$, and $D\sum_{m<n}r^m=r^n-1$. Multiplying the
+identity by $D$ therefore gives $DnF_L(n)\le r^n-1+DW$ with
+$W+\sum_{k\le n}k^3\le\sum_{k\le n}k^3r^{n+1-k}$. It remains to show
+$r^n+DW\le Dnr^n+1$. For $n=1$ this is an equality. For $n=2$ it reduces to $7D^2\le D^3$,
+i.e.\ $D\ge7$; this is the origin of the threshold. For $n\ge3$, with
+$V_n=\sum_{k\le n}k^3r^{n-k}$ one has $7V_n\le19r^{n-1}$: directly for $n=3,4$, and for
+$n\ge5$ by induction on the invariant $7V_n+2\cdot4^{n-1}\le19r^{n-1}$, using
+$7(j+6)^3\le8\cdot4^{j+4}$. Then $7(r^n+DW)\le(1+19)Dr^n\le7nDr^n$. Conversely, for $D\le6$,
+$F(2)=1+5D+D(D+1)/2>(D+1)^2$, so the threshold is sharp.
+\end{proof}
+Theorem~\ref{thm:kappaall} needs no certificate or cutoff argument, and it is independent of
+the dominance argument. For $7\le D\le9$ it agrees with the certificate proofs of
+Thm.~\ref{thm:kappa}.
+
+\paragraph{Fields.}
+The Maxwell field ($2(k^2-1)\le2k^2$ modes at $kc/R$) lies in $\mathcal C_2$, so
+$F_{\rm Maxwell}(n)^2\le14^n$ (\lean{maxwell\_\allowbreak bound}). Its own optimal constant is smaller.
+
+\begin{theorem}[Maxwell field, sharp constant]\label{thm:maxwell}
+Let $F_N(n)$ count the photon Fock states on $S^3_R$ with frequencies $kc/R$,
+$2\le k\le N$, $2(k^2-1)$ modes each, and energy at most $n\hbar c/R$. For every cutoff $N$ and
+every $n$, $F_N(n)^6\le660^n$, and $F_N(6)=660$ for $N\ge6$. Hence
+$\sup_n n^{-1}\ln F(n)=\tfrac16\ln660=1.08204\ldots$, i.e.\ $S\le0.1722\times2\pi ER/\hbar c$.
+(\lean{maxwell\_\allowbreak sharp}, \lean{maxwell\_\allowbreak six}, \lean{maxwell\_\allowbreak end\_\allowbreak to\_\allowbreak end})
+\end{theorem}
+\begin{proof}
+As for Theorem~\ref{thm:sharp}, with three changes. The low-mode constant is
+$\prod_{2\le k\le20}(1-2^{-k})^{-2(k^2-1)}\le34\,882.739$ (exact integer certificate). The
+high modes are compared frequency by frequency with twice the scalar tail, which gives the
+factor $1/500$; hence $499\,000\,F_N(n)\le17\,441\,369\,500\cdot2^n$ for all $N\ge20$, and
+$F^6\le660^n$ follows for $n\ge27$ because $64<660$. For $n\le26$ the verified dynamic
+programme is evaluated by the kernel in $26$ stages, one frequency at a time
+(\lean{compRow\_\allowbreak append}); it gives $F(0..6)=1,1,7,23,74,218,660$ and
+$F(26)=39\,917\,000\,671$, and each value satisfies $F(n)^6\le660^n$.
+\end{proof}
+
+For the four-component massless Dirac field, the two Weyl sectors double the signed
+spatial two-component multiplicities in Sec.~\ref{sec:input}. In units $\hbar c/2R$, the
+$4(k+1)(k+2)=m^2-1$ single-particle states
+(particles and antiparticles) at $m=2k+3$ place it in $\mathcal C_1$. Pauli exclusion only
+lowers the count (\lean{fockF\_\allowbreak le\_\allowbreak fock}), so $F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_\allowbreak bound}).
+This bound ignores Pauli exclusion and is not sharp. The exact constant is as follows.
+
+\begin{theorem}[Dirac field: sharp constant]\label{thm:dirac}
+Let $F_K(n)$ count the fermionic Fock states (occupation numbers $0$ or $1$) on the Dirac
+single-particle states of $S^3_R$ with energies $(2k+3)\hbar c/2R$, $0\le k<K$,
+$4(k+1)(k+2)$ states each, and total energy at most $n\hbar c/2R$. For every cutoff $K$ and every
+$n$, $F_K(n)^3\le9^n$, and $F_K(3)=9$ for $K\ge1$. Hence
+$\sup_nn^{-1}\ln F(n)=\tfrac13\ln9=0.73241\ldots$ per unit $\hbar c/2R$, i.e.\
+$S\le\tfrac23\ln9\,ER/\hbar c=1.46482\ldots\,ER/\hbar c=0.2331\times2\pi ER/\hbar c$.
+(\lean{dirac\_\allowbreak sharp}, \lean{dirac\_\allowbreak three}, \lean{dirac\_\allowbreak end\_\allowbreak to\_\allowbreak end})
+\end{theorem}
+\begin{proof}
+The ratio $1/2$ used for the bosonic fields gives a constant that forces exact values up to
+$n\approx59$. We use the ratio $q=4/7$ instead. (a)~For a single fermionic mode of energy $f$,
+$F_{f\cup L}(n)=F_L(n)+F_L(n-f)$; by induction over the modes,
+$F_L(n)\prod_{f\in L}7^f\cdot4^n\le\prod_{f\in L}(7^f+4^f)\cdot7^n$ (\lean{fockF\_\allowbreak prod\_\allowbreak bound}).
+For the levels $k\le12$ the exact integer certificate
+$\prod_{k\le12}\bigl(1+(4/7)^{2k+3}\bigr)^{4(k+1)(k+2)}\le110.877$ gives
+$1000F_{13}(n)4^n\le110\,877\cdot7^n$. (b)~For the levels $k\ge13$ the weights
+$4(k+1)(k+2)(4/7)^{2k+3}$ decrease at least by the factor $1/2$ from one level to the next,
+because $32(k+3)\le49(k+1)$; an induction with a reserve term for the next level gives
+$5000\sum_{g\le n}4^g7^{n-g}\le7^n$ over all tail modes, for every cutoff (\lean{dtail}).
+(c)~Peeling the tail modes as in Lemma~\ref{lem:last} and inducting on $n$ gives, for every
+$K\ge13$, $4\,999\,000\cdot4^nF_K(n)\le554\,385\,000\cdot7^n$ (\lean{dirac\_\allowbreak pow}). Cubing,
+$F^3\le9^n$ follows for $n\ge28$ because $7^3=343<576=4^3\cdot9$. (d)~For $n\le27$ only the
+levels $k\le12$ contribute. A verified fermionic dynamic programme (\lean{rowF\_\allowbreak correct}),
+evaluated by the kernel one level at a time, gives
+$F(0..8)=1,1,1,9,9,33,61,109,301$ and $F(27)=26\,609\,030$, and each value satisfies
+$F(n)^3\le9^n$. The vacuum and the $8$ states of the lowest level give $F(3)=9$.
+\end{proof}
+\noindent The same chain holds end to end: the fermionic states are listed explicitly as $0/1$
+occupation vectors, the list has no repetitions, and its length is $F$ (\lean{mem\_\allowbreak vecsF},
+\lean{nodup\_\allowbreak vecsF}, \lean{length\_\allowbreak vecsF}). Per unit $\hbar c/R$ the Dirac constant is
+$\tfrac23\ln9\approx1.465$, larger than the scalar and Maxwell constants ($1.028$ and $1.082$):
+the Dirac field has eight states already at energy $\tfrac32\hbar c/R$, below the lowest photon excitation, but above the lowest scalar excitation, and Pauli exclusion does not remove the advantage at small $n$.
+For the conformal scalar, the whole chain
+(enumeration, uniqueness, count, sharp bound, attainment) is the single statement
+\lean{conformal\_\allowbreak scalar\_\allowbreak end\_\allowbreak to\_\allowbreak end}.
+
+%% ===========================================================================
+\section{Information content of composite field systems}\label{sec:composite}
+
+A state of several independent free fields is a tuple of occupation vectors, one for each
+field, and its energy is the sum. For a bosonic mode list $B$ and any ``base'' count $b(n)$ of
+the remaining fields, we define $F_{B,b}$ by the bosonic recursion over $B$ with $F_{\emptyset,b}=b$
+(\lean{fockQ}). We prove that this is exactly the composite count,
+\begin{equation}
+F_{B,b}(n)=\sum_{v}\,b\bigl(n-E_B(v)\bigr),
+\end{equation}
+the sum running over all bosonic occupation vectors $v$ on $B$ with $E_B(v)\le n$
+(\lean{fockQ\_\allowbreak sum}). With $b=F^{\rm F}_{L}$ the fermionic count on a list $L$, the states are
+listed explicitly as pairs $(v,w)$, with $w$ a $0/1$ vector, without repetition, and their
+number is $F_{B,b}$ (\lean{vecsQ}, \lean{mem\_\allowbreak vecsQ}, \lean{nodup\_\allowbreak vecsQ}, \lean{length\_\allowbreak vecsQ}).
+The method of Theorems~\ref{thm:maxwell} and~\ref{thm:dirac} extends to mixed systems: the
+generating-function bound now has a factor $(1-q^f)^{-1}$ for each bosonic mode and $(1+q^f)$
+for each fermionic mode (\lean{fockQ\_\allowbreak prod\_\allowbreak bound}), and high modes of either kind are peeled
+one at a time (\lean{fockQ\_\allowbreak peelB}, \lean{fockQ\_\allowbreak peelF}).
+
+The count below includes all charge sectors of a decoupled Fock model. On a closed spatial slice, integrating the Maxwell Gauss equation gives zero total charge. Projection to a neutral sector can only reduce the unrestricted count. The sharpness claimed here is not a sharpness statement for the physical gauge-constrained Hilbert space. In the auxiliary decoupled model with equal numbers of positive- and negative-charge modes at each Dirac energy, the neutral counts at cutoffs 8 and 12 are 186 and 2968, respectively. These are exact finite counting results, not an operator identification or a derivation of the physical Hilbert space.
+
+\begin{theorem}[Photon--Dirac bound]\label{thm:qed}
+In units $\hbar c/2R$, take the photon modes at energies $2k$ with $2(k^2-1)$ modes each
+($1\le k\le N$) and the Dirac states at energies $2k+3$ with $4(k+1)(k+2)$ states each
+($0\le k<K$), the latter with occupation numbers $0$ or $1$. Let $F_{N,K}(n)$ count the joint
+Fock states with total energy at most $n$. For all cutoffs $N,K$ and every $n$,
+$F_{N,K}(n)^8\le422^n$, and $F_{N,K}(8)=422$ whenever $N\ge4$ and $K\ge3$. Hence
+\begin{equation}
+\begin{aligned}\sup_{n\ge1}\frac{\ln F(n)}{n}&=\frac{\ln422}{8},\\ S&\le\frac{\ln422}{4}\,\frac{ER}{\hbar c}\\ &\simeq 0.2405\times\frac{2\pi ER}{\hbar c}.\end{aligned}
+\end{equation}
+(\lean{qed\_\allowbreak sharp}, \lean{qed\_\allowbreak eight\_\allowbreak all}, \lean{qed\_\allowbreak end\_\allowbreak to\_\allowbreak end})
+\end{theorem}
+\begin{proof}
+(a)~At ratio $q=4/7$ the exact certificate
+$\prod_{k\le16}(1-q^{2k})^{-2(k^2-1)}\prod_{k\le15}(1+q^{2k+3})^{4(k+1)(k+2)}\le752.890$ gives
+$1000F_{16,16}(n)4^n\le752\,890\cdot7^n$ (\lean{qed\_\allowbreak low}). (b)~The photon levels $k\ge17$
+and the Dirac levels $k\ge16$ each contribute $\sum_{g\le n}4^g7^{n-g}\le7^n/5000$, by a
+reserve-term induction (photons: $32(k+1)(k+3)\le49k(k+2)$ for $k\ge16$) and by step~(b) of
+the proof of Theorem~\ref{thm:dirac}. (c)~Peeling the high photon modes and then the high Dirac
+modes and inducting on $n$ gives
+$2\,498\,000\cdot4^nF_{N,K}(n)\le1\,882\,225\,000\cdot7^n$ for $N,K\ge16$ (\lean{qed\_\allowbreak pow}),
+hence $F^8\le422^n$ for $n\ge34$, since $7^8=5\,764\,801<27\,656\,192=4^8\cdot422$. (d)~For
+$n\le33$ only the photon levels $k\le16$ and Dirac levels $k\le15$ contribute; the fermionic
+row is computed first and the photon levels are then added one at a time by the verified
+bosonic programme (\lean{compRowFrom\_\allowbreak correct}). It gives
+$F(0..11)=1,1,1,9,15,39,83,179,422,830,1802,3674$, and every value up to $n=33$ satisfies
+$F^8\le422^n$. For $N\ge4$, $K\ge3$ the count at $n=8$ involves only photon levels $k\le4$ and
+Dirac levels $k\le2$, so $F(8)=422$ for all such cutoffs.
+\end{proof}
+
+\begin{table*}[t]
+\caption{Sharp information content of free fields on $S^3_R$: $\ln F\le\kappa\,ER/\hbar c$ for
+every energy $E$ and every cutoff, with $\kappa$ optimal. The integer counting inequalities underlying all rows are kernel-checked.}
+\label{tab:fields}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Field & $\kappa$ & $\kappa/2\pi$ & attained at $E$ & energy per bit\\
+\hline
+Conformal scalar & $\tfrac14\ln61=1.0277$ & $0.1636$ & $4\hbar c/R$ & $0.6745\,\hbar c/R$\\
+Maxwell & $\tfrac16\ln660=1.0820$ & $0.1722$ & $6\hbar c/R$ & $0.6406\,\hbar c/R$\\
+Dirac (Pauli) & $\tfrac23\ln9=1.4648$ & $0.2331$ & $\tfrac32\hbar c/R$ & $0.4732\,\hbar c/R$\\
+Photon--Dirac (all charges) & $\tfrac14\ln422=1.5113$ & $0.2405$ & $4\hbar c/R$ & $0.4587\,\hbar c/R$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:fields} collects the four sharp constants. The ``energy per bit'' column is
+$\ln2/\kappa$: a space of $2^b$ distinguishable states with energy at most $E$ requires
+$E\ge(b\ln2/\kappa)\,\hbar c/R$, and the entropy-to-energy ratio is attained at the listed energy (with $b=\log_2 F$,
+not necessarily an integer). Three features
+are visible. First, every constant lies between $0.16$ and $0.25$ times $2\pi$, so these free
+fields on $S^3$ satisfy Bekenstein's bound with a margin of at least a factor of four, uniformly
+in energy and cutoff. Second, the constants are not additive: $\kappa_{\rm QED}=1.511$ is only
+$3\%$ above $\kappa_{\rm Dirac}$, far below $\kappa_{\rm Maxwell}+\kappa_{\rm Dirac}=2.547$.
+The worst case for a composite system sits at a single energy, and adding a field helps only
+through the states it contributes there. Third, the extremal energy is always a few quanta,
+not a thermodynamic limit. Each optimal constant is therefore a property of the low-lying
+spectrum, which is why it can be determined exactly.
+
+%% ===========================================================================
+\section{Sub-extensive law and the gravitational bound}\label{sec:gravity}
+
+The linear bounds above are attained at a few quanta. At large energy the count grows more
+slowly, as for black-body radiation. We prove this as an exact inequality, uniform in the cutoff.
+
+\begin{theorem}[Sub-extensive bound]\label{thm:subext}
+For the conformal scalar on $S^3_R\times\R$, every cutoff $N$, every $n$ and every $s>0$,
+\begin{equation}
+\begin{aligned} F_N(n)&\le\exp\!\Bigl(ns+\frac{\pi^4}{45\,s^3}\Bigr),\\ \ln F_N(n)&\le C\,n^{3/4},\\ C&=\tfrac43\bigl(\tfrac{\pi^4}{15}\bigr)^{1/4}=2.1285\ldots.\end{aligned}
+\label{eq:subext}
+\end{equation}
+In terms of energy, $S\le C\,(ER/\hbar c)^{3/4}$.
+(\lean{APEX.\allowbreak S3.\allowbreak SubExt.\allowbreak fock\_\allowbreak le\_\allowbreak exp}, \lean{fock\_\allowbreak le\_\allowbreak three\_\allowbreak quarter})
+\end{theorem}
+\begin{proof}
+Rankin's trick gives $F_N(n)q^n\le\prod_k(1-q^k)^{-k^2}$ for $0<q<1$ (\lean{rankin}). With
+$q=e^{-s}$ and $-\ln(1-y)=\sum_{j\ge1}y^j/j$, the logarithm of the product is
+$\sum_{j\ge1}j^{-1}\sum_{k\le N}k^2e^{-jsk}$. The finite sum obeys
+$\sum_{k\le N}k^2r^k\le r(1+r)/(1-r)^3$, from the identity
+$(1-r)^3\sum_{k\le N}k^2r^k=r(1+r)-r^{N+1}\bigl[(N+1-Nr)^2+r\bigr]$ (\lean{sq\_\allowbreak geom\_\allowbreak le}). For
+$r=e^{-u}$ one has $r(1+r)/(1-r)^3=\cosh(u/2)/4\sinh^3(u/2)\le2/u^3$, which is Lazarevi\'c's
+inequality $x^3\cosh x\le\sinh^3x$ ($x\ge0$). We prove the latter by comparing the power series
+of $4x^3\cosh x$ and $4\sinh^3x=\sinh3x-3\sinh x$ term by term; the coefficient inequality is
+$4(2m+1)(2m+2)(2m+3)+3\le3^{2m+3}$, with equality for $m=0,1$ (\lean{lazarevic}). Hence the
+logarithm is at most $\sum_j2/(j^4s^3)=2\zeta(4)/s^3=\pi^4/45s^3$, using $\zeta(4)=\pi^4/90$ from
+Mathlib. For $n>0$, choosing $s=(\pi^4/15n)^{1/4}$ gives the second form. For $n=0$, $F_N(0)=1$.
+\end{proof}
+
+The constant $C$ cannot be lowered for large $n$: the saddle-point asymptotics of the
+generating function give $\ln F(n)/n^{3/4}\to C$. Numerical evaluations give $2.104$ at $n=1000$ and $2.121$ at $n=6000$. This limit statement is not
+formalized.
+
+\paragraph{Gravitational corollary.}
+For a closed static universe, general relativity bounds the energy that matter of radius $R$
+can carry. In the Einstein static universe the Friedmann equations with $\dot a=\ddot a=0$ give
+$1/R^2=8\pi G\rho/3c^4+\Lambda/3$ and $\Lambda=4\pi G(\rho+3p)/c^4$. For $\Lambda\ge0$ this
+implies $\rho\le3c^4/8\pi GR^2$, hence $E=2\pi^2R^3\rho\le\tfrac{3\pi}{4}Rc^4/G$ and
+$n=ER/\hbar c\le\tfrac{3\pi}{4}(R/\ell_P)^2$. With this hypothesis,
+Theorem~\ref{thm:subext} gives
+\begin{equation}
+S\le C\Bigl(\frac{3\pi}{4}\Bigr)^{3/4}\Bigl(\frac{R}{\ell_P}\Bigr)^{3/2}
+=4.048\ldots\Bigl(\frac{R}{\ell_P}\Bigr)^{3/2}
+\label{eq:planck}
+\end{equation}
+(\lean{fock\_\allowbreak le\_\allowbreak planck}; the energy bound enters as an explicit hypothesis). This is below
+the area-law reference entropy $A/(4\ell_P^2)=\pi R^2/\ell_P^2$ for a great two-sphere of area $A=4\pi R^2$, as soon as $R>1.67\,\ell_P$.
+For $R\sim10^{61}\ell_P$ it gives about $10^{92}$, against $10^{122}$ for the area-law reference entropy. The
+scaling $S\lesssim A^{3/4}$ for ordinary field theory under a gravitational energy limit is the
+heuristic argument of 't~Hooft~\cite{tHooft1993} and of Cohen, Kaplan and
+Nelson~\cite{CohenKaplanNelson1999}. Here it holds as an inequality with an explicit constant,
+for every cutoff, with a kernel-checked proof; only the Einstein-equation energy bound is
+assumed. No quantization of gravity is involved.
+
+%% ===========================================================================
+\section{Formalization}
+AI-assisted proof search, formal proof coding and exact numerical cross-checks
+were used under human direction. The formal verification method is the
+Lean kernel on the pinned sources, not acceptance of model-generated text.
+The accompanying Supplemental Material records the declaration correspondence and
+replay evidence. An independent integer and rational arithmetic check also verifies
+the four sharp free-field counting bounds by a finite test and a geometric tail estimate.
+
+\begin{table*}[t]
+\caption{Core-Lean counting declarations. Replay
+\texttt{audit\_core.py} supplied in the Supplemental Material.}
+\label{tab:lean}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Statement & Declaration\\
+\hline
+Cutoff exactness & \lean{BergerCapacity.\allowbreak capK\_\allowbreak stable}\\
+Thm.~\ref{thm:mono} & \lean{BergerCapacity.\allowbreak cap\_\allowbreak antitone}\\
+Thm.~\ref{thm:round} & \lean{BergerCapacity.\allowbreak cap\_\allowbreak round}\\
+Thm.~\ref{thm:collapse} & \lean{BergerCapacity.\allowbreak cap\_\allowbreak collapse}\\
+Cor.~\ref{cor:sandwich} & \lean{BergerCapacity.\allowbreak cap\_\allowbreak sandwich}\\
+Thm.~\ref{thm:threshold} & \lean{BergerCapacity.\allowbreak cap\_\allowbreak collapse\_\allowbreak iff}\\
+Lemma~\ref{lem:last} & \lean{FockBekenstein.\allowbreak fock\_\allowbreak le\_\allowbreak step\_\allowbreak high}\\
+Lemma~\ref{lem:gf} & \lean{FockBekenstein.\allowbreak fock\_\allowbreak prod\_\allowbreak bound}\\
+Thm.~\ref{thm:four} & \lean{FockBekenstein.\allowbreak fock\_\allowbreak conformal\_\allowbreak le}\\
+Thm.~\ref{thm:sharp} & \lean{FockBekenstein.\allowbreak fock\_\allowbreak sharp}, \lean{fock\_\allowbreak four}\\
+Cor.~\ref{cor:bits} (integer) & \lean{FockBekenstein.\allowbreak bits\_\allowbreak le\_\allowbreak twice\_\allowbreak energy}\\
+Thm.~\ref{thm:universal} & \lean{FockBekenstein.\allowbreak fock\_\allowbreak universal}\\
+Lemma~\ref{lem:lower} & \lean{FockBekenstein.\allowbreak fock\_\allowbreak lower}\\
+Thm.~\ref{thm:semantics} & \lean{mem\_\allowbreak vecs}, \lean{nodup\_\allowbreak vecs}, \lean{length\_\allowbreak vecs}, \lean{fock\_\allowbreak gf}\\
+Domination & \lean{fock\_\allowbreak swap}, \lean{fock\_\allowbreak dominated}, \lean{class\_\allowbreak dominated}\\
+Thm.~\ref{thm:kappa} & \lean{sharp\_\allowbreak generic}, \lean{kappa\_\allowbreak 1}--\lean{kappa\_\allowbreak 9}\\
+Lemma~\ref{lem:energy} & \lean{fock\_\allowbreak energy}\\
+Thm.~\ref{thm:kappaall} & \lean{fock\_\allowbreak class\_\allowbreak le}, \lean{kappa\_\allowbreak ge7}\\
+Fields & \lean{conformal\_\allowbreak scalar\_\allowbreak end\_\allowbreak to\_\allowbreak end}, \lean{maxwell\_\allowbreak bound}, \lean{dirac\_\allowbreak bound}\\
+Thm.~\ref{thm:maxwell} & \lean{maxwell\_\allowbreak sharp}, \lean{maxwell\_\allowbreak six}, \lean{maxwell\_\allowbreak end\_\allowbreak to\_\allowbreak end}\\
+Thm.~\ref{thm:dirac} & \lean{dirac\_\allowbreak pow}, \lean{dirac\_\allowbreak sharp}, \lean{dirac\_\allowbreak three}, \lean{dirac\_\allowbreak end\_\allowbreak to\_\allowbreak end}\\
+Sec.~\ref{sec:composite} & \lean{fockQ\_\allowbreak sum}, \lean{length\_\allowbreak vecsQ}, \lean{fockQ\_\allowbreak prod\_\allowbreak bound}\\
+Thm.~\ref{thm:qed} & \lean{qed\_\allowbreak pow}, \lean{qed\_\allowbreak sharp}, \lean{qed\_\allowbreak eight\_\allowbreak all}, \lean{qed\_\allowbreak end\_\allowbreak to\_\allowbreak end}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\begin{table*}[t]
+\caption{Initial frame and spectral declarations (Lean~4.36.0, pinned
+Mathlib). The global operator and bundle declarations are listed separately.}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Statement & Declaration\\
+\hline
+Scalar & \lean{APEX.\allowbreak S3.\allowbreak SpectrumS3.\allowbreak scalar\_\allowbreak spectrum\_\allowbreak S3}\\
+Berger & \lean{APEX.\allowbreak S3.\allowbreak Berger.\allowbreak berger\_\allowbreak eigen}, \lean{berger\_\allowbreak multiplicity}\\
+Dirac & \lean{APEX.\allowbreak S3.\allowbreak Dirac.\allowbreak dirac\_\allowbreak spectrum}, \lean{dirac\_\allowbreak degeneracy}\\
+Maxwell & \lean{APEX.\allowbreak S3.\allowbreak Maxwell.\allowbreak maxwell\_\allowbreak spectrum}, \lean{maxwell\_\allowbreak degeneracy}\\
+Thm.~\ref{thm:subext}, Eq.~\eqref{eq:planck} & \lean{APEX.\allowbreak S3.\allowbreak SubExt.\allowbreak fock\_\allowbreak le\_\allowbreak three\_\allowbreak quarter}, \lean{fock\_\allowbreak le\_\allowbreak planck}\\
+Frames & \lean{APEX.\allowbreak S3.\allowbreak Frame.\allowbreak E\_\allowbreak gram}, \lean{E\_\allowbreak killing}, \lean{EF\_\allowbreak comm}, \lean{berger\_\allowbreak frame}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The recorded joint project build starts from an empty output tree and covers
+92 geometry modules and 81 arithmetic modules. The recorded staged
+audit checks 3933 declarations on the 171-module prefix and all 12
+declarations in the two appended modules, for 3945 in total. The
+core-only counting replay is separate. The audit permits only
+\lean{propext}, \lean{Quot.\allowbreak sound} and \lean{Classical.\allowbreak choice}, with no
+\lean{sorryAx} or custom axioms. The project was rebuilt; the nine
+external dependencies were supplied from pinned caches rather than
+rebuilt from source. The Supplemental Material supplies the geometry sources, an immutable public counting
+source reference, locked dependencies, relevant audit excerpts and replay instructions. The joint counts
+include a companion arithmetic development and are not counts of the present article alone.
+
+\begin{table*}[tbp]
+\caption{Selected global geometry and operator certificates.
+Module names below are in \texttt{APEX.S3}; the full paths and
+declaration names are provided with the Supplemental Material.}
+\label{tab:v5global}
+\begin{ruledtabular}
+\begin{tabular}{p{0.25\linewidth}p{0.66\linewidth}}
+Scope & Module and declaration\\
+\hline
+Round volume &
+\lean{StereographicMeasure}:\newline
+\lean{round\_\allowbreak toSphere\_\allowbreak eq\_\allowbreak chartMap}\\
+Dirac domain and spectrum &
+\lean{RoundDiracSpectrum}:\newline
+\lean{exact\_\allowbreak closed\_\allowbreak domain}, \lean{full\_\allowbreak spectrum}\\
+Intrinsic weak Hodge &
+\lean{IntrinsicMaxwellHodge}:\newline
+\lean{intrinsicDeltaTwo\_\allowbreak range}, \lean{intrinsic\_\allowbreak hodgeOne},\newline
+\lean{intrinsic\_\allowbreak harmonic\_\allowbreak zero}\\
+Maxwell domain and spectrum &
+\lean{RoundMaxwellSpectrum}:\newline
+\lean{exact\_\allowbreak closed\_\allowbreak domain}, \lean{full\_\allowbreak spectrum}\\
+Smooth associated bundle &
+\lean{RoundSmoothAssociatedSpinor}:\newline
+\lean{spinorSmoothManifold}, \lean{chartSpinor\_\allowbreak transition}\\
+Gauge law and contraction &
+\lean{RoundSpinConnectionOnCharts}:\newline
+\lean{round\_\allowbreak spin\_\allowbreak overlap\_\allowbreak gauge\_\allowbreak frechet};\newline
+\lean{RoundSpinDiracFromBundle}:\newline
+\lean{bundledDirac\_\allowbreak eq\_\allowbreak round}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Novelty and limitations}\label{sec:discussion}
+
+\emph{Known input.} The Berger, conformal, Dirac and Maxwell spectra (formally re-derived
+here, Sec.~\ref{sec:input}, but classical); the known full Berger spectrum~\cite{Lauret2019}
+and its collapse to the base spectrum; Bekenstein bounds for conformal fields on $S^3\times\R$ in the thermal and
+large-$N$ settings~\cite{Verlinde2000,KutasovLarsen2001,Casini2008}; and the asymptotics of
+A023871~\cite{OEIS,Kotesovec2015}.
+
+\emph{Closest prior work.} Myers~\cite{Myers2012} tests $S\le2\pi ER$ for weakly coupled gauge
+theories on $S^3$ in the canonical ensemble, from partition functions, and finds it satisfied
+for free massless matter. Rigorous versions of the bound in algebraic quantum field theory use
+relative entropy or modular theory~\cite{Casini2008,HollandsLongoMorsella2026}. These settings differ from the vacuum-subtracted cumulative microcanonical count used here.
+Earlier specific-entropy bounds and explicit microcanonical state counts for free fields
+in cavities also precede this work~\cite{SchifferBekenstein1989,Bousso2004}.
+
+\emph{Contributions.} The exact capacity statements for Berger spheres in
+the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich; these are
+elementary consequences of the known spectrum); the microcanonical, cutoff-uniform bounds
+$F(n)^4\le61^n$ for the conformal scalar, $F(n)^6\le660^n$ for the Maxwell field and
+$F(n)^3\le9^n$ for the Dirac field with Pauli exclusion and $F(n)^8\le422^n$ for the decoupled photon--Dirac Fock model,
+with their optimal constants $\tfrac14\ln61$, $\tfrac16\ln660$, $\tfrac13\ln9$ and
+$\tfrac18\ln422$ (Table~\ref{tab:fields}); the uniform sub-extensive bound
+$\ln F\le\tfrac43(\pi^4/15)^{1/4}n^{3/4}$ with its conditional Planck-scale corollary; the explicit law of
+Theorem~\ref{thm:universal}; and the optimal constants $\kappa(D)$ of
+Theorems~\ref{thm:kappa} and~\ref{thm:kappaall}. Entropy bounds derived from a density of
+states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform
+constants with complete machine-checked proofs. All arguments are elementary. The contribution is the combination of explicit sharp finite-energy bounds,
+attaining examples and their formal verification; we do not claim priority for
+classical spectra or for the general concept of an entropy bound.
+
+\emph{Not settled by mathematics.} Identifying $\varepsilon$ with the Planck length,
+identifying ``physical information'' with these counts, and any engineering conclusion about
+computing devices. The results concern free fields with the stated spectra. Interactions,
+gravitational backreaction and the Berger regime $t>1$ are not covered. For a closed
+universe, the ``$R$'' in Bekenstein's bound is a convention; we use the curvature radius.
+
+\begin{acknowledgments}
+We thank the maintainers of Lean~4, Mathlib and the OEIS.
+\end{acknowledgments}
+
+\paragraph{Data availability.}
+No experimental data were generated. The accompanying Supplemental Material
+provides the geometric formalization, dependency revisions, replay instructions,
+audit evidence, and a version-pinned public source for the counting proofs.
+An earlier version of the present study is available at Zenodo~\cite{PriorVersion}. The full supplemental package accompanying this manuscript has not been deposited in a public repository.
+
+\paragraph{AI Use Disclosure.}
+AI tools, including Claude and ChatGPT, assisted mathematical proof development,
+formal coding, literature search and manuscript preparation. Formal verification
+was performed with Lean using the specified definitions and dependencies.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bekenstein1981}
+J.~D.~Bekenstein, Universal upper bound on the entropy-to-energy ratio for bounded systems,
+Phys.\ Rev.\ D \textbf{23}, 287 (1981).
+
+\bibitem{Bousso1999}
+R.~Bousso, A covariant entropy conjecture, J.\ High Energy Phys.\ \textbf{07} (1999) 004.
+
+\bibitem{tHooft1993}
+G.~'t~Hooft, Dimensional reduction in quantum gravity, in \emph{Salamfestschrift}, edited by A.~Ali, J.~Ellis, and S.~Randjbar-Daemi (World Scientific, Singapore, 1993), arXiv:gr-qc/9310026.
+
+\bibitem{CohenKaplanNelson1999}
+A.~G.~Cohen, D.~B.~Kaplan, and A.~E.~Nelson, Effective field theory, black holes, and the cosmological constant, Phys.\ Rev.\ Lett.\ \textbf{82}, 4971 (1999).
+
+\bibitem{MargolusLevitin1998}
+N.~Margolus and L.~B.~Levitin, The maximum speed of dynamical evolution,
+Physica D \textbf{120}, 188 (1998).
+
+\bibitem{Landauer1961}
+R.~Landauer, Irreversibility and heat generation in the computing process,
+IBM J.\ Res.\ Dev.\ \textbf{5}, 183 (1961).
+
+\bibitem{Lloyd2000}
+S.~Lloyd, Ultimate physical limits to computation, Nature (London) \textbf{406}, 1047 (2000).
+
+\bibitem{W060}
+A.~Preece and B.~Batenin, Information as dependently reconstructible distinguishability:
+carriers, invariance theorems, and operational capacity on compact $S^3$ geometry,
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.21157317}{doi:10.5281/zenodo.21157317}.
+
+\bibitem{Tanno1979}
+S.~Tanno, The first eigenvalue of the Laplacian on spheres,
+T\^ohoku Math.\ J.\ \textbf{31}, 179 (1979).
+
+\bibitem{BettiolPiccione2013}
+R.~G.~Bettiol and P.~Piccione, Bifurcation and local rigidity of homogeneous solutions to the
+Yamabe problem on spheres, Calc.\ Var.\ Partial Differ.\ Equ.\ \textbf{47}, 789 (2013).
+
+\bibitem{Lauret2019}
+E.~A.~Lauret, The smallest Laplace eigenvalue of homogeneous 3-spheres,
+Bull. London Math. Soc. \textbf{51}, 49 (2019),
+\href{https://doi.org/10.1112/blms.12213}{doi:10.1112/blms.12213}.
+
+\bibitem{SchifferBekenstein1989}
+M.~Schiffer and J.~D.~Bekenstein, Proof of the quantum bound on specific entropy for free fields,
+Phys. Rev. D \textbf{39}, 1109 (1989),
+\href{https://doi.org/10.1103/PhysRevD.39.1109}{doi:10.1103/PhysRevD.39.1109}.
+
+\bibitem{Bousso2004}
+R.~Bousso, Bound states and the Bekenstein bound, J. High Energy Phys. \textbf{02} (2004) 025,
+\href{https://doi.org/10.1088/1126-6708/2004/02/025}{doi:10.1088/1126-6708/2004/02/025}.
+
+\bibitem{BirrellDavies}
+N.~D.~Birrell and P.~C.~W.~Davies, \emph{Quantum Fields in Curved Space}
+(Cambridge University Press, Cambridge, 1982).
+
+\bibitem{CamporesiHiguchi1996}
+R.~Camporesi and A.~Higuchi, On the eigenfunctions of the Dirac operator on spheres and real
+hyperbolic spaces, J.\ Geom.\ Phys.\ \textbf{20}, 1 (1996).
+
+\bibitem{KlingSchueth2022}
+J.~Kling and D.~Schueth, On the Dirac spectrum of homogeneous 3-spheres,
+J. Geom. Anal. \textbf{32}, 175 (2022),
+\href{https://arxiv.org/abs/2204.12990}{arXiv:2204.12990}.
+
+\bibitem{Baer2019}
+C.~B\"ar, The curl operator on odd-dimensional manifolds,
+J. Math. Phys. \textbf{60}, 031501 (2019),
+\href{https://doi.org/10.1063/1.5082528}{doi:10.1063/1.5082528}.
+
+\bibitem{Ford1975}
+L.~H.~Ford, Quantum vacuum energy in general relativity, Phys.\ Rev.\ D \textbf{11}, 3370 (1975).
+
+\bibitem{OEIS}
+OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A023871,
+\url{https://oeis.org/A023871}.
+
+\bibitem{Meinardus1954}
+G.~Meinardus, Asymptotische Aussagen \"uber Partitionen, Math.\ Z.\ \textbf{59}, 388 (1954).
+
+\bibitem{Kotesovec2015}
+V.~Kot\v{e}\v{s}ovec, A method of finding the asymptotics of $q$-series based on the
+convolution of generating functions, \href{https://arxiv.org/abs/1509.08708}{arXiv:1509.08708}.
+
+\bibitem{Verlinde2000}
+E.~Verlinde, On the holographic principle in a radiation dominated universe,
+\href{https://arxiv.org/abs/hep-th/0008140}{arXiv:hep-th/0008140}.
+
+\bibitem{KutasovLarsen2001}
+D.~Kutasov and F.~Larsen, Partition sums and entropy bounds in weakly coupled CFT,
+J.\ High Energy Phys.\ \textbf{01} (2001) 001.
+
+\bibitem{Casini2008}
+H.~Casini, Relative entropy and the Bekenstein bound,
+Classical Quantum Gravity \textbf{25}, 205021 (2008).
+
+\bibitem{Myers2012}
+J.~C.~Myers, Bekenstein entropy bound for weakly-coupled field theories on a 3-sphere,
+J.\ High Energy Phys.\ \textbf{06} (2012) 047,
+\href{https://doi.org/10.1007/JHEP06(2012)047}{doi:10.1007/JHEP06(2012)047}.
+
+\bibitem{HollandsLongoMorsella2026}
+S.~Hollands, R.~Longo and G.~Morsella, Bekenstein's bound for wave packets,
+\href{https://arxiv.org/abs/2602.03606}{arXiv:2602.03606}.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}
+(Springer, Cham, 2021), pp.~625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in
+\emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs} (ACM, 2020), pp.~367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{PriorVersion}
+Earlier version of the present study, Zenodo, record 25292123 (2026),
+\url{https://zenodo.org/records/25292123}.
+
+\end{thebibliography}
+
+\end{document}
