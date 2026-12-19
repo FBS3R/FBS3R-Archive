@@ -2,7 +2,7 @@
 
 Andrei Preece and Boris Batenin · 17 December 2026
 
-[Read the paper (PDF)](2026_12_17_MODULAR_ERIODICITY_OF_PRESCRIBED_DESCENT_PERMUTATIONS_Exact_Periods_and_Preperiods_for_A131454.pdf) · [LaTeX source](2026_12_17_MODULAR_ERIODICITY_OF_PRESCRIBED_DESCENT_PERMUTATIONS_Exact_Periods_and_Preperiods_for_A131454.tex)
+[Read the paper (PDF)](2026_12_17_MODULAR_PERIODICITY_OF_PRESCRIBED_DESCENT_PERMUTATIONS_Exact_Periods_and_Preperiods_for_A131454.pdf) · [LaTeX source](2026_12_17_MODULAR_PERIODICITY_OF_PRESCRIBED_DESCENT_PERMUTATIONS_Exact_Periods_and_Preperiods_for_A131454.tex)
 
 ## Abstract
 
@@ -14,6 +14,6 @@ We prove the decimal congruences proposed by Peter Bala in 2007. In particular, 
 
 The computational supplement includes Lean formalizations, a table linking theorems to source files, archived build and axiom records, and instructions for reproducing the checks. Two additional preperiod counterexamples are verified by exact integer computation.
 
-[Download the computational supplement (ZIP)](2026_12_17_MODULAR_ERIODICITY_OF_PRESCRIBED_DESCENT_PERMUTATIONS_Exact_Periods_and_Preperiods_for_A131454_Supplement.zip) · [Original checksums](SHA256SUMS)
+[Download the computational supplement (ZIP)](2026_12_17_MODULAR_PERIODICITY_OF_PRESCRIBED_DESCENT_PERMUTATIONS_Exact_Periods_and_Preperiods_for_A131454_Supplement.zip) · [Original checksums](SHA256SUMS)
 
 The first three checksums correspond to the PDF, LaTeX source and supplement in that order under their original submission names. The last two entries refer to submission documents outside this folder.
