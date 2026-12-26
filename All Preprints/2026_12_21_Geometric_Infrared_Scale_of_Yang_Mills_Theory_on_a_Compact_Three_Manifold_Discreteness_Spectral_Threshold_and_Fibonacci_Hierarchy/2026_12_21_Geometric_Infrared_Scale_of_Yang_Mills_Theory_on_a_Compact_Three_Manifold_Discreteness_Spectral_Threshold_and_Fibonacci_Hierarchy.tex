@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,xcolor}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Geometric Infrared Scale of Yang--Mills Theory on a Compact Three-Manifold},pdfauthor={Andrei Preece and Boris Batenin}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\adj}{\mathrm{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vp}{\varphi}
+\newcommand{\Lag}{\mathcal L}
+\newcommand{\Fock}{\mathcal F}
+\title{\textbf{Geometric Infrared Scale of Yang--Mills Theory on a Compact Three-Manifold}\\[4pt]\large Discreteness, Spectral Threshold, and Fibonacci Hierarchy}
+\author{Andrei Preece\and Boris Batenin}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\small Independent Researchers, Berlin, Germany\\
+\href{mailto:andre.preece@web.de}{andre.preece@web.de}\quad
+\href{mailto:batenin@web.de}{batenin@web.de}
+\end{center}
+\begin{abstract}
+We study the geometric infrared structure of pure Yang--Mills theory linearised about the trivial connection on the ultrastatic spacetime $\R\times S^3(R)$. The physical spatial operator is the Hodge Laplacian on coexact one-forms. We derive its complete spectrum by both a sharp geometric estimate and a harmonic analysis of $\SU(2)$, obtaining frequencies $\omega_\ell=(\ell+1)/R$, $\ell\geq1$, with multiplicity $2\ell(\ell+2)$ per colour. The lowest oscillator frequency is $2/R$; imposing the residual global colour-singlet condition on the free Fock space gives an excitation threshold $4/R$ above the vacuum. We construct a Fibonacci partition of the transverse spectrum, prove exact band multiplicities and golden-ratio asymptotics of selected band-edge frequencies, and identify the structural assumptions sufficient for a unique Fibonacci recurrence. The hierarchy is an explicit spectral coarse-graining, rather than a dynamical bound-state selection rule. Colour-singlet two-mode reference energies, finite-volume scale matching, and thermal counting are analysed separately. At fixed finite colour number, the free partition function is finite at every positive inverse temperature. In the separate free large-$N_c$ singlet limit, the standard thermal instability scale follows from the one-particle character, $T_H=[R\log(2+\sqrt3)]^{-1}$. Exact finite-volume bounds do not imply confinement, an interacting glueball spectrum or a nonzero mass gap on $\R^4$; the geometric thresholds vanish in the flat limit. The resulting framework provides a mathematically controlled baseline for investigations of dynamical infrared mass scales on compact carriers.
+\end{abstract}
+\noindent\textbf{Keywords:} Yang--Mills theory; round three-sphere; Hodge Laplacian; curl spectrum; finite-volume gauge theory; colour singlets; Fibonacci stratification; infrared scale.
+
+\section{Introduction}
+The question of a nonzero mass gap in four-dimensional quantum Yang--Mills (YM) theory remains a fundamental challenge~\cite{JW}. Numerical lattice studies and continuum approaches provide substantial evidence for dynamical infrared scales~\cite{Morningstar,Chen,Cornwall}. Compact spatial sections offer a complementary setting in which the geometry produces discrete spatial spectra even before interactions are included. The finite-volume spectral geometry can be analysed exactly, permitting a distinction between the energy required to excite a mode, the energy of a gauge-invariant state and the mass inferred from interacting quantum correlation functions.
+
+We adopt a conditional compact-carrier description. The carrier is assumed to be a smooth, connected, simply connected, compact three-manifold without boundary. The Poincar\'e--Perelman theorem identifies its diffeomorphism type with $S^3$~\cite{Perelman1,Perelman2,Perelman3}. In addition, we choose a round metric of radius $R$ and an ultrastatic time coordinate. Neither a round metric, a radius nor a time direction follows from the topological hypothesis. The choice is a modelling assumption, not a cosmological measurement or an identification of reality with a manifold.
+
+The analysis is motivated by three logically independent questions:
+\begin{enumerate}
+\item What is the physical transverse spectrum and excitation threshold on a compact round carrier?
+\item Which exact spectral properties are preserved when the modes are organised into a recursively defined hierarchy?
+\item What additional dynamical information is needed before the resulting energies can be interpreted as particle masses, confinement scales or a thermal critical temperature?
+\end{enumerate}
+The first question has an exact answer in the specified linearised system. The second leads to an arithmetic partition with explicit multiplicities. The third is an inverse and dynamical problem; in particular, a finite-volume oscillator threshold is not a solution of the infinite-volume mass-gap problem.
+
+We use natural units $c=\hbar=k_B=1$, metric signature $(-,+,+,+)$, gauge group $G=\SU(N_c)$ with $N_c\geq2$, and $d_G=N_c^2-1$. The colour-singlet free spectrum below refers to the transverse free Fock theory projected onto invariants of the residual spatially constant gauge group. No nonperturbative Hilbert space construction is assumed.
+
+\section{Gauge field reduction on a compact spatial carrier}
+\label{sec:reduction}
+Let $(M,h)$ be a closed oriented Riemannian three-manifold, with spacetime metric $ds^2=-dt^2+h$. The pure YM action, in a convention with the coupling in the overall prefactor, is
+\begin{equation}
+ S[A]=-\frac{1}{4g^2}\int_{\R\times M}\sqrt{|\det g_{\mu\nu}|}\,
+ F^a_{\mu\nu}F^{a\mu\nu}\,d^4x,\qquad
+ F=dA+\tfrac12[A\wedge A].
+ \label{eq:action}
+\end{equation}
+We use Lie-algebra components in an orthonormal basis for an invariant positive inner product. Here $g$ without indices denotes the dimensionless gauge coupling. Around the trivial connection, write $A=g a$ and retain the quadratic action. In temporal gauge $a_0=0$ it is
+\begin{equation}
+ S_2[a]=\tfrac12\int_{\R}dt\,
+  \big(\|\dot a\|^2-\|d_Ma\|^2\big).
+ \label{eq:quadratic}
+\end{equation}
+The norms include spatial and colour inner products; $d_M$ is the spatial exterior derivative. Varying the temporal component before imposing the gauge gives the linearised Gauss constraint $\delta\dot a=0$. Residual time-independent gauge freedom acts by $a\mapsto a+d_M\alpha$ at the linearised level. Hodge decomposition gives orthogonal exact, coexact and harmonic sectors,
+\[
+ L^2\Omega^1(M)=
+ \overline{d_M\Omega^0(M)}
+ \oplus\overline{\delta\Omega^2(M)}
+ \oplus\mathcal H^1(M).
+\]
+Here $\delta$ is the adjoint of $d_M$ and $\mathcal H^1$ is the space of harmonic 1-forms. Coexact forms are coclosed, and if $H^1(M;\R)=0$ the two spaces coincide. The Gauss constraint and gauge condition then reduce the evolution to
+\begin{equation}
+ \ddot a+\Delta_1a=0,\qquad
+ \delta a=0,\qquad \Delta_1=d_M\delta+\delta d_M .
+ \label{eq:evolution}
+\end{equation}
+No connection (rough) Laplacian is substituted for $\Delta_1$: the curvature term from the Weitzenb\"ock identity is essential.
+
+\begin{theorem}[General compact-carrier oscillator spectrum]\label{thm:general}
+On a smooth compact connected oriented three-manifold without boundary, the Hodge Laplacian restricted to the coexact 1-form Hilbert space has compact resolvent, strictly positive spectrum of finite multiplicities, and eigenvalues tending to infinity. In the transverse coexact free theory, with the vacuum energy subtracted, the Fock Hamiltonian has a vacuum at zero and a first positive excitation at
+\begin{equation}
+ \Delta_{\rm osc}(M)=\sqrt{\lambda_{\min}^{\rm coex}(\Delta_1)}.
+ \label{eq:general}
+\end{equation}
+If $H^1(M;\R)=0$, there are no additional harmonic one-form modes in the linearised physical spatial sector.
+\end{theorem}
+\begin{proof}
+The elliptic Hodge Laplacian on a closed manifold is nonnegative, self-adjoint with its usual Sobolev domain and compact resolvent~\cite{Taylor}. The coexact sector is a reducing subspace by commutation of $d_M,\delta$ with the Hodge Laplacian, and has zero intersection with its harmonic kernel. The compact resolvent restricts to that sector; exclusion of zero gives a strictly positive first eigenvalue. Let $\omega_k=\sqrt{\lambda_k}>0$. Canonical quantization of the quadratic action gives the positive self-adjoint second quantization $H_0=d\Gamma(\sqrt{\Delta_1})$, acting diagonally on the occupation basis with eigenvalues $\sum_k n_k\omega_k$ (multiplicities include colour). The vacuum has energy zero. For any finite energy bound $E$, there are only finitely many one-particle levels below $E$ and at most $\lfloor E/\omega_1\rfloor$ quanta; hence only finitely many occupation states have energy at most $E$. The minimum positive energy is $\omega_1$. The last assertion follows from Hodge theory.
+\end{proof}
+\begin{remark}
+A compact carrier alone does not remove all zero modes. For example, on a flat three-torus $H^1(T^3;\R)\ne0$ and constant harmonic one-forms require separate dynamical treatment. The coexact positive spectrum there is discrete, but the full gauge zero-mode problem cannot be described by a collection of strictly positive harmonic oscillators. Finite-volume gauge theory on tori has a substantial literature~\cite{Luscher}.
+\end{remark}
+
+\section{The round three-sphere: exact transverse spectrum}
+\label{sec:sphere}
+Let $M=S^3(R)$ with $h=R^2d\Omega_3^2$, Ricci tensor $2h/R^2$, volume $V_R=2\pi^2R^3$, and $H^1(M;\R)=0$. The orientation-preserving isometry group is $\mathrm{SO}(4)$, with double cover $\SU(2)_L\times\SU(2)_R$. The scalar Laplacian has eigenvalues $\ell(\ell+2)/R^2$ and multiplicities $(\ell+1)^2$ for $\ell\geq0$. The physical vector problem is the coexact spectrum of $\Delta_1$.
+
+\subsection{A sharp geometric lower bound}
+\begin{theorem}[Sharp transverse lower bound]\label{thm:bound}
+For every smooth coclosed 1-form $a$ on $S^3(R)$,
+\begin{equation}
+ \|d_Ma\|^2\geq\frac{4}{R^2}\|a\|^2.
+ \label{eq:bound}
+\end{equation}
+Equality holds exactly for the metric duals of Killing fields (including the zero field). Consequently the lowest eigenvalue of $\Delta_1$ is $4/R^2$ with multiplicity six per colour.
+\end{theorem}
+\begin{proof}
+Use the tensor norm for $\nabla a$, and the exterior-form norm $|d_Ma|^2=\tfrac12(d_Ma)_{ij}(d_Ma)^{ij}$. Write $\nabla a=S+K$ for its symmetric and antisymmetric parts. Then $\|\nabla a\|^2=\|S\|^2+\tfrac12\|d_Ma\|^2$. The integrated Weitzenb\"ock identity yields
+\[
+ \|d_Ma\|^2+\|\delta a\|^2
+ =\|\nabla a\|^2+\frac{2}{R^2}\|a\|^2 .
+\]
+Since $\delta a=0$, rearrangement gives the identity
+\begin{equation}
+ \|d_Ma\|^2=2\|S\|^2+\frac4{R^2}\|a\|^2.
+ \label{eq:weitzen}
+\end{equation}
+Equality is equivalent to $S=0$, which is precisely the Killing equation for the dual vector. Killing fields are divergence-free and satisfy $\Delta_1a=2\Ric(a)=4a/R^2$. They form a six-dimensional space, the Lie algebra of the isometry group. The variational characterization of the first eigenvalue gives the stated sharp result and equality eigenspace.
+\end{proof}
+
+\subsection{Complete spectrum from group harmonic analysis}
+The entire transverse spectrum can be obtained by diagonalizing the curl operator $C=*d_M$ on the round sphere, viewed as the group $\SU(2)$. The operator is self-adjoint on its natural closed domain; on coexact forms $C^2=\delta d_M=\Delta_1$~\cite{Bar}. The following calculation fixes both frequency and multiplicity.
+
+\begin{theorem}[Coexact spectrum and representations]\label{thm:full}
+For each integer $\ell\geq1$, the coexact Hodge Laplacian has eigenvalue
+\begin{equation}
+ \boxed{\lambda_\ell=\frac{(\ell+1)^2}{R^2},\qquad
+        \omega_\ell=\frac{\ell+1}{R},\qquad
+        d_\ell=2\ell(\ell+2).}
+ \label{eq:spectrum}
+\end{equation}
+The two curl eigenspaces of eigenvalues $\pm(\ell+1)/R$ each have dimension $\ell(\ell+2)$. Up to the choice of orientation, their $\SU(2)_L\times\SU(2)_R$ labels are
+\[
+ \left(\frac{\ell-1}{2},\frac{\ell+1}{2}\right),
+ \quad
+ \left(\frac{\ell+1}{2},\frac{\ell-1}{2}\right).
+\]
+There are no other coexact eigenvalues.
+\end{theorem}
+\begin{proof}
+Choose an oriented left-invariant orthonormal coframe $\theta^i$ with dual vector fields $E_i$ and $[E_i,E_j]=(2/R)\epsilon_{ijk}E_k$. The Maurer--Cartan equation reads $d_M\theta^i=-(1/R)\epsilon_{ijk}\theta^j\wedge\theta^k$. For $a=a_i\theta^i$,
+\begin{equation}
+ (Ca)_k=\epsilon_{kji}E_j a_i-\frac2R a_k .
+ \label{eq:curl}
+\end{equation}
+On the complexified function space define the Hermitian angular momentum operators $L_j=iRE_j/2$ and the spin-one matrices $(S_j)_{ki}=-i\epsilon_{jki}$. They obey the usual $\mathfrak{su}(2)$ commutators separately, and commute with one another. Equation~\eqref{eq:curl} becomes
+\[
+ C=-\tfrac2R(\mathbf L\cdot\mathbf S+1)
+   =-\tfrac1R(\mathbf J^2-\mathbf L^2),\qquad
+ \mathbf J=\mathbf L+\mathbf S .
+\]
+Peter--Weyl decomposition of $L^2(\SU(2))$ gives for each spin $j=0,\frac12,1,\ldots$ a block of spin $j$ for the action of $\mathbf L$ with multiplicity $2j+1$ from the commuting group action. The component index adds spin one. The Clebsch--Gordan decomposition has the following branches, dropping nonexistent spins:
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Total spin $J$ & Curl eigenvalue & Multiplicity \\
+\midrule
+$j+1$ & $-(2j+2)/R$ & $(2j+1)(2j+3)$ \\
+$j$ ($j\geq\tfrac12$) & $0$ & $(2j+1)^2$ \\
+$j-1$ ($j\geq1$) & $2j/R$ & $(2j+1)(2j-1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Nonzero curl eigenforms are coclosed because $\delta C=0$; its zero eigenspace consists of closed forms, which on $S^3$ are exact. Thus the middle branch belongs to the sector removed by gauge reduction. For each integer $k\geq2$, the negative branch with $j=(k-2)/2$ and the positive branch with $j=k/2$ each have eigenvalue of absolute value $k/R$ and multiplicity $k^2-1$. Set $\ell=k-1$. Squaring yields \eqref{eq:spectrum}. Completeness follows from Peter--Weyl and the exhaustive angular momentum decomposition. The commuting and total spins give the representation labels. The real eigenspace dimensions equal the complex dimensions of their complexifications.
+\end{proof}
+
+The $\ell=1$ eigenspace agrees with the Killing sector of Theorem~\ref{thm:bound}. Its two chiral summands transform as $(1,0)$ and $(0,1)$, each of dimension three. The two higher towers are related by spatial orientation reversal. The oscillator gap is
+\begin{equation}
+ \boxed{\Delta_{\rm osc}(R)=2/R.}
+ \label{eq:gap}
+\end{equation}
+
+\subsection{Counting function and the local flat limit}
+The number of transverse modes of frequency at most a fixed energy $E$ (including colour) is exactly, for $K=\lfloor RE\rfloor\geq1$,
+\begin{equation}
+ N_R(E)=2d_G\sum_{k=2}^K(k^2-1)
+   =\frac{d_G}{3}K(K+1)(2K+1)-2d_G K .
+ \label{eq:count}
+\end{equation}
+For $K<2$ this count is zero. At fixed $E>0$ the leading term is $(2/3)d_G(RE)^3$, so
+\begin{equation}
+ \lim_{R\to\infty}\frac{N_R(E)}{V_R}
+ =\frac{d_GE^3}{3\pi^2}.
+ \label{eq:weyl}
+\end{equation}
+This is precisely the flat three-dimensional mode count per volume for two massless transverse polarizations per colour. In the same limit $\Delta_{\rm osc}(R)$ tends to zero. A finite-volume gap and the local massless field equations are mutually consistent: the former concerns boundary-free global spectral quantization, whereas the principal symbol of the evolution equation remains massless.
+
+\section{Colour-singlet free spectrum}
+\label{sec:singlet}
+The one-particle oscillator modes are adjoint-coloured. The compact space has no external boundary at which a colour charge can be assigned a compensating flux. After local linear gauge reduction, we also require invariance under the residual group of spatially constant gauge transformations. At the free level the resulting Hilbert space is described explicitly as
+\[
+ \mathcal H_{\rm sing}=\Fock_s(\mathcal K\otimes\mathfrak g_{\C})^G ,
+\]
+where $\mathcal K$ is the complex spatial coexact one-particle mode space and $\mathfrak g_{\C}$ is the complexified adjoint representation. This is the globally projected free theory; the full nonlinear Gauss constraint at finite coupling has additional field-dependent terms. Since $H_0$ is colour-invariant, the singlet projection commutes with it.
+
+\begin{theorem}[Lowest free colour-singlet excitation]\label{thm:singlet}
+In $\mathcal H_{\rm sing}$ with normal-ordered Hamiltonian $H_0$, the minimum positive energy is
+\begin{equation}
+ \boxed{\Delta_{\rm sing}^{(0)}(R)=\frac4R.}
+ \label{eq:singlet}
+\end{equation}
+For every $\ell\geq1$, there exist colour-singlet two-mode states of total energy $2(\ell+1)/R$.
+\end{theorem}
+\begin{proof}
+The adjoint representation of the simple Lie algebra $\mathfrak{su}(N_c)$ has no nonzero invariant vector, so the one-quantum subspace contains no singlet. Every state of quantum number at least two has energy at least $2\omega_1=4/R$. Choose a normalized spatial mode $u$ of frequency $\omega_\ell$, with creation operators $b^\dagger_{u,A}$ for colour $A=1,\ldots,d_G$. The nonzero normalized vector
+\[
+  |\Psi_u\rangle=\frac{1}{\sqrt{2d_G}}
+  \sum_{A=1}^{d_G}b^\dagger_{u,A}b^\dagger_{u,A}|0\rangle
+\]
+is invariant under $G$ because the adjoint matrices preserve the colour inner product. Its norm follows from the canonical bosonic commutators and its energy is $2\omega_\ell$. Taking $\ell=1$ saturates the lower bound.
+\end{proof}
+The same argument constructs states at energy $(\ell+\ell'+2)/R$ by contracting the colour indices of two different spatial modes. At any one spatial frequency, all the two-quantum singlets built from that level correspond to the symmetric square of its spatial eigenspace: the unique invariant in the tensor square of the simple adjoint representation is symmetric. For the lowest level this gives dimension $6(6+1)/2=21$. Choosing the two chiral three-dimensional lowest-mode summands $W_L,W_R$, the $\mathrm{SO}(4)$ content is
+\begin{equation}
+ \operatorname{Sym}^2(W_L\oplus W_R)
+ = (2,0)\oplus(0,2)\oplus(1,1)\oplus 2(0,0).
+ \label{eq:rep}
+\end{equation}
+In particular the two scalar components can be combined into even and odd eigenstates of an orientation-reversing isometry. There is no unique assignment of an infinite-volume glueball $J^{PC}$ label to a Fibonacci band: a band contains multiple spatial irreducible representations, and a projected free colour singlet need not be an interacting bound state.
+
+\section{Fibonacci spectral stratification}
+\label{sec:fibonacci}
+The threshold in \eqref{eq:gap} is determined by the carrier metric and its coexact Hodge operator. A spectral stratification is an organisation of levels above that threshold. It does not alter the operator or its eigenvalues. We now specify an explicit recursive organisation with exact mode counts.
+
+\begin{definition}[Fibonacci bands]
+Let $F_1=F_2=1$ and $F_{n+2}=F_{n+1}+F_n$. For $n\geq2$ define
+\[
+ \mathcal B_n=\{\ell\in\mathbb N:F_n\leq\ell<F_{n+1}\},\qquad
+ \Omega_n=\omega_{F_n}=\frac{F_n+1}{R}.
+ \label{eq:bands}
+\]
+The starting index is $n=2$, so the band sequence starts at $\ell=1$ and every band is nonempty. The corresponding band subspace is the direct sum of the transverse eigenspaces at these levels.
+\end{definition}
+
+\begin{theorem}[Partition and exact mode counts]\label{thm:partition}
+The family $\{\mathcal B_n:n\geq2\}$ partitions the positive integers and gives a complete orthogonal decomposition of the transverse one-particle Hilbert space. Its dimensions including colour are
+\begin{equation}
+ \mathcal N_n=d_G\{P(F_{n+1}-1)-P(F_n-1)\},
+ \qquad P(m)=\frac{m(m+1)(2m+7)}{3}.
+ \label{eq:bandcounts}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $n\geq2$ the endpoints are strictly increasing and unbounded. Consecutive half-open intervals are disjoint and meet at their endpoints, so cover all positive labels. Completeness and orthogonality are those of the spectral theorem. Using $d_\ell=2\ell(\ell+2)$, summation of squares and first powers gives $\sum_{\ell=1}^m2\ell(\ell+2)=P(m)$; subtraction gives the count.
+\end{proof}
+
+\subsection{Golden-ratio asymptotics}
+Let $\vp=(1+\sqrt5)/2$. The Binet formula $F_n=(\vp^n-(-\vp^{-1})^n)/\sqrt5$ yields the following consequences.
+
+\begin{theorem}[Edge scaling and band growth]\label{thm:fib}
+As $n\to\infty$,
+\begin{align}
+ \Omega_n&=\frac{\vp^n}{\sqrt5R}+O(R^{-1}),\\
+ \frac{\Omega_{n+1}}{\Omega_n}
+ &=\vp+O(\vp^{-n}),\\
+ \mathcal N_n&=\frac{2d_G}{3}\,(\vp^3-1)F_n^3
+               \big(1+O(F_n^{-1})\big).
+ \label{eq:growth}
+\end{align}
+In particular $\mathcal N_n/\Omega_n^3\to(2/3)d_G(\vp^3-1)R^3$.
+\end{theorem}
+\begin{proof}
+The first estimate is Binet's formula with the additive unit shift of the vector frequency. For the ratio use the exact identity
+\[
+ \frac{\Omega_{n+1}}{\Omega_n}-\vp
+ =\frac{1-\vp+F_{n+1}-\vp F_n}{F_n+1}
+ =\frac{1-\vp+(-\vp^{-1})^n}{F_n+1}.
+\]
+The numerator is bounded, the denominator grows like $\vp^n$. For the final expression, expand the polynomial in \eqref{eq:bandcounts}: the leading difference is $(2/3)d_G(F_{n+1}^3-F_n^3)$ with remainder $O(d_GF_n^2)$. Since $F_{n+1}/F_n=\vp+O(F_n^{-2})$, this proves the estimate and limit.
+\end{proof}
+Thus exponentially growing band dimensions as functions of the band index correspond to polynomial growth in energy. Selecting a geometric sequence of level labels yields a geometric sequence of frequencies asymptotically, without changing the continuous counting limit \eqref{eq:weyl}.
+
+\subsection{Structural selection and its limits}
+A particular recursive hierarchy can be characterised by independent structural conditions. Suppose there are two consecutive positive integer edges $a_1=1,a_2=2$, and the next edge is required to be their sum at every step: $a_{m+2}=a_{m+1}+a_m$. Then the only possible sequence is $a_m=F_{m+1}$, by induction. Its finite-dimensional transfer law has matrix
+\[
+ \begin{pmatrix}a_{m+2}\\a_{m+1}\end{pmatrix}
+ =
+ \begin{pmatrix}1&1\\1&0\end{pmatrix}
+ \begin{pmatrix}a_{m+1}\\a_m\end{pmatrix}.
+\]
+The larger eigenvalue is $\vp$. Zeckendorf's theorem~\cite{Zeckendorf} also provides a unique decomposition of each positive integer as a sum of distinct nonconsecutive Fibonacci numbers with $F_2=1$ as the smallest allowed term. It supplies a compact arithmetic encoding of labels. It does not require the physical Hamiltonian to prefer those labels. Without the adjacent-sum recurrence and its initial conditions, gapless partitions can have many asymptotic scalings (for instance dyadic bands). A dynamical preference for any hierarchy would require a separately defined criterion and an operator- or state-level derivation.
+
+\subsection{Selected colour-singlet reference energies}
+By Theorem~\ref{thm:singlet}, the free projected theory contains states with paired band-edge energies
+\begin{equation}
+ E_n^{(2)}=2\Omega_n=\frac{2(F_n+1)}{R},\qquad n\geq2 .
+ \label{eq:pair}
+\end{equation}
+The lowest such energy is $4/R$. The ratio of the first two distinct selected values is $E_3^{(2)}/E_2^{(2)}=3/2$, and successive ratios tend to $\vp$. These are exact statements about particular singlet states of the free oscillator Hamiltonian, not claims about the ordering, stability or ratios of interacting glueball masses. Other two-mode sums and multi-mode states are present at intermediate energies.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected Fibonacci bands. Dimensions are per colour; energies are multiplied by $R$, so no fitted scale is involved. Ratios compare a band edge with its predecessor.}
+\label{tab:bands}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $F_n$ & $R\Omega_n$ & $\mathcal N_n/d_G$ & $RE_n^{(2)}$ & $\Omega_n/\Omega_{n-1}$\\
+\midrule
+2 & 1 & 2 & 6 & 4 & --\\
+3 & 2 & 3 & 16 & 6 & 1.5000\\
+4 & 3 & 4 & 78 & 8 & 1.3333\\
+5 & 5 & 6 & 292 & 12 & 1.5000\\
+6 & 8 & 9 & 1220 & 18 & 1.5000\\
+7 & 13 & 14 & 4968 & 28 & 1.5556\\
+8 & 21 & 22 & 20722 & 44 & 1.5714\\
+9 & 34 & 35 & 86548 & 70 & 1.5909\\
+10 & 55 & 56 & 363902 & 112 & 1.6000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Thermal counting and the large-colour limit}
+\label{sec:thermal}
+The same exact spectrum controls the free thermal problem. Put $q=e^{-\beta/R}$, where $\beta$ is the inverse temperature. The single-particle generating function per colour is
+\begin{equation}
+ z(q)=\sum_{\ell=1}^{\infty}2\ell(\ell+2)q^{\ell+1}
+     =\frac{6q^2-2q^3}{(1-q)^3},\qquad 0<q<1 .
+ \label{eq:single}
+\end{equation}
+It follows by differentiating the geometric series to obtain the sum over $k=\ell+1$ of $2(k^2-1)q^k$. This expression and its gauge-singlet thermal projection are familiar ingredients in the analysis of weakly coupled large-$N_c$ gauge theories on $S^3$~\cite{Aharony}.
+
+\begin{theorem}[Finite-colour thermal finiteness]\label{thm:thermal}
+For every fixed finite $N_c$, $R>0$ and $\beta>0$, the normal-ordered free transverse Fock partition function
+\[
+ Z_{\rm tr}(\beta)=\prod_{\ell=1}^{\infty}
+ (1-e^{-\beta\omega_\ell})^{-d_Gd_\ell}
+\]
+is finite. The projected colour-singlet partition function $Z_{\rm sing}(\beta)$ is also finite. There is no positive-temperature Hagedorn divergence of the finite-colour free theory or of its Fibonacci grouping.
+\end{theorem}
+\begin{proof}
+Using $-\log(1-x)=\sum_{m\geq1}x^m/m$,
+\begin{equation}
+ \log Z_{\rm tr}(\beta)=d_G\sum_{m=1}^{\infty}\frac{z(q^m)}{m}.
+ \label{eq:logz}
+\end{equation}
+For $q<1$ the explicit rational formula gives $0\leq z(q^m)\leq6q^{2m}/(1-q)^3$. Hence the sum converges absolutely. Let $\Pi_{\rm sing}$ be the orthogonal projection onto invariant states. Since it commutes with the Hamiltonian, $0<Z_{\rm sing}=\Tr(\Pi_{\rm sing}e^{-\beta H_0})\leq Z_{\rm tr}<\infty$. Regrouping the convergent nonnegative mode sum into Fibonacci bands changes neither the value nor convergence domain.
+\end{proof}
+More quantitatively, define the single-particle heat trace $S(\beta)=d_Gz(q)$. The exact band multiplicities give bounds
+\begin{equation}
+ \sum_{n\geq2}\mathcal N_n e^{-\beta F_{n+1}/R}
+ \ \leq\ S(\beta)\ \leq\
+ \sum_{n\geq2}\mathcal N_n e^{-\beta(F_n+1)/R}.
+ \label{eq:bounds}
+\end{equation}
+Indeed, every $\ell$ in $\mathcal B_n$ has frequency between $(F_n+1)/R$ and $F_{n+1}/R$. Both series converge for every $\beta>0$ by Theorem~\ref{thm:fib}, since the exponential suppression in $F_n$ dominates cubic growth. This supplies a controlled bandwise approximation rather than treating every mode in a band as having exactly its edge frequency.
+
+\subsection{\texorpdfstring{The distinct free large-$N_c$ Hagedorn scale}{The distinct free large-Nc Hagedorn scale}}
+A singularity can arise in a different order of limits, namely $N_c\to\infty$ at fixed $R$. For the globally projected free theory the exact finite-$N_c$ expression is a group integral,
+\begin{equation}
+ Z_{\rm sing}(q)=
+ \int_G dU\,\exp\left[
+ \sum_{m=1}^\infty \frac{z(q^m)}{m}
+ \chi_{\rm adj}(U^m)\right], \qquad
+ \chi_{\rm adj}(U)=|\Tr_{\rm fund}U|^2-1.
+ \label{eq:haar}
+\end{equation}
+Here $dU$ is normalized Haar measure. This follows by group averaging the Fock character, and the character exponential follows by expanding the generating function of symmetric powers. In the large-$N_c$ eigenvalue-density formulation the Vandermonde factor in Haar measure supplies the repulsive quadratic term. With $u_m=N_c^{-1}\Tr_{\rm fund}U^m$, the leading effective action about the uniform distribution is~\cite{Aharony}
+\begin{equation}
+ S_{\rm eff}=N_c^2\sum_{m=1}^{\infty}
+     \frac{1-z(q^m)}{m}|u_m|^2 .
+ \label{eq:saddle}
+\end{equation}
+Because $z$ is strictly increasing on $(0,1)$, the first coefficient to vanish is the $m=1$ coefficient. Its zero is $z(q_H)=1$. By \eqref{eq:single} this is
+\[
+ q_H^3-3q_H^2-3q_H+1=0,\qquad
+ q_H=2-\sqrt3\in(0,1).
+\]
+The root is unique by monotonicity. The associated uniform-saddle instability, also the free large-$N_c$ Hagedorn scale, is
+\begin{equation}
+ T_H^{(0,\infty)}=
+ \frac{1}{R\log(2+\sqrt3)}.
+ \label{eq:Hagedorn}
+\end{equation}
+The value is approximately $0.7593/R$. Its derivation uses the colour-singlet projection, the complete oscillator character and the large-colour limit. It does not depend on the choice of Fibonacci bands. Interactions modify the thermal effective action and may shift the transition; the finite-colour free result and the distinct large-colour asymptotics cannot be conflated.
+
+\section{Geometric scale, renormalization and physical interpretation}
+\label{sec:scale}
+
+\subsection{Radius, scale matching and non-identifiability}
+The topological type of $S^3$ is independent of its round radius. Under $h\mapsto s^2h$ the coexact eigenvalues scale by $s^{-2}$, so $\Delta_{\rm osc}$, $\Delta_{\rm sing}^{(0)}$ and the reference energies scale by $s^{-1}$. This establishes a simple obstruction to extracting a dimensionful number from topology alone.
+
+\begin{proposition}[Scale dependence]\label{prop:scale}
+No strictly positive value of the oscillator threshold is determined by the bare diffeomorphism type $S^3$ on the class of all round metrics.
+\end{proposition}
+\begin{proof}
+For any $R_1\ne R_2$ the underlying smooth manifolds are diffeomorphic but $2/R_1\ne2/R_2$. Therefore an invariant function of their shared bare diffeomorphism type cannot return the threshold of both.
+\end{proof}
+A natural dimensionless parametrization for comparison with a pure YM dynamical scale is $R\Lambda_{\rm YM}=\kappa>0$, where the definition of $\Lambda_{\rm YM}$ and its renormalization scheme must be specified. The free kinematic scales become
+\begin{equation}
+ \Delta_{\rm osc}=\frac{2\Lambda_{\rm YM}}{\kappa},
+ \quad \Delta_{\rm sing}^{(0)}=\frac{4\Lambda_{\rm YM}}{\kappa},
+ \quad E_n^{(2)}=\frac{2(F_n+1)\Lambda_{\rm YM}}{\kappa}.
+ \label{eq:matching}
+\end{equation}
+Choosing $\kappa=1$ is a matching prescription, not a derivation of the confinement radius. The values in Table~\ref{tab:scale} illustrate the dependence on input. In ordinary units $R[\mathrm{fm}]=197.32698/(R^{-1}[\mathrm{MeV}])$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Illustrative normalizations of the compact carrier. All energy entries are in MeV. The inputs are not fitted predictions or claimed physical values of the radius.}
+\label{tab:scale}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$R^{-1}$ & $R$ (fm) & $\Delta_{\rm osc}$ & $\Delta_{\rm sing}^{(0)}$ & $E_3^{(2)}$ & $T_H^{(0,\infty)}$\\
+\midrule
+300 & 0.658 & 600 & 1200 & 1800 & 228\\
+410 & 0.481 & 820 & 1640 & 2460 & 311\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Weak and strong coupling}
+For pure $\SU(N_c)$ YM the perturbative beta function starts as
+\[
+ \mu\frac{dg}{d\mu}=-\frac{11N_c}{3}\frac{g^3}{16\pi^2}+O(g^5).
+\]
+At high $\mu$ the one-loop running implies
+\[
+ \log\frac{\mu}{\Lambda_{\rm YM}}\sim
+ \frac{8\pi^2}{b_0g^2(\mu)},\qquad b_0=\frac{11N_c}{3};
+\]
+higher-loop terms are needed for scheme-specific scale definitions. For sufficiently small $R\Lambda_{\rm YM}$, evaluation at $\mu\sim1/R$ permits weak-coupling perturbative studies of the finite-volume theory. At $R\Lambda_{\rm YM}=O(1)$ there is no justification for using a leading weak-coupling correction as a controlled mass prediction.
+
+By dimensional analysis, a renormalized finite-volume gap in pure YM, if constructed with no additional physical dimensional scales, has the form
+\begin{equation}
+ \Delta_{\rm phys}(R,\Lambda_{\rm YM})
+ =\frac1R f(R\Lambda_{\rm YM};N_c,\theta),
+ \label{eq:dyn}
+\end{equation}
+with the vacuum angle $\theta$ fixed; scheme dependence must cancel in the physical value. This parametrization gives neither the function $f$ nor the sign of its perturbative change. Under a small-coupling expansion of an isolated level, the coefficients may be written as dimensionless functions multiplying $R^{-1}$ at renormalization scale $1/R$, with possible logarithms. A quantitative interacting shift requires the full gauge-invariant combination of interaction vertices, Gauss-law contributions, renormalization and any level mixing. Positivity of the classical quartic energy alone does not determine the difference of the vacuum and excited-state quantum energy shifts.
+
+A nonzero flat-space mass gap $m$ would require
+\[
+ \lim_{x\to\infty}\frac{f(x;N_c,\theta)}{x}
+ =\frac{m}{\Lambda_{\rm YM}}>0 .
+\]
+The finite-volume free baseline does not provide this large-$x$ control. A positive term $2/R$ or $4/R$ is compatible with a zero limit as $R\to\infty$, and gives no nonzero uniform lower bound.
+
+\subsection{Relation to glueball calculations and confinement}
+Lattice pure-gauge calculations extract excitation masses from gauge-invariant correlation functions and provide quantitative benchmarks. For example, the continuum extrapolation of Chen et al.~\cite{Chen}, in pure $\SU(3)$ gauge theory, reports (in MeV) $1710(50)(80)$ for $0^{++}$, $2390(30)(120)$ for $2^{++}$, and $2560(35)(120)$ for $0^{-+}$. The parentheses denote the quoted uncertainties; the first is statistical and the second associated with overall scale. The central tensor-to-scalar ratio is $2390/1710\simeq1.398$. The selected free pair-edge ratio is $3/2$. These numbers refer to different spectral constructions; no channel assignment to consecutive Fibonacci edges has been derived. The free energy table is therefore a reference scale, not a fit to these lattice data.
+
+Similarly, continuum studies of gluon two-point functions~\cite{Cornwall} address momentum-dependent dressed propagators and effective dynamical mass parameters, generally in a chosen gauge or gauge-related formalism. Those parameters are not identified with a free adjoint oscillator frequency or a physical colour-singlet gap. Agreement of scales would require a map between observables.
+
+For confinement, the Wilson loop
+\[
+ W(C)=\frac{1}{N_c}\Tr_{\rm fund}
+       \mathcal P\exp\!\left(\oint_C A\right)
+\]
+(in a convention with anti-Hermitian connection) is a gauge-invariant probe of interactions. A nonzero asymptotic string tension would be inferred from controlled large-loop scaling, e.g.\ in Euclidean flat space from the coefficient of an area law after the relevant perimeter and renormalization effects are separated. On a sphere of fixed finite radius, contractible loops of macroscopic size are affected by global geometry; their spectra are not determined by the coexact Laplacian alone. No string tension or area law is inferred from \eqref{eq:gap} or the Fibonacci partition.
+
+\section{Discussion: spectral separation and testable extensions}
+\label{sec:discussion}
+The exact results provide a finite-volume baseline with three distinct layers: geometry fixes local mode operators once a metric is supplied; gauge invariance constrains admissible physical states; interactions determine response functions, stability, confinement and the possible survival of a gap in the flat limit. The Fibonacci hierarchy is defined on the first layer and can be used to select reference states on the second. Its dynamical significance on the third layer remains to be demonstrated.
+
+Several next steps are mathematically and physically well posed.
+\begin{enumerate}
+\item \emph{Gauge-invariant perturbation theory.} Starting from the projected finite-volume Hamiltonian, compute the mixing and quadratic shifts of the lowest singlet subspaces with a specified regulator, renormalization prescription and treatment of the nonlinear Gauss constraint. Compare the resulting scalar, tensor and pseudoscalar correlators and splittings.
+\item \emph{Independent scale matching.} Specify $R$ by a separately measured or theoretically derived observable before comparing any mass or temperature. Test predictions for additional dimensionless ratios without redefining the scale.
+\item \emph{Spectral reconstruction.} Construct gauge-invariant composite operators, for example contractions of $F_{\mu\nu}$ and its dual, and measure or calculate their Euclidean-time correlators. Their spectral weights determine which singlet eigenstates are accessible and whether a selected arithmetic hierarchy is dynamically distinguished.
+\item \emph{Volume and colour limits.} Analyse sequences of finite radii and compare the scaling in \eqref{eq:dyn} with the free baseline. Specify the order of the continuum, large-radius, weak-coupling and large-$N_c$ limits. A thermodynamic transition at large colour number is not by itself a proof of a surviving four-dimensional gap.
+\item \emph{Hierarchy as a testable selection hypothesis.} A candidate dynamical law for preferred bands must be stated independently of the Fibonacci definition, predict observable spectral weights or energy ratios, and be compared against other coarse-grainings and against unselected modes. A successful test would establish information not contained in the arithmetic construction alone.
+\end{enumerate}
+The methodology is compatible with relational approaches to spectral observables: a measured excitation energy reflects a specified carrier, metric, clock, field algebra and state-selection rule. The same topology admits different physical scales and distinct dynamical systems. Making these dependencies explicit avoids attributing dimensionful physical information to topology alone.
+
+\section{Conclusions}
+For linearised pure $\SU(N_c)$ YM on a round compact three-sphere, the complete coexact transverse spectrum is
+\[
+ \lambda_\ell=\frac{(\ell+1)^2}{R^2},\qquad
+ d_\ell=2\ell(\ell+2),\qquad \ell\geq1 .
+\]
+A sharp Weitzenb\"ock estimate and the full representation-theoretic calculation agree. The free oscillator threshold is $2/R$; global colour-singlet projection produces the lowest excitation energy $4/R$ above the vacuum. These scales are geometric and vanish in the flat limit. 
+
+An explicitly defined Fibonacci partition gives nonempty orthogonal spectral bands with exact multiplicities and golden-ratio asymptotics of selected edge frequencies. Its adjacent-sum recurrence and initial values are sufficient to determine the hierarchy uniquely, while its dynamical selection remains a separate question. The complete finite-colour free partition function has no finite-temperature Hagedorn divergence; a distinct free large-colour thermal instability occurs at $[R\log(2+\sqrt3)]^{-1}$.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.35\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Quantity & Result and scope\\
+\midrule
+Transverse eigenfrequency & $(\ell+1)/R$, exact for coexact round-sphere modes\\
+Oscillator excitation & $2/R$, unprojected free Fock theory\\
+Lowest colour-singlet excitation & $4/R$, globally projected free theory\\
+Selected pair-energy ratio & $(F_{n+1}+1)/(F_n+1)\to\vp$\\
+Thermal trace at finite $N_c$ & Finite for all $\beta>0$ in the free theory\\
+Free large-$N_c$ instability scale & $[R\log(2+\sqrt3)]^{-1}$\\
+Interacting infinite-volume gap & Requires independent nonperturbative control\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact compact-carrier results permit a controlled investigation of infrared physics without identifying finite-volume frequencies, colour-singlet reference energies and dynamical particle masses. Establishing a nonzero mass gap for interacting four-dimensional YM on infinite volume remains an open problem~\cite{JW}.
+
+\section*{Data availability}
+This work contains analytic derivations and explicitly specified numerical evaluations. No new experimental or simulation data were generated. External lattice values are identified by their source. All mode counts, energy ratios and illustrative dimensional values in the tables follow directly from the stated equations.
+
+\begin{thebibliography}{99}
+\bibitem{JW}
+A.~Jaffe and E.~Witten, \emph{Quantum Yang--Mills Theory}, Clay Mathematics Institute Millennium Prize Problem description,
+\href{https://www.claymath.org/millennium/yang-mills-the-maths-gap/}{Yang--Mills Existence and Mass Gap}.
+\bibitem{Morningstar}
+C.~J.~Morningstar and M.~Peardon, Glueball spectrum from an anisotropic lattice study, Phys.\ Rev.\ D \textbf{60}, 034509 (1999),
+\href{https://doi.org/10.1103/PhysRevD.60.034509}{doi:10.1103/PhysRevD.60.034509}.
+\bibitem{Chen}
+Y.~Chen et al., Glueball spectrum and matrix elements on anisotropic lattices, Phys.\ Rev.\ D \textbf{73}, 014516 (2006),
+\href{https://arxiv.org/abs/hep-lat/0510074}{arXiv:hep-lat/0510074}.
+\bibitem{Cornwall}
+J.~M.~Cornwall, Dynamical mass generation in continuum QCD, Phys.\ Rev.\ D \textbf{26}, 1453 (1982),
+\href{https://doi.org/10.1103/PhysRevD.26.1453}{doi:10.1103/PhysRevD.26.1453}.
+\bibitem{Perelman1}
+G.~Perelman, The entropy formula for the Ricci flow and its geometric applications,
+\href{https://arxiv.org/abs/math/0211159}{arXiv:math/0211159} (2002).
+\bibitem{Perelman2}
+G.~Perelman, Ricci flow with surgery on three-manifolds,
+\href{https://arxiv.org/abs/math/0303109}{arXiv:math/0303109} (2003).
+\bibitem{Perelman3}
+G.~Perelman, Finite extinction time for the solutions to the Ricci flow on certain three-manifolds,
+\href{https://arxiv.org/abs/math/0307245}{arXiv:math/0307245} (2003).
+\bibitem{Taylor}
+M.~E.~Taylor, \emph{Partial Differential Equations II: Qualitative Studies of Linear Equations}, Springer (1996).
+\bibitem{Luscher}
+M.~L\"uscher, Some analytic results concerning the mass spectrum of Yang--Mills gauge theories on a torus, Nucl.\ Phys.\ B \textbf{219}, 233--261 (1983).
+\bibitem{Bar}
+C.~B\"ar, The curl operator on odd-dimensional manifolds,
+\href{https://arxiv.org/abs/1702.02044}{arXiv:1702.02044} (2017); J.\ Math.\ Phys.\ \textbf{60}, 031501 (2019).
+\bibitem{Zeckendorf}
+E.~Zeckendorf, Repr\'esentation des nombres naturels par une somme de nombres de Fibonacci, Bull.\ Soc.\ Roy.\ Sci.\ Li\`ege \textbf{41}, 179--182 (1972).
+\bibitem{Aharony}
+O.~Aharony, J.~Marsano, S.~Minwalla, K.~Papadodimas and M.~Van Raamsdonk, The Hagedorn/deconfinement phase transition in weakly coupled large $N$ gauge theories, Adv.\ Theor.\ Math.\ Phys.\ \textbf{8}, 603--696 (2004),
+\href{https://arxiv.org/abs/hep-th/0310285}{arXiv:hep-th/0310285}.
+\end{thebibliography}
+\end{document}
