@@ -75,6 +75,10 @@
 
 📁 · [2026/10/17 · Pregeometric Relational Dynamics and Universal Causal Structure: Spectral Constraints, Response Limits, Universal Null Calibration, Functional Consistency of Light, and a Quantitative Reconstruction–Locality Interface](../All%20Preprints/2026_10_17_Pregeometric_Relational_Dynamics_And_Universal_Causal_Structure_Spectral_Constraints_Response_Limits_Universal_Null_Calibration_Functional_Consistency_Of_Light_And_A_Quantitative_Reconstruction_Locality_Interface/)
 
+📁 · [2026/12/21 · Geometric Infrared Scale of Yang–Mills Theory on a Compact Three-Manifold: Discreteness, Spectral Threshold, and Fibonacci Hierarchy](../All%20Preprints/2026_12_21_Geometric_Infrared_Scale_of_Yang_Mills_Theory_on_a_Compact_Three_Manifold_Discreteness_Spectral_Threshold_and_Fibonacci_Hierarchy/)
+
+📁 · [2026/12/21 · Relational Nature of Light: Structural-Functional Interdependence, Dynamical Expressibility, and Conditions for the Emergence of a Stable Gauge Mode](../All%20Preprints/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode/)
+
 ---
 
 ## Explore the research archive

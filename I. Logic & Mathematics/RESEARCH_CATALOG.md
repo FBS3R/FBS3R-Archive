@@ -111,6 +111,24 @@
 
 📁 · [2026/11/09 · Exact Braid Algebra and Diamond-Norm Bounds for a Phenomenological Noisy Fibonacci Anyon Qubit](../All%20Preprints/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit/)
 
+📁 · [2026/11/10 · Exact Diamond Distance to Equilibrium for a Qubit Generalized-Amplitude-Damping Channel](../All%20Preprints/2026_11_10_Exact_Diamond_Distance_to_Equilibrium_for_a_Qubit_Generalized_Amplitude_Damping_Channel/)
+
+📁 · [2026/11/28 · One Observable History, Incompatible Cosmic Futures: Exact Degeneracy and Rigidity in Positive FLRW Mixtures](../All%20Preprints/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures/)
+
+📁 · [2026/12/09 · Sharp Curvature Intervals for the Principal-Branch FLRW Distance-Sum Rule with Uncertain Leg Distances](../All%20Preprints/2026_12_09_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/)
+
+📁 · [2026/12/17 · Modular Periodicity of Prescribed-Descent Permutations: Exact Periods and Preperiods for A131454](../All%20Preprints/2026_12_17_Modular_Periodicity_of_Prescribed_Descent_Permutations_Exact_Periods_and_Preperiods_for_A131454/)
+
+📁 · [2026/12/18 · Exact Distinguishability Capacities of Squashed Three-Spheres, Sharp Bekenstein-Type Constants on the Einstein Static Universe, and a Universal State-Counting Law, with Machine-Checked Proofs](../All%20Preprints/2026_12_18_Exact_Distinguishability_Capacities_of_Squashed_Three_Spheres_Sharp_Bekenstein_Type_Constants_on_the_Einstein_Static_Universe_and_a_universal_State_Counting_Law_with_machine_checked_Proofs/)
+
+📁 · [2026/12/19 · A Hopf-Bundle Holonomy Representation of Spin-Singlet Bell Correlations](../All%20Preprints/2026_12_19_A_Hopf_Bundle_Holonomy_Representation_of_Spin_Singlet_Bell_Correlations/)
+
+📁 · [2026/12/21 · Geometric Infrared Scale of Yang–Mills Theory on a Compact Three-Manifold: Discreteness, Spectral Threshold, and Fibonacci Hierarchy](../All%20Preprints/2026_12_21_Geometric_Infrared_Scale_of_Yang_Mills_Theory_on_a_Compact_Three_Manifold_Discreteness_Spectral_Threshold_and_Fibonacci_Hierarchy/)
+
+📁 · [2026/12/21 · Relational Nature of Light: Structural-Functional Interdependence, Dynamical Expressibility, and Conditions for the Emergence of a Stable Gauge Mode](../All%20Preprints/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode/)
+
+📁 · [2026/12/26 · Optimal Quantum Information Retention in Sequential Qubit Measurements: Sharp Bounds and Machine-Verified Algorithms](../All%20Preprints/2026_12_26_OPTIMAL_QUANTUM_INFORMATION_RETENTION_IN_SEQUENTIAL_QUBIT_MEASUREMENTS_Sharp_Bounds_and_Machine_Verified_Algorithms/)
+
 ---
 
 ## Explore the research archive

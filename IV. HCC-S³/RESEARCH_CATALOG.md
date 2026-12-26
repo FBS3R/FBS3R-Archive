@@ -109,6 +109,12 @@
 
 📁 · [2026/10/15 · Exact Closed Cosmological Backgrounds Sourced by an Isotropic Hopf Triad: Conformal-Direction Stability Bounds and Observability](../All%20Preprints/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability/)
 
+📁 · [2026/11/28 · One Observable History, Incompatible Cosmic Futures: Exact Degeneracy and Rigidity in Positive FLRW Mixtures](../All%20Preprints/2026_11_28_One_Observable_History_Incompatible_Cosmic_Futures_Exact_Degeneracy_and_Rigidity_in_Positive_FLRW_Mixtures/)
+
+📁 · [2026/12/09 · Sharp Curvature Intervals for the Principal-Branch FLRW Distance-Sum Rule with Uncertain Leg Distances](../All%20Preprints/2026_12_09_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/)
+
+📁 · [2026/12/18 · Exact Distinguishability Capacities of Squashed Three-Spheres, Sharp Bekenstein-Type Constants on the Einstein Static Universe, and a Universal State-Counting Law, with Machine-Checked Proofs](../All%20Preprints/2026_12_18_Exact_Distinguishability_Capacities_of_Squashed_Three_Spheres_Sharp_Bekenstein_Type_Constants_on_the_Einstein_Static_Universe_and_a_universal_State_Counting_Law_with_machine_checked_Proofs/)
+
 ---
 
 ## Explore the research archive
