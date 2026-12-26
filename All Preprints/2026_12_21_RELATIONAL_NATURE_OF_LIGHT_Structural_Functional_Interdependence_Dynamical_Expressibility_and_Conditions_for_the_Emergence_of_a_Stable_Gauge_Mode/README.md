@@ -1,0 +1,15 @@
+# Relational Nature of Light: Structural-Functional Interdependence, Dynamical Expressibility, and Conditions for the Emergence of a Stable Gauge Mode
+
+Andrei Preece and Boris Batenin · December 2026
+
+[Read the paper (PDF)](https://github.com/FBS3R/FBS3R-Archive/blob/main/All%20Preprints/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode.pdf) · [LaTeX source](https://github.com/FBS3R/FBS3R-Archive/blob/main/All%20Preprints/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode.tex)
+
+## Abstract
+
+This work investigates the conditions under which light may emerge as a persistent observable function of mutually dependent, evolving structures, rather than as an ontologically self-sufficient object. For finite observation maps, the authors establish exact autonomous quotient dynamics, a minimal predictive refinement and a quantitative closure defect. A gauge-invariant cochain Hamiltonian coupled to a positive auxiliary sector yields a stable transverse low-frequency branch with explicit dispersion, mixing weights and memory kernel. Within the homogeneous passive finite-oscillator class, identical lower branches are classified by a positive spectral measure, with a Hankel-rank minimal realization certificate; nonzero coupling rules out exact linear dispersion on an interval.
+
+Photon-interference inequalities constrain exchange-sensitive structural labels, and generalized amplitude damping illustrates why relaxation to a common mixed state need not restore ideal interference. Fibonacci and Zeckendorf histories, constrained fusion spaces and Hopf–Bloch geometry provide separate realizations of relational indexing. On the round three-sphere, the work constructs null Beltrami–Maxwell modes, derives intensity tomography and stability certificates, and identifies an obstruction to topological reconstruction from integral temporal data. The results describe conditional mathematical mechanisms for stable lightlike manifestations, not a derivation of the physical vacuum, electromagnetic gauge group or universal causal cone.
+
+## Research package
+
+The directory contains the manuscript PDF, LaTeX source, the supplied research archive and accompanying compilation files. [Download the research package (ZIP)](https://github.com/FBS3R/FBS3R-Archive/raw/refs/heads/main/All%20Preprints/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode/2026_12_21_RELATIONAL_NATURE_OF_LIGHT_Structural_Functional_Interdependence_Dynamical_Expressibility_and_Conditions_for_the_Emergence_of_a_Stable_Gauge_Mode.zip).

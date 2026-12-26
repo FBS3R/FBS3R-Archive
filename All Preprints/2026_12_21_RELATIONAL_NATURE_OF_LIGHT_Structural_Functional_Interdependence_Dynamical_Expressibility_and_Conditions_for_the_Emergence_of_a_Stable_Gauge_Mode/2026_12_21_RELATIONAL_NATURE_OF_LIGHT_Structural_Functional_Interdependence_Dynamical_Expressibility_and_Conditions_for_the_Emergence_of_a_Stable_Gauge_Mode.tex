@@ -1,0 +1,534 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,longtable,array,graphicx,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18384C}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Andrei Preece and Boris Batenin},pdftitle={Relational Nature of Light: Structural-Functional Interdependence, Dynamical Expressibility, and Conditions for the Emergence of a Stable Gauge Mode},pdfsubject={Mathematical physics; relational conditions of light},pdfkeywords={photon, gauge mode, operational equivalence, S3, spectral reconstruction, Fibonacci anyons}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Preece \& Batenin}\fancyhead[R]{\small Relational Nature of Light}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}\setlength{\emergencystretch}{3em}\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{hypothesis}[theorem]{Hypothesis}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\im}{\operatorname{im}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\curl}{\operatorname{curl}}\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\eps}{\varepsilon}\newcommand{\one}{\mathbf 1}\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}\newcommand{\D}{\mathsf D}\newcommand{\E}{\mathcal E}
+\title{\vspace{-1em}\bfseries Relational Nature of Light:\\[4pt]\large Structural--Functional Interdependence, Dynamical Expressibility, and Conditions for the Emergence of a Stable Gauge Mode}
+\author{Andrei Preece and Boris Batenin\\[4pt]\small AI-assisted mathematical research\\\small Berlin, December 2026}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We investigate the conditions under which light can be an enduring observable function of mutually dependent, evolving structures rather than an ontologically self-sufficient object. The question concerns structural and functional dependence, not the mechanical subdivision of a photon. We distinguish instantaneous operational equivalence, predictive equivalence, exchange indistinguishability, gauge redundancy and causal universality. For finite observation maps we establish exact autonomous quotient dynamics, its minimal predictive refinement and a quantitative closure defect. A gauge-invariant cochain Hamiltonian coupled to a positive auxiliary sector admits a stable transverse low-frequency branch with explicit dispersion, mixing weights and memory kernel. Within the homogeneous passive finite-oscillator class, we classify identical lower branches by a positive spectral measure, derive a Hankel-rank minimal realization certificate and show that nonzero coupling precludes exact linear dispersion on an interval. Photon-interference inequalities restrict exchange-sensitive structural labels; generalized amplitude damping shows why relaxation to a common mixed state need not restore ideal interference. Fibonacci and Zeckendorf histories, constrained fusion spaces and Hopf--Bloch geometry provide distinct mathematical realizations of relational indexing, but do not by themselves determine electromagnetic dynamics. On a round three-sphere we construct null Beltrami--Maxwell modes, derive intensity tomography and stability certificates, and exhibit an obstruction to topological reconstruction from integral temporal data. We formulate testable signatures, counterexamples and formal verification obligations. These results establish conditional mathematical mechanisms for stable lightlike manifestations, not a derivation of the actual vacuum, the electromagnetic gauge group, or a universal causal cone from a pregeometric substrate.
+\end{abstract}
+\noindent\textbf{Keywords:} photon; relational theory of expression; operational equivalence; pregeometry; gauge invariance; spectral reconstruction; quantum indistinguishability; compact $S^3$; Hopf fibration; Fibonacci anyons.\par
+\noindent\textbf{MSC 2020:} 81P16, 81T13, 35Q61, 58J50, 93B07, 57K16.\par
+\clearpage
+{\setcounter{tocdepth}{1}\small\tableofcontents}
+\medskip
+\section{The foundational question}
+\subsection{Dependence rather than mechanical composition}
+The success of quantum electrodynamics does not logically settle whether its photon field is the final level of physical description. In a free radiation sector, a photon is one quantum of a transverse field mode. Its energy, momentum and detection statistics are well defined within that theory. The present question is different: under what conditions can an evolving relational structure sustain the stable, reproducible and causally calibrating phenomenon that is called light? A constructive answer requires more than relabeling a field or attaching a microscopic name to a quantum. It requires a model in which the structural dynamics, the operation of observation, the effective radiation sector and the limits of their identification are all specified.
+
+Our starting point is that the photon need not exist by its own independent cause, nor be explained by an independently posited external Other. Dependence is investigated among conditions internal to a physical description. This is a research hypothesis, not a demonstrated ontological fact. A structurally dependent excitation can be elementary as an effective quantum without being a mechanical aggregate. Stability here means preservation of appropriate observable laws or bounds under the specified dynamics; it does not mean that every underlying coordinate, preparation history or geometric configuration is immutable.
+
+The FBS3R research program connects relational expressibility and distinguishability, compact spatial geometry, causal calibration, spectral certificates and topological quantum operations \cite{archive,rte,drd,causal,lightgeo,pregeom,bindu,braidarchive}. These strands motivate the investigation. The geometric setting $\Sigma\simeq S^3$, $\pi_1(\Sigma)=0$, $\partial\Sigma=\varnothing$ is a conditional model of a compact boundaryless reality, not an observational conclusion in this article. Global closure is distinct from the existence of boundaries of subdomains. A mathematical filling such as $B^4$ does not entail a physical external volume. The explicit models below use a cochain complex, finite quantum systems and a round metric as stated assumptions; no argument treats their existence as establishing a physical substrate.
+
+Emergent gauge excitations are known in condensed-matter models \cite{levin2005,levin2006,hermele}. These precedents demonstrate that collective gauge-like dynamics is possible. They do not identify the cosmological vacuum with a particular material or prove the hypothesis considered here. The finite Hamiltonian developed below is a controlled realization of structural--functional dependence with a gauge redundancy already supplied, not a derivation of gauge symmetry from nothing.
+\subsection{Scientific requirements and logical separation}
+Five requirements must be distinguished: (i) equality of present data; (ii) equality of all future data under admissible operations; (iii) quantum indistinguishability in multi-event experiments; (iv) a stable, transverse, gauge-compatible radiative sector; (v) a common causal geometry for matter and radiation. A successful theory must state which of these are assumptions, which are conclusions, and which remain unestablished. We first develop an operational theory, then a constructive spectral model and inverse problem, followed by quantum, combinatorial and geometric constraints. Throughout, theorems are claims within their stated mathematical settings; proposed physical identifications are hypotheses. No new Lean certification or independent peer review is claimed. Priority beyond the cited literature has not been established.
+\section{Operational objects and dynamical expressibility}\label{sec:quotient}
+Let $X$ be a set of admissible states or histories and $\E_D:X\to Y_D$ the data map for a quasilocal domain $D$. For quantum systems the data may consist of outcome probabilities of instruments, or the restriction of a state to an observable algebra $\mathcal A_D$. Following the relational theory of expression \cite{rte}, the object accessible in $D$ is a class, not necessarily a unique underlying state.
+\begin{definition}[Operational and predictive equivalence]
+Write $x\sim_D y$ if $\E_D(x)=\E_D(y)$. Given a family of operations with generated monoid $\mathcal T$ (including the identity), write $x\approx_D y$ if $\E_D(Tx)=\E_D(Ty)$ for every $T\in\mathcal T$.
+\end{definition}
+\begin{proposition}[Factorization and minimal refinement]
+The map $\E_D$ factors uniquely as $\bar e_D\circ\pi_D$ through $X/{\sim_D}$, with $\bar e_D$ a bijection onto the data image. The relation $\approx_D$ is the coarsest refinement of $\sim_D$ invariant under every admissible operation.
+\end{proposition}
+\begin{proof}
+Define $\bar e_D([x])=\E_D(x)$. Well-definedness and bijectivity onto the image follow immediately. Closure of the monoid under composition implies invariance of $\approx_D$. Any invariant equivalence $\mathcal R\subseteq\sim_D$ satisfies $Tx\sim_D Ty$ for every $T$ whenever $x\mathcal R y$, hence $\mathcal R\subseteq\approx_D$.
+\end{proof}
+\subsection{Exact autonomy and predictive dimension}
+Let $V,W$ be finite-dimensional real inner-product spaces, $M:V\to W$ linear, $K=\ker M$, and $T_t=e^{tL}$ for a linear generator $L$. In quantum applications $V$ may be the real space of Hermitian matrices and $L$ a GKSL generator \cite{gks,lindblad}. We work on the entire linear space; if trace is included in $M$, $K$ is traceless and can be tested using differences near a full-rank state.
+\begin{theorem}[Exact autonomous quotient]\label{th:closure}
+The following conditions are equivalent:
+\begin{enumerate}
+\item $MT_t=S_tM$ for a linear semigroup on $M(V)$ for all $t\ge0$;
+\item $T_tK\subseteq K$ for all $t\ge0$;
+\item $LK\subseteq K$;
+\item there is a unique linear $G:M(V)\to M(V)$ with $ML=GM$.
+\end{enumerate}
+In this case $S_t=e^{tG}$ and equivalently $L^*(\im M^*)\subseteq\im M^*$.
+\end{theorem}
+\begin{proof}
+(1) implies (2) by application to $k\in K$. Differentiation at $t=0$ yields (3), since $K$ is closed. Under (3), $G(Mv)=MLv$ is independent of the representative and is linear and unique. Then $ML^j=G^jM$ by induction, yielding (1) by the exponential series. Taking annihilators gives the adjoint formulation.
+\end{proof}
+For $M=\Tr_H$ and CPTP $T_t$, the induced $S_t$ is CPTP: fix a hidden density matrix $\eta$ and write $S_t(\rho)=MT_t(\rho\otimes\eta)$. Exact autonomy makes the choice of $\eta$ irrelevant. A general data space has no canonical positivity or complete positivity structure.
+\begin{example}[Invisible memory]
+For visible and hidden qubits, the input states $\ket{00}$ and $\ket{01}$ have equal visible marginals. Evolution by $e^{-\ii gt\,\mathrm{SWAP}}$ gives visible excitation probabilities $0$ and $\sin^2(gt)$ respectively. Static indistinguishability is therefore insufficient for dynamical indistinguishability.
+\end{example}
+\begin{theorem}[Minimal predictive refinement]\label{th:krylov}
+For linear generators or steps $L_1,\ldots,L_s$ on an $n$-dimensional $V$, set
+\[U_0=\im M^*,\qquad U_{j+1}=U_j+\sum_{a=1}^s L_a^*U_j.\]
+After at most $n-\dim U_0$ strict increases this sequence stabilizes at the least common invariant subspace $U_\infty$ containing $U_0$. The invisible predictive subspace is $U_\infty^\perp$. The minimal dimension of any linear autonomous observation retaining the original data under all operations is $\dim U_\infty$.
+\end{theorem}
+\begin{proof}
+Dimension increases strictly until equality; equality makes the subspace invariant and terminates the iteration. Induction shows containment in every invariant superspace of $U_0$. Products of adjoint generators applied to $U_0$ span the limit. For continuous generators, differentiating compositions of exponentials at zero recovers these products; conversely exponentials preserve the limit. A vector is invisible under all words exactly when it annihilates this span. Any refined autonomous observation has adjoint image containing this span, and a basis of the span realizes the bound.
+\end{proof}
+For one generator this is the usual observability matrix $(M,ML,\ldots,ML^{n-1})^\top$ (Cayley--Hamilton). In a single-input, single-output experiment $y_j=mT^jv$, the Hankel matrix $H_{ij}=y_{i+j}$ factors as $(mT^i)(T^jv)$, so its rank is bounded by the reachable observable dimension. If $y_j=\sum_{a=1}^r A_a z_a^j$ with distinct $z_a$ and nonzero $A_a$, its $r\times r$ block is $V_z\diag(A_a)V_z^\top$, with $V_z$ Vandermonde and invertible. This identifies the minimal active recurrence dimension, not the number of physical components of a photon.
+\begin{proposition}[Approximate closure]\label{prop:closure}
+Let $J$ be a linear right inverse of $M$ on $M(V)$, $G=MLJ$, and $R=ML-GM=ML(I-JM)$. Then
+\[Me^{tL}-e^{tG}M=\int_0^t e^{(t-s)G}R e^{sL}\dd s.\]
+If both semigroups are contractions in consistent norms, the defect is bounded by $t\norm R$. If their norms on the relevant invariant difference spaces are bounded by $e^{-\alpha t}$ and $e^{-\beta t}$, respectively, the bound is
+\[\norm R\begin{cases}(e^{-\alpha t}-e^{-\beta t})/(\beta-\alpha),&\alpha\ne\beta,\\ t e^{-\alpha t},&\alpha=\beta.\end{cases}\]
+\end{proposition}
+\begin{proof}
+Differentiate $e^{(t-s)G}Me^{sL}$ in $s$, integrate, and use submultiplicativity. Decay is a statement on differences, not on trace-one states themselves.
+\end{proof}
+\subsection{Quasilocal gluing and causal histories}
+For $U\subseteq D$ with $\E_U=r_{DU}\E_D$, quotient classes restrict consistently. With associative restriction maps, the data images constitute a presheaf. Compatible local data need not admit a global state: three binary variables with uniform singleton marginals and pairwise perfect anticorrelation on every edge of a triangle agree on overlaps but cannot have a common joint assignment. Quantum data require positivity and the existence of a compatible state \cite{abramsky}. The compatible history set $\Gamma_D(y)=\{\gamma:\E_D(\gamma)=y\}$ may contain many histories. A present datum determines unique predictions only under predictive equivalence, or with additional data. This separates historical individuality from access to that history.
+
+The same distinction applies to local $U(1)$ transition functions $g_{ij}$ on a good cover: $g_{ij}g_{jk}g_{ki}=1$ is a cocycle condition and equivalence by local rephasings is a coboundary relation. For a paracompact smooth manifold, the exponential sheaf sequence $0\to\mathbb Z\to\mathcal C^\infty(\R)\to\mathcal C^\infty(U(1))\to 1$ and acyclicity of the smooth real-function sheaf give $\check H^1(\Sigma;\mathcal C^\infty(U(1)))\cong H^2(\Sigma;\mathbb Z)$. With unit charge and the convention $\psi_j=g_{ij}\psi_i$, a connection obeys $A_j-A_i=-\ii g_{ij}^{-1}\dd g_{ij}$ on overlaps, so its curvatures agree. Principal $U(1)$ bundles are classified by this integral cohomology group. On $S^3$ this group vanishes, but connections on the trivial bundle may have nonzero curvature. The Hopf bundle over $S^2$ is nontrivial; it is not the same bundle as an electromagnetic bundle over $S^3$. Neither gluing nor its obstructions generate a Maxwell Hamiltonian by themselves.
+\section{A constructive model of structurally dependent light}\label{sec:gauge}
+\subsection{Relational connection and constraints}
+For charged matter, $\psi\mapsto e^{\ii q\chi}\psi$, $A\mapsto A+\dd\chi$ makes $(\dd-\ii qA)\psi$ transform covariantly. Curvature $F=\dd A$ and closed holonomy $\exp(\ii q\oint A)$ are invariant. The open comparison $\overline{\psi(y)}e^{\ii q\int_x^y A}\psi(x)$ is invariant as well. This is an exact relational comparison of phases. A photon is a radiation excitation, not the connection itself; local gauge redundancy and the invariant speed of causal signals are different properties.
+
+Consider a finite oriented cell complex with real inner-product cochain spaces $C^j$ and incidence operators $d_j:C^j\to C^{j+1}$ satisfying $d_{j+1}d_j=0$. Let $A,E\in C^1$ be canonical coordinates and momenta, and $X,P\in C^2$ auxiliary structural coordinates and momenta. The transformation $A\mapsto A+d_0\chi$ is imposed, not derived. For a face, the product of exponentiated oriented link phases equals $\exp(\ii q(d_1A)_f)$. We use the noncompact quadratic sector, not a full compact rotor model. In normalized kinetic units define
+\begin{equation}\label{eq:H}
+H=\frac12\norm E^2+\frac{c_0^2}{2}\norm{d_1A}^2+\frac12\norm P^2+\frac{\Omega^2}{2}\norm X^2+g\langle X,d_1A\rangle,
+\end{equation}
+where $c_0,\Omega>0$ and $g\in\R$. With metric-weighted $d_1$ of dimension inverse length, $c_0$ is a speed, $\Omega$ an inverse time, and $g$ a speed per time. This auxiliary sector is a field of dynamical support, not a collection of particles inside a photon.
+
+The Gauss constraint $d_0^*E=0$ generates gauge shifts through $G_\chi=\langle E,d_0\chi\rangle$. In temporal gauge, $E=\dot A$ is a canonical momentum (opposite in sign to the conventional electric field when $A$ is the vector potential). Hamilton's equations are
+\begin{align}\label{eq:eom}
+\dot A&=E,&\dot E&=-c_0^2d_1^*d_1A-gd_1^*X,\\
+\dot X&=P,&\dot P&=-\Omega^2 X-gd_1A.\nonumber
+\end{align}
+The constraint is preserved since $d_0^*d_1^*=0$; $B=d_1A$ satisfies $d_2B=0$. If a source $-J$ is added to $\dot E$ and $d_0^*E=\rho$, then $\dot\rho+d_0^*J=0$ is required. On a closed connected complex $d_0\one=0$ implies $\langle\one,\rho\rangle=0$; this constrains net charge, not local radiation energy.
+\begin{lemma}[Gauge reduction]
+\[C^1=\im d_0\oplus\mathcal H^1\oplus\im d_1^*,\qquad \mathcal H^1=\ker d_1\cap\ker d_0^*\simeq H^1(C^\bullet;\R).\]
+If $H^1=0$, $d_1^*d_1$ is positive definite on $\ker d_0^*$ (if nontrivial).
+\end{lemma}
+\begin{proof}
+The two images are orthogonal because $d_1d_0=0$; the orthogonal complement of their sum is the displayed intersection. Every closed cochain has a unique harmonic representative modulo exact cochains. The zero directions of $\norm{d_1A}^2$ in $\ker d_0^*$ are exactly harmonic.
+\end{proof}
+For a triangulation of $S^3$, $H^1=H^2=0$ over $\R$. Thus there are no harmonic flat 1-form modes or nontrivial real magnetic cohomology classes, but radiation persists. A torus has harmonic modes; its local field laws can nonetheless coincide with those on $S^3$.
+\subsection{Spectral stability and the lower branch}
+\begin{theorem}[Coupled-sector spectrum]\label{th:spectrum}
+Let $b=c_0^2-g^2/\Omega^2>0$, $d_1^*d_1u=\lambda u$, $\lambda>0$, $\norm u=1$, and $w=d_1u/\sqrt\lambda$. The sector $(A,X)=(a u,x w)$ is invariant, and the squared normal frequencies are
+\begin{equation}\label{eq:spectrum}
+y_\pm(\lambda)=\frac{\Omega^2+c_0^2\lambda\pm\sqrt{(\Omega^2-c_0^2\lambda)^2+4g^2\lambda}}2.
+\end{equation}
+Both are positive. If $b\lambda<\Omega^2$, then
+\begin{align}\label{eq:bound}
+0\le b\lambda-y_-&=\frac{g^2\lambda y_-}{\Omega^2(\Omega^2-y_-)}\le\frac{g^2 b\lambda^2}{\Omega^2(\Omega^2-b\lambda)},\\
+y_-&=b\lambda-\frac{g^2b}{\Omega^4}\lambda^2+O(\lambda^3),\label{eq:expansion}\\
+Z_-&=\left(1+\frac{g^2\lambda}{(\Omega^2-y_-)^2}\right)^{-1}.\label{eq:weight}
+\end{align}
+Here $Z_-$ is the squared projection of the normalized lower-branch eigenvector onto the visible configuration coordinate. In particular $Z_-\to1$ as $\lambda\to0$.
+\end{theorem}
+\begin{proof}
+Completing the square in the full Hamiltonian gives
+\[H=\tfrac12\norm E^2+\tfrac12\norm P^2+\tfrac b2\norm{d_1A}^2+\tfrac{\Omega^2}2\norm{X+(g/\Omega^2)d_1A}^2.\]
+Since $d_1^*w=\sqrt\lambda u$, the stiffness in the sector is
+\[K_\lambda=\begin{pmatrix}c_0^2\lambda&g\sqrt\lambda\\g\sqrt\lambda&\Omega^2\end{pmatrix}.\]
+Its trace is positive and its determinant is $\Omega^2 b\lambda>0$. Solving its characteristic polynomial proves \eqref{eq:spectrum}. The trial vector $(1,-g\sqrt\lambda/\Omega^2)$ gives a Rayleigh quotient no larger than $b\lambda$. For $y_-<\Omega^2$, the second eigenvector equation yields $x=-g\sqrt\lambda a/(\Omega^2-y_-)$. The first becomes $y_-=c_0^2\lambda-g^2\lambda/(\Omega^2-y_-)$. Rearrangement yields the identity and the bound in \eqref{eq:bound}; Taylor expansion at zero yields \eqref{eq:expansion}. Normalizing the vector gives \eqref{eq:weight}.
+\end{proof}
+When $b<0$, every positive coupled sector has negative determinant and an unstable mode; $b=0$ yields a zero frequency, not a stable propagating branch. Thus $b>0$ is necessary and sufficient for strict stiffness positivity in this family (assuming a positive spatial sector exists). The complement $(\im d_1)^\perp$ of auxiliary configurations oscillates freely with frequency $\Omega$. If $g\ne0$, changing the structural coupling or gap changes the speed $v=\sqrt b$ and the eigenvector. The collective mode depends on the evolving auxiliary field without requiring a mechanically composite quantum. The word ``massless'' in this model refers to the small-$\lambda$ branch, not an exact zero eigenfrequency on a compact space.
+\begin{corollary}[Controlled Maxwell window]\label{cor:window}
+For $b\lambda\le\eta\Omega^2$, $0<\eta<1$,
+\[0\le1-y_-/(b\lambda)\le\frac{g^2\lambda}{\Omega^4(1-\eta)},\qquad 0\le1-Z_-\le\frac{g^2\lambda}{\Omega^4(1-\eta)^2}.\]
+\end{corollary}
+\begin{proof}
+Divide \eqref{eq:bound} by $b\lambda$ and use $1-(1+z)^{-1}\le z$ for $z\ge0$ in \eqref{eq:weight}.
+\end{proof}
+The frequency error relative to $v\sqrt\lambda$ is no larger than the relative squared-frequency error, and the phase error obeys $|e^{-\ii\omega_-t}-e^{-\ii v\sqrt\lambda t}|\le t|\omega_--v\sqrt\lambda|$. In an orthogonal finite spectral window these imply operator bounds; long observation times can amplify small dispersion errors. This is stable propagation in an invariant sector, not relaxation into that sector from arbitrary initial conditions.
+\begin{figure}[htbp]\centering\includegraphics[width=.83\linewidth]{spectral_branches.pdf}\caption{Illustrative coupled spectrum for $c_0=\sqrt2$, $\Omega=2$, $g=2$, so $b=1$. The upper branch and the lower branch are exact model frequencies; the dashed curve is the Maxwell approximation. The right panel shows the visible configuration weight. No experimental data are used.}\label{fig:branches}\end{figure}
+\subsection{Memory and invariant-sector autonomy}
+Solving the auxiliary oscillator exactly gives
+\begin{equation}\label{eq:memory}
+X(t)=X(0)\cos\Omega t+\frac{P(0)}{\Omega}\sin\Omega t-\frac g\Omega\int_0^t\sin(\Omega(t-s))d_1A(s)\dd s.
+\end{equation}
+Substituting into $\ddot A$ in \eqref{eq:eom} yields a retarded kernel $g^2d_1^*d_1\sin(\Omega(t-s))/\Omega$ and a forcing term from initial structural data. The full projection to $(A,E)$ is not autonomous when $g\ne0$ and $d_1\ne0$: identical observed data with different $d_1^*X$ give different accelerations. On the lower invariant sector, however, $X$ and $P$ are determined linearly by $A$ and $E$ in each mode. Theorem \ref{th:closure} then applies exactly. This is a direct example of dynamic expressibility emerging by restriction, rather than by merely naming hidden coordinates or assuming that they are permanently fixed.
+\subsection{Two polarizations and the spatial limit}
+For a periodic cubic lattice of spacing $a$, set $q_j=(e^{\ii k_ja}-1)/a$. On a nonzero Fourier sector the symbols of $d_0,d_1$ are $q$ and exterior multiplication by $q$. The exterior-algebra identity gives $d_1^*d_1=|q|^2 I-qq^*$; its transverse space has complex dimension two, and
+\begin{equation}\label{eq:lattice}
+\lambda_a(\bm k)=\frac4{a^2}\sum_{j=1}^3\sin^2(k_ja/2).
+\end{equation}
+In the first Brillouin zone the kernel is longitudinal for nonzero $\bm k$. Each transverse direction has a lower and upper branch. Taylor expansion, uniform in direction for small $a|\bm k|$, gives
+\begin{equation}\label{eq:disp}
+\omega_-^2=b|\bm k|^2-\frac{ba^2}{12}\sum_jk_j^4-\frac{g^2b}{\Omega^4}|\bm k|^4+O(|\bm k|^6).
+\end{equation}
+Indeed $0\le |\bm k|^2-\lambda_a\le(a^2/12)\sum_jk_j^4$ by $0\le x^2-\sin^2 x\le x^4/3$ for $|x|\le\pi/2$. Lattice anisotropy and isotropic structural dispersion are separate effects. A spatial continuum limit $a\to0$ at fixed $\bm k$ does not eliminate the latter. The Maxwell window additionally requires $b|\bm k|^2\ll\Omega^2$ and $g^2|\bm k|^2/\Omega^4\ll1$. The torus zero sector requires independent harmonic-mode treatment. On fixed compact $S^3_R$ there is no continuous sequence of nonzero wave numbers tending to zero: a small spectral parameter is an analytic extension, a long-radius scaling limit, or a regime in which geometric eigenvalues are small relative to the structural gap. These distinctions are essential.
+\subsection{General positive structural medium}
+Let $M_s>0$ be a self-adjoint operator on the auxiliary space and replace $gI$ by $G_s$, so the interaction is $\langle X,G_s d_1A\rangle$. Completing the square gives positivity on the gauge-reduced nonharmonic sector exactly when
+\begin{equation}\label{eq:schur}
+d_1^*(c_0^2 I-G_s^*M_s^{-1}G_s)d_1>0
+\end{equation}
+there. For $y$ below the auxiliary spectrum, eliminating $X$ yields the nonlinear spectral problem
+\[yA=d_1^*\{c_0^2 I-G_s^*(M_s-yI)^{-1}G_s\}d_1A.\]
+There need not be a common spatial eigenbasis. The resolvent difference satisfies, for $0\le y<m_{\min}$,
+\[\norm{(M_s-yI)^{-1}-M_s^{-1}}\le\frac{y}{m_{\min}(m_{\min}-y)}.\]
+This follows by diagonalizing $M_s$; combined with the coupling norms it gives a uniform effective stiffness error. It does not by itself establish two isotropic propagating polarizations in an arbitrary heterogeneous medium.
+\section{Identifiability of the supporting structures}\label{sec:inverse}
+\subsection{A spectral equivalence theorem}
+Consider the homogeneous passive extension with a fixed auxiliary $r$-dimensional block repeated in each positive spatial sector:
+\[K(\lambda)=\begin{pmatrix}c_0^2\lambda&\sqrt\lambda\,g^\top\\\sqrt\lambda\,g&M_s\end{pmatrix},\qquad M_s=M_s^\top>0,\quad b=c_0^2-g^\top M_s^{-1}g>0.\]
+Here $g\in\R^r$, not the scalar of the preceding section. Let $m_j$ be distinct eigenvalues, $\Pi_j$ their spectral projections and $w_j=\norm{\Pi_jg}^2$.
+\begin{theorem}[Spectral equivalence and passive no-go]\label{th:measure}
+The lower branch is analytic near $\lambda=0$ and satisfies
+\begin{equation}\label{eq:D}
+y=\lambda D(y),\qquad D(y)=c_0^2-g^\top(M_s-yI)^{-1}g=c_0^2-\sum_j\frac{w_j}{m_j-y},\qquad y'(0)=b.
+\end{equation}
+For $g\ne0$, $0<y(\lambda)<b\lambda$ for sufficiently small positive $\lambda$, so exact linearity on that interval is impossible. Two such models have identical lower branches on an interval adjoining zero if and only if $c_0^2$ and the finite positive measures
+\begin{equation}\label{eq:mu}\mu=\sum_{j:w_j>0} w_j\delta_{m_j}\end{equation}
+coincide.
+\end{theorem}
+\begin{proof}
+At $\lambda=0$ the zero eigenvalue is simple, the others positive. Eliminating the structural coordinate gives \eqref{eq:D}. The derivative of $y-\lambda D(y)$ with respect to $y$ is 1 at the origin, so the analytic implicit function theorem applies. Its derivative in $\lambda$ gives $b$. The Schur complement implies positive stiffness for $\lambda>0$. Below the auxiliary spectrum $D'(y)=-\sum_jw_j/(m_j-y)^2<0$ when $g\ne0$, hence $y/\lambda<b$. Equal branches give equal rational $D$ on a nontrivial interval because $y'(0)>0$. Clearing denominators yields a polynomial vanishing on infinitely many points, hence an identity. Its constant part at infinity and each simple-pole residue determine $c_0^2$ and the positive weights. Conversely equality of these data gives equality of the implicit branch.
+\end{proof}
+The cyclic space $\mathcal K=\operatorname{span}\{g,M_sg,M_s^2g,\ldots\}$ equals $\operatorname{span}\{\Pi_jg:w_j>0\}$ by polynomial spectral projection. The orthogonal complement is invariant and decoupled. Consequently two models with the same $\mu$ have unitarily equivalent active structural blocks and identical linear responses for corresponding active initial data and identical visible initial data, irrespective of dark coordinates. Identical spectra do not imply identical trajectories under arbitrary preparations. This supplies a precise family of different supporting structures with the same observed lightlike dispersion. The difference may be in dark directions, dimensions or basis choice, not necessarily in a physically distinct active configuration.
+\begin{corollary}[Minimal realization by Hankel rank]\label{cor:hankel}
+With $s_n=\sum_{j:w_j>0}w_j/m_j^{n+1}$, the matrix $H_N=(s_{i+j})_{i,j=0}^{N-1}$ is positive semidefinite with rank $\min(N,q)$, where $q$ is the number of distinct active eigenvalues. The minimum number of active oscillator coordinates realizing $D$ is $q$.
+\end{corollary}
+\begin{proof}
+Put $x_j=m_j^{-1}$ and $A_j=w_j/m_j>0$. Then $H_N=V\diag(A_j)V^\top$ with $V_{ij}=x_j^i$. Its positivity and rank follow from Vandermonde determinants. Theorem \ref{th:measure} fixes all active poles; a diagonal $q$-dimensional realization with couplings $\sqrt{w_j}$ attains the lower bound.
+\end{proof}
+The certificate is exact for noiseless moments. For finite noisy data, numerical rank is not a theorem about physical dimension; a noise bound and conditioning estimate are required. The lowest speed fixes only $c_0^2-s_0$ and cannot distinguish all active structures. At the opposite extreme, exact linearity is incompatible with a nonzero passive coupling of this type, but need not exclude other classes of interaction or a scaling limit suppressing the correction. The theorem assumes a continuum of spectral parameters; a finite set of compact-space eigenvalues is insufficient to identify an arbitrary rational factor without degree constraints or additional data.
+\subsection{Single-sector inverse certificate}
+\begin{proposition}[Three coefficients determine the active scale]\label{prop:inverse}
+In the single auxiliary model with $g\ne0$, let $y_-=b\lambda-d\lambda^2+e\lambda^3+O(\lambda^4)$. Then $d=g^2b/\Omega^4>0$ and $e=d^2/b-db/\Omega^2$. A triple with $b,d>0$ is realizable if and only if $e<d^2/b$. The parameters are unique up to the sign of $g$:
+\[\Omega^2=\frac{db}{d^2/b-e},\qquad g^2=\frac{d\Omega^4}{b},\qquad c_0^2=b+g^2/\Omega^2.\]
+\end{proposition}
+\begin{proof}
+Expand $y=b\lambda-(g^2/\Omega^4)\lambda y/(1-y/\Omega^2)$ at zero and match powers two and three. Solving the resulting identities gives the parameters. The strict condition ensures positive $\Omega^2$ and $c_0^2$ and the Schur complement is $b>0$; substitution proves sufficiency.
+\end{proof}
+If $d=0$ in this family, $g=0$ and $\Omega$ is not determined by the lower branch near zero. The measured weight provides an independent test, through $(1-Z_-)/Z_-=g^2\lambda/(\Omega^2-y_-)^2$. Neither the inverse formula nor its multi-oscillator extension asserts uniqueness among unrestricted physical theories.
+\subsection{Quantization and exact scope}
+Orthogonal normal-mode diagonalization of each positive stiffness block is canonical for coordinates and momenta. Imposing $[Q_{\lambda s},\Pi_{\mu r}]=\ii\hbar\delta_{\lambda\mu}\delta_{sr}$ gives
+\[\widehat H=\sum_{\lambda,s}\hbar\omega_{\lambda s}(a^\dagger_{\lambda s}a_{\lambda s}+\tfrac12),\qquad [a_{\lambda s},a^\dagger_{\mu r}]=\delta_{\lambda\mu}\delta_{sr}.\]
+Here the mode index includes multiplicity and $s$ labels branches. A lower-branch quantum is one excitation of a collective normal mode, not a bound pair of elementary particles. The canonical commutators and bosonic Fock construction are assumptions of quantization. The coordinate weight $Z_-$ is not directly a photodetection probability: the matrix elements include $\sqrt{\hbar/(2\omega_s)}$ and detector response. A realistic interacting theory also requires matter dynamics, a charge spectrum, renormalization and local causal behavior. None is inferred merely from the coupled spectrum. Vacuum zero-point energy in the oscillator model does not determine the renormalized gravitational vacuum stress or dark energy.
+\section{Quantum indistinguishability and historical individuality}\label{sec:quantum}
+\subsection{Observable mode, external record and transported label}
+The one-photon space $\mathcal H_\gamma$ of free radiation consists of transverse wave packets; the multiphoton space is the symmetric Fock space over it. Photons of the same species can occupy different frequency, momentum or polarization modes. Detection events are not evidence of point-like trajectories: ideal counting in the appropriate rotating-wave approximation probes $\langle E^{(-)}E^{(+)}\rangle$ \cite{glauber}. We distinguish an external preparation record, a transported additional degree of freedom participating in exchange, and a purely mathematical name of an event. These must not be conflated.
+
+Let $P$ denote the visible finite experimental mode and $H$ a hypothetical auxiliary label. The tensor factorization in this section is a model of an experimental sector, not a general assertion of spatial factorization in gauge field theory.
+\begin{theorem}[Purity restricts correlations]\label{th:pure}
+If a density matrix $\rho_{PH}$ has marginal $\Tr_H\rho_{PH}=P_f=\ket f\bra f$ for unit $f$, then $\rho_{PH}=P_f\otimes\sigma_H$ for some density matrix $\sigma_H$. More generally, if $\Tr[(P_f\otimes I)\rho_{PH}]\ge1-\eps$ for $0\le\eps<1$, then some $\sigma_H$ satisfies
+\[\D(\rho_{PH},P_f\otimes\sigma_H)\le\sqrt\eps,\qquad \D(\rho,\sigma)=\tfrac12\norm{\rho-\sigma}_1.\]
+\end{theorem}
+\begin{proof}
+For $Q=(I-P_f)\otimes I$, the exact condition $\Tr Q\rho=0$ implies $Q\rho^{1/2}=0$, so $\rho$ is supported on $\C f\otimes H$. In the approximate case take a purification $\Psi$ of $\rho$ and its normalized projection $\Phi$ by $P_f\otimes I$ of squared norm before normalization $p\ge1-\eps$. Their overlap has squared magnitude $p$. Their pure-state trace distance is $\sqrt{1-p}$; partial trace cannot increase it. The reduced $\Phi$ has product form as required.
+\end{proof}
+Distinct preparation records $P_f\otimes\ket j\bra j$ are compatible with identical visible states if operations act only on $P$. The pure marginal excludes entanglement with the label, not every possible distinct record. Whether such a record accompanies the excitation is a physical question.
+\subsection{Two-photon interference as a quantitative restriction}
+In an ideal balanced beam splitter with one photon in each input, lossless propagation and detectors that do not resolve the transported internal modes, let $S$ exchange these modes. For an arbitrary joint input density matrix $\varrho$,
+\begin{equation}\label{eq:hom}P_{\rm coin}=\tfrac12(1-\Tr[S\varrho]).\end{equation}
+Indeed $a^\dagger(f)\mapsto(c^\dagger(f)+d^\dagger(f))/\sqrt2$ and $b^\dagger(h)\mapsto(c^\dagger(h)-d^\dagger(h))/\sqrt2$ leave the antisymmetric internal component in the coincidence channel. Its squared norm is the expectation of $(I-S)/2$. Extend by linearity to joint states. For independent sources, $\Tr[S(\rho_1\otimes\rho_2)]=\Tr\rho_1\rho_2$. This is the Hong--Ou--Mandel (HOM) test \cite{hom}.
+\begin{proposition}[Exchange-sensitive memory]\label{prop:hom}
+For identical pure visible modes and independent transported labels $\sigma_1,\sigma_2$, the HOM visibility relative to a distinguishable reference is $V=\Tr(\sigma_1\sigma_2)$, with $P_{\rm coin}=(1-V)/2$. If $V\ge1-\delta$, $0\le\delta\le1$, then
+\[\Tr\sigma_i^2\ge(1-\delta)^2,\qquad \norm{\sigma_1-\sigma_2}_2^2\le2\delta,\qquad \D(\sigma_1,\sigma_2)\le\sqrt\delta.\]
+\end{proposition}
+\begin{proof}
+The visible pure states factor from labels by Theorem \ref{th:pure}. Use Hilbert--Schmidt Cauchy--Schwarz $V^2\le\Tr\sigma_1^2\Tr\sigma_2^2$ and $\Tr\sigma_i^2\le1$ for the first estimate and expand the square for the second. For the third, squared fidelity $F=\norm{\sqrt{\sigma_1}\sqrt{\sigma_2}}_1^2\ge V$ and $\D\le\sqrt{1-F}$ \cite{fvdg} give the result.
+\end{proof}
+For pure labels $V=|\langle h_1,h_2\rangle|^2$. Orthogonal labels that travel with the photons and participate in exchange remove the HOM dip. Distinct laboratory records need not be transported and can coexist with $V=1$. Hidden distinguishability does not change bosons into fermions: symmetrization refers to the complete transported modes.
+\begin{theorem}[Ensemble certificate]\label{th:ensemble}
+Let $N\ge2$ independently prepared pure labels $h_j\in\C^d$ have unit norm, and let $\bar V=\sum_{i\ne j}|\langle h_i,h_j\rangle|^2/[N(N-1)]$. Their mean density matrix $\bar\sigma=N^{-1}\sum_j\ket{h_j}\bra{h_j}$ satisfies
+\[\Tr\bar\sigma^2=\frac{1+(N-1)\bar V}{N},\quad \bar V\ge\max\left(0,\frac{N-d}{d(N-1)}\right).\]
+If $\bar V\ge1-\delta$, there exists unit $h_*$ with
+\[\frac1N\sum_j(1-|\langle h_*,h_j\rangle|^2)\le\frac{N-1}{N}\delta.\]
+\end{theorem}
+\begin{proof}
+Expand the trace square; its eigenvalues sum to one, so their squares sum to at least $1/d$ (Welch bound \cite{welch}) and at most their maximum. Choose a leading eigenvector for $h_*$. The resulting overlap average is the leading eigenvalue, giving the inequality.
+\end{proof}
+This controls mean, not worst-case, leakage. For mixed labels the diagonal contributions in the trace square are purities. Correlated inputs can have perfect swap symmetry despite mixed marginals. Equal one- and two-event marginal data also need not determine all higher correlations: three classical bits uniformly distributed on even parity have the same one- and two-bit marginals as three independent fair bits, but a different parity statistic. Diagonal density matrices embed the example. For a finite model of sequential instruments, Theorem \ref{th:krylov} applies to their linear, possibly trace-decreasing CP maps with outcome probabilities included in $M$.
+\section{Dissipation: erasing differences is not restoring identity}\label{sec:gad}
+\subsection{Generalized amplitude damping}
+The open-system setting is motivated by the quantum-event certificate program \cite{bindu}. Let a hypothetical label qubit evolve by
+\[\mathcal L(\rho)=\gamma_-\mathcal D[\ket0\bra1]\rho+\gamma_+\mathcal D[\ket1\bra0]\rho,\quad \mathcal D[J]\rho=J\rho J^*-\tfrac12\{J^*J,\rho\},\]
+with $\gamma_\pm\ge0$, $\Gamma=\gamma_++\gamma_->0$. For $\rho=(I+\bm r\cdot\bm\sigma)/2$,
+\begin{equation}\label{eq:gad}r_{x,y}(t)=a r_{x,y}(0),\quad r_z(t)=a^2r_z(0)+(1-a^2)z_*,\quad a=e^{-\Gamma t/2},\quad z_*=\frac{\gamma_--\gamma_+}{\Gamma}.\end{equation}
+This follows from $\dot\rho_{11}=\gamma_+-\Gamma\rho_{11}$ and $\dot\rho_{01}=-\Gamma\rho_{01}/2$. The generator eigenvalues are $0,-\Gamma/2,-\Gamma/2,-\Gamma$. Its fixed state is $\sigma_*=(I+z_*\sigma_z)/2$; full rank requires both rates positive, while the gap remains positive even when one rate is zero. The trace distance of two qubit states is half the Euclidean Bloch distance. Therefore $a$ is the exact trace-distance contraction coefficient, attained by equatorial differences.
+\begin{theorem}[Relaxation and interference]\label{th:recovery}
+Under the assumptions of Proposition \ref{prop:hom}, let both labels independently evolve by \eqref{eq:gad}, keeping the visible modes fixed. Write $s=|z_*|$, $V_*=(1+s^2)/2$. Then
+\[|V(t)-V_*|\le\tfrac12 a^2[2s(1+s)+(1+s)^2].\]
+For $s=0$ the exact interval is $[(1-a^2)/2,(1+a^2)/2]$. For $s=1$, $1-V(t)\le4a^2$. In all cases $V(t)\to V_*$.
+\end{theorem}
+\begin{proof}
+Write $\bm r_i(t)=z_*\bm e_z+\bm d_i$, with $|\bm d_i|\le a(1+s)$ and $|d_{iz}|\le a^2(1+s)$. Expand $V=(1+\bm r_1\cdot\bm r_2)/2$. For $s=0$, identical or opposite pure equatorial inputs attain the bounds. For $s=1$, the probability $p_i$ of each label in the pure fixed state is at least $1-a^2$. The antisymmetric projector annihilates the product of those fixed states and is bounded above by its orthogonal complement. Thus $P_{\rm coin}\le1-p_1p_2\le2a^2$ and $1-V\le4a^2$.
+\end{proof}
+In particular, convergence to a common mixed state with strictly positive loss and pump rates does not imply ideal HOM interference. At equal rates, $V_* =1/2$ despite complete erasure of differences of initial labels. A common pure fixed point, or records excluded from exchange, is a different mechanism. The statement concerns independent labels, not arbitrary correlated states. It is an obstruction to interpreting dissipation itself as the cause of universal photon indistinguishability.
+\subsection{Composition and spectral qualifications}
+For CPTP channels $\Phi_j,\Psi_j$, telescoping and $\norm{\Phi_j}_\diamond=1$ imply
+\[\norm{\Phi_n\cdots\Phi_1-\Psi_n\cdots\Psi_1}_\diamond\le\sum_j\norm{\Phi_j-\Psi_j}_\diamond.\]
+The error of a final effect probability is at most half the right side. This applies to actual composed channels, not a repeatedly interacting environment described incorrectly by independent reduced channels. Memory must be included in the state or an environment reset justified.
+
+For a general finite primitive GKSL semigroup, a nonzero spectral gap on the trace-zero space ensures asymptotic decay, not necessarily a unit-prefactor estimate at the exact gap. If a Jordan block of size $m$ has eigenvalue $-\Delta+\ii\omega$, its exponential contains terms $t^j e^{-\Delta t}$ for $j\le m-1$. Hence a bound with $C(1+t^{m-1})e^{-\Delta t}$ (taking the maximum relevant block size and norm-equivalence constants), or $C_\eta e^{-(\Delta-\eta)t}$ for $0<\eta<\Delta$, is generally appropriate. Neither spectral decay nor a full-rank stationary state implies physical connectedness of a spatial substrate.
+\section{Fibonacci histories and the two-layer question}\label{sec:fib}
+\subsection{A finite Zeckendorf bijection}
+Let $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$ and use indices starting at $2$ to avoid duplicate ones. The following finite form makes the boundaries of Zeckendorf indexing explicit \cite{zeckendorf}. Let $Z_L$ be the binary words $(b_2,\ldots,b_{L+1})$ without adjacent ones.
+\begin{theorem}[Finite Zeckendorf indexing]\label{th:zeck}
+The map $z(b)=\sum_{k=2}^{L+1}b_kF_k$ is a bijection from $Z_L$ onto $\{0,\ldots,F_{L+2}-1\}$. Every nonnegative integer has a unique finite nonadjacent representation (up to leading zeros).
+\end{theorem}
+\begin{proof}
+The cases $L=0,1$ are immediate. For $L\ge2$, a zero highest bit gives the interval $[0,F_{L+1}-1]$ by induction. A one forces its predecessor to zero and gives $F_{L+1}+[0,F_L-1]$. The intervals are disjoint and cover the asserted range. The unbounded growth of $F_{L+2}$ proves existence, and padding with zeros to common length proves uniqueness.
+\end{proof}
+The number $12=8+3+1$ needs three terms. More generally $F_2+F_4+\cdots+F_{2r}=F_{2r+1}-1$ has precisely $r$ terms in its canonical form. No fixed two-term representation exists for all integers. This does not invalidate a local two-predecessor law: a local recursion and a global address length are different concepts.
+
+The constrained PXP space $\ell^2(Z_L)$ has dimension $F_{L+2}$, and the open-chain operator $H_{\rm PXP}=\sum_{j=1}^L P_{j-1}X_jP_{j+1}$, with $P=\ket0\bra0$ and boundary projectors equal to identity, preserves it. Flips are allowed only at sites with empty neighbors. The split by the highest bit supplies $\ell^2(Z_L)\simeq\ell^2(Z_{L-1})\oplus\ell^2(Z_{L-2})$ for $L\ge2$. Adding a highest zero is an isometry, but the strict dimension increase excludes a unitary isomorphism between successive entire spaces. A common inductive limit or an additional system and a dynamics must be specified. The basis correspondence does not identify Hamiltonians, physical locality or statistics.
+
+A countable set of events admits injective natural-number labels, and hence unique Zeckendorf labels. Such labels depend on the enumeration. A causal partial order need not admit an order-preserving injection into $\N$: an event with infinitely many strict predecessors cannot have a finite rank larger than all of them. Even a finite linear extension depends on the ordering of incomparable events. Physical causal uniqueness must be invariant under permitted relabeling, not a global index imposed on spacelike separated events. These observations preserve relational individuality without assigning a transferable particle name.
+\subsection{A locally finite relational graph and a conditional event model}
+A concrete prefix model can be defined without identifying arithmetic labels with physical causal events. Let $\mathcal W_{\le L}$ consist of all nonadjacent binary words of lengths $0$ through $L$. Order it by prefix inclusion, with the empty word as root. The Hasse diagram has edges appending one admissible bit, rather than comparing words all of the same length. Each word ending in zero can be extended by zero or one; a word ending in one can only be extended by zero. The number of nodes at depth $\ell$ is $F_{\ell+2}$ by Theorem \ref{th:zeck}, and the total size is $F_{L+4}-2$ by summing the recurrence. Every interval in the untruncated prefix order is finite: the length difference of two comparable words bounds the number of intermediate prefixes. The path between the root and a word is unique. This is a locally finite rooted order, not a reconstruction of Lorentzian space-time; in particular each node has a single immediate predecessor, so it does not yet realize a physical two-parent causal network. Such a network would require additional edges or incidence relations, with separate control of cycles and locality.
+
+For a formal radiation event let $e=(w,\alpha,\bm k,\lambda)$, where $w$ is a history word, $\alpha$ a structural sector label, and $(\bm k,\lambda)$ visible momentum and polarization labels (in a regime where they exist). An expression map that forgets $w$ and $\alpha$ is a legitimate set-theoretic quotient. To represent physical equivalence it must also pass the predictive and exchange tests of Sections \ref{sec:quotient} and \ref{sec:quantum}. One explicit spectral realization is to assign each history a different positive dark block in $M_s=M_{\rm act}\oplus M_{\rm dark}(w)$ with $g=(g_{\rm act},0)$ and fixed visible and active data. By Theorem \ref{th:measure}, all histories then have identical lower-branch spectra and linear active responses. This construction allows different evolving decoupled histories with a common observable manifestation, but it does not explain why nature would choose these histories or why the active sector has Fibonacci structure.
+\subsection{Two-layer waves versus arithmetic growth}
+The Fibonacci update $(x_{n+1},x_n)=(x_n+x_{n-1},x_n)$ has matrix $T=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ with eigenvalues $\varphi$ and $-\varphi^{-1}$, where $\varphi=(1+\sqrt5)/2$. No positive definite metric $G$ can obey $T^*GT=G$: an eigenvector with eigenvalue $\varphi$ contradicts preservation of its squared norm. Hence combinatorial growth is not itself unitary amplitude dynamics. Conversely, first-order unitary dynamics can preserve interference and generate wave propagation. The number of stored time layers depends on the state representation.
+\begin{proposition}[A two-layer wave realization]\label{prop:leapfrog}
+Let $K$ be a positive semidefinite self-adjoint operator on a finite grid and consider
+\[q_{n+1}-2q_n+q_{n-1}=-h^2Kq_n,\qquad h>0.\]
+For each eigenvalue $\lambda>0$, all solutions in that sector are bounded if and only if $0<h^2\lambda<4$. In this window $\cos(\omega h)=1-h^2\lambda/2$, and the energy
+\[E_{n+1/2}=\tfrac12\norm{(q_{n+1}-q_n)/h}^2+\tfrac12\Re\langle Kq_{n+1},q_n\rangle\]
+is conserved. A nearest-neighbor $K$ gives a dependence cone growing by at most one graph edge per step.
+\end{proposition}
+\begin{proof}
+The characteristic roots of $z^2-(2-h^2\lambda)z+1$ have product one. They are distinct unit roots precisely in the strict interval. At either endpoint repeated roots yield linear growth for generic data, and outside one root has modulus larger than one. The zero mode is affine in $n$ and needs separate treatment. Multiplying the recurrence by the centered velocity yields conservation. With $v=(q_{n+1}-q_n)/h$ and $m=(q_{n+1}+q_n)/2$, the energy equals $\tfrac12\langle (I-h^2K/4)v,v\rangle+\tfrac12\langle Km,m\rangle$, positive in the strict window. Graph locality follows by induction on support.
+\end{proof}
+For $K=c^2$ times the positive nearest-neighbor Laplacian with spacing $a$, the dispersion is $\omega=(2/h)\arcsin(h\sqrt\lambda/2)$ and $\omega^2=\lambda+h^2\lambda^2/12+O(h^4\lambda^3)$. Here $\lambda=(4c^2/a^2)\sum_j\sin^2(k_ja/2)$. Consequently
+\[\omega^2=c^2|\bm k|^2-\frac{c^2 a^2}{12}\sum_j k_j^4+\frac{h^2c^4}{12}|\bm k|^4+O(|\bm k|^6).\]
+Both spatial and temporal discretization contribute. In three dimensions the uniform strict CFL condition on the complete nonzero lattice spectrum is satisfied by $ch/a<1/\sqrt3$; endpoints at a maximal eigenvalue need separate analysis. A dependence cone of the algorithm is not identical to the physical wave speed. This construction realizes two-layer dynamics without deriving it from the Fibonacci counting rule.
+\section{Causal calibration and compact geometry}\label{sec:causal}
+\subsection{Conformal rather than absolute calibration}
+Suppose an effective smooth Lorentzian space-time exists. Vacuum Maxwell equations are $\dd F=0$, $\dd {*}F=0$. For a WKB ansatz $A_\mu=a_\mu e^{\ii\theta/\eps}$ with $k_\mu=\partial_\mu\theta$, the principal symbol is $k^2a^\nu-k^\nu(k\cdot a)=0$. Nonzero physical polarizations modulo $a\mapsto a+\alpha k$ require $k^2=0$. Since $k$ is a gradient, $k^\mu\nabla_\mu k_\nu=\tfrac12\partial_\nu(k^2)=0$; the rays are null geodesics. In four dimensions the quotient $k^\perp/\operatorname{span}(k)$ has two physical polarizations. These statements describe geometric optics, not all wave-packet trajectories.
+\begin{proposition}[Null-cone calibration]\label{prop:conformal}
+Two Lorentzian quadratic forms in dimension at least three with the same null cone are proportional (with a positive factor in the same one-negative-axis convention).
+\end{proposition}
+\begin{proof}
+Choose $g=\diag(-1,1,\ldots,1)$. Applying the other form $h$ to the null vectors $e_0\pm e_i$ yields $h_{0i}=0$ and $h_{ii}=-h_{00}$. Applying it to $e_0+(e_i+e_j)/\sqrt2$ for distinct $i,j$ yields $h_{ij}=0$. Nondegeneracy and the signature give positive proportionality.
+\end{proof}
+In four dimensions the Hodge star on 2-forms is invariant under conformal rescaling. Thus the null geometry and vacuum Maxwell equations do not fix an absolute metric scale. Clocks, matter and gravitational dynamics supply additional structure. Electromagnetic gauge invariance is not causal invariance, and electrically neutral matter need not be calibrated by an electromagnetic charge. Mass is associated with the appropriate energy-momentum dispersion or field representation, not simply defined by comparison with the photon.
+\subsection{Obstructions to universality}
+In the coupled model the effective speed is $v=\sqrt b$. An additional neutral field obeying $\ddot\phi-u^2\Delta\phi+m^2\phi=0$ preserves the radiation-sector gauge symmetry for arbitrary $u>0$; choosing $u\ne v$ shows that equality of low-energy propagation speeds is not enforced by $U(1)$. In the dispersive model the full high-frequency principal cone may also differ from the low-frequency group velocity. For a continuous-time finite-range lattice, powers of the generator in the exponential can produce arbitrarily distant tails; exact relativistic microcausality is not implied by the graph. A bound on the tail of the exponential series or a controlled continuum limit is needed.
+
+Gauge redundancy alone also does not force a massless physical vector: the term $m^2(A-\dd\vartheta)^2/2$ with $\vartheta\mapsto\vartheta+\chi$ is gauge invariant and leads to a massive vector in unitary gauge. A compact gauge model can have confinement instead of a Coulomb phase. Here the massless-like branch follows from the dependence on $d_1A$ and the positive auxiliary gap, not from topology alone.
+\begin{hypothesis}[Universal relational causal structure]\label{hyp:universal}
+There exists a microscopic dynamical system whose controlled low-energy scaling limit has an autonomous or approximately autonomous radiative sector with positive transverse spectral weight, correct multiphoton statistics and a common causal metric for all matter and radiation sectors. The gauge constraints and universal cone must follow from its dynamics or be explicitly justified; they may not be inferred solely from $S^3$, a fusion rule or a single observed speed.
+\end{hypothesis}
+On a static round $S^3_R$, the geodesic distance to the antipode is $\pi R$, and its light travel time along a great circle is $\pi R/c$. This is not a lifetime of light. For a closed FLRW metric $-c^2\dd t^2+a(t)^2\dd\Omega_3^2$, null radial comoving distance is $\int c\dd t/a(t)$; the existence and size of particle or event horizons depend on the full scale-factor history. Compactness alone does not determine causal accessibility or imply a physical outside.
+\section{Light on the round three-sphere}\label{sec:sphere}
+\subsection{Exact null Beltrami--Maxwell modes}
+The physical mathematical carrier in this section is the round $S^3_R$ with metric $R^2g_{\rm unit}$. This is a separate, conditional geometric model motivated by \cite{lightgeo}, not the Bloch space of a qubit. Write $z=(z_1,z_2)\in\C^2$, $|z_1|^2+|z_2|^2=1$, and use the real orthonormal frame
+\[X_1=R^{-1}(\ii z_1,\ii z_2),\quad X_2=R^{-1}(-\bar z_2,\bar z_1),\quad X_3=\ii X_2.\]
+The metric on tangent velocities is $R^2\Re\sum v_j\bar w_j$. Direct differentiation gives $[X_i,X_j]=-(2/R)\epsilon_{ijk}X_k$. For instance $D_{X_1}X_2=-\ii X_2/R$ and $D_{X_2}X_1=\ii X_2/R$. Orient the frame positively. The dual coframe satisfies $\dd\theta^1=(2/R)\theta^2\wedge\theta^3$ and cyclic permutations. Hence $\curl X_j=(2/R)X_j$ for $\curl=(*\dd\flat)^\sharp$ and each $X_j$ is divergence-free.
+\begin{theorem}[Holomorphic null family]\label{th:beltrami}
+For a nonzero homogeneous holomorphic polynomial $p(z)=\sum_{k=0}^m c_k z_1^{m-k}z_2^k$, set
+\[W_p=p(X_2+\ii X_3),\qquad \kappa_m=(m+2)/R.\]
+Then $\curl W_p=\kappa_m W_p$, $\operatorname{div}W_p=0$ and $W_p\cdot W_p=0$ in the bilinear metric extension. On the static product $\R\times S^3_R$, the field
+\begin{equation}\label{eq:RS}\bm E(t)+\ii\bm B(t)=e^{-\ii c\kappa_m t}W_p\end{equation}
+solves the vacuum Maxwell equations in units with equal electric and magnetic dimensions. It satisfies $\bm E\cdot\bm B=0$, $|\bm E|^2=|\bm B|^2=|p|^2$, and the energy density in this normalization is $I_p=|p|^2$.
+\end{theorem}
+\begin{proof}
+Put $U=X_2+\ii X_3$. Holomorphy and homogeneity give $X_3p=\ii X_2p$ and $X_1p=\ii mp/R$. Thus $\nabla p=(\ii mp/R)X_1+(X_2p)U$. Since $X_1\times U=-\ii U$, the product rule for curl gives $(m/R)pU+(2/R)pU$. Divergence of curl vanishes, and $\kappa_m>0$. The metric relations $U\cdot U=0$, $U\cdot\bar U=2$ give the claimed field invariants. Finally $\partial_t(\bm E+\ii\bm B)=-\ii c\curl(\bm E+\ii\bm B)$ is precisely the pair of dynamical vacuum Maxwell equations with the divergence constraints.
+\end{proof}
+The Poynting vector is $c|p|^2 X_1$; the integral curves of $X_1$ are Hopf great circles $z\mapsto e^{\ii t/R}z$. The intensity is constant along each fibre because $p(e^{\ii\alpha}z)=e^{\ii m\alpha}p(z)$. Zeros of $p$ correspond to its degree-$m$ divisor on $\C P^1$ and lift to Hopf fibres. The full curl spectrum on coexact 1-forms on the round sphere is $\pm(n+2)/R$, $n\ge0$, with multiplicity $(n+1)(n+3)$ per sign \cite{bar}. Our $(m+1)$-dimensional complex family occupies only part of the positive eigenspace. The finite geometric gap $2c/R$ does not imply a photon rest mass. A particular Hopf direction is selected by the solution, not uniquely by the round metric or topology. These are classical field statements; they do not prescribe trajectories or internal structures for individual quanta.
+\subsection{Integral data and a reconstruction obstruction}
+With normalized invariant measure $\dd\mu$ on $S^3$ and $z_1=e^{\ii\alpha}\sqrt{1-s}$, $z_2=e^{\ii\beta}\sqrt s$, the phases integrate out cross terms and $s$ is uniform on $[0,1]$. Thus
+\begin{equation}\label{eq:beta}\int |p|^2\dd\mu=\sum_{k=0}^m|c_k|^2\frac{k!(m-k)!}{(m+1)!}.\end{equation}
+The actual spatial volume is $2\pi^2R^3$. For the convention $\mathcal H_p=\frac12\int(\bm E\cdot\curl^{-1}\bm E+\bm B\cdot\curl^{-1}\bm B)\dd\mu$, the helicity is $\kappa_m^{-1}\int|p|^2\dd\mu$. It is a real quadratic invariant, not an integer linking number of every field.
+\begin{proposition}[Integral trajectories do not determine the zero divisor]\label{prop:integral}
+For $m\ge2$, $p=z_1^m$ and $q=\sqrt m\,z_1^{m-1}z_2$ have equal integrated energy and helicity but different zero divisors. For a common scalar damping factor $b(t)$, the corresponding integral trajectories remain identical.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:beta} gives $1/(m+1)$ for both norms. The first divisor consists of a point with multiplicity $m$; the second has two points of multiplicities $m-1$ and one. Both integral quantities scale by $|b(t)|^2$. Nonconstant $b(t)$ is an additional dissipative law, not free vacuum Maxwell evolution.
+\end{proof}
+More generally spectral moments $\sum_m w_m\kappa_m^j$ depend on weights between spectral shells but not the coefficient directions within a degenerate shell. For distinct decay factors, Hankel/Prony reconstruction can recover rates and total shell weights without recovering the intramodal topology. This is a non-identifiability result, not a limitation of a particular instrument's numerical accuracy.
+\subsection{One polynomial, distinct physical equations}
+Let $u_0=\Re W_p$. For incompressible Navier--Stokes with the positive Hodge Laplacian $\Delta_H$ on 1-forms and viscosity $\nu\ge0$,
+\[\partial_t u+\nabla_u u=-\nabla P-\nu(\Delta_Hu^\flat)^\sharp,\qquad \operatorname{div}u=0,\]
+an exact solution is $u(t)=e^{-\nu\kappa_m^2t}u_0$, $P(t,z)=P_0(t)-e^{-2\nu\kappa_m^2t}|p(z)|^2/2$. Indeed $\nabla_u u=\nabla(|u|^2/2)-u\times\curl u$ and on coclosed 1-forms $\Delta_H=\curl^2$ in vector notation. Other curved-manifold viscosity conventions may change the rate through curvature terms. The Maxwell intensity and hydrodynamic pressure deficit share a mathematical profile but not an ontology. A fluid pressure is not thereby a cause of the photon.
+\section{Quasilocal intensity tomography and topological stability}\label{sec:tomog}
+On the chart $z_1\ne0$ write $w=z_2/z_1$, $z_1=e^{\ii\alpha}/\sqrt{1+|w|^2}$. Then
+\[(1+|w|^2)^mI_p(w)=\sum_{k,l=0}^m C_{kl}w^k\bar w^l,\qquad C=cc^*.\]
+This is real-linear in a Hermitian $(m+1)\times(m+1)$ matrix. The global coefficient phase is invisible to intensity. In a classical field, multiplication of $W_p$ by a phase is an electric--magnetic duality rotation or monochromatic time shift, not the gauge transformation $A\mapsto A+\dd\chi$. Phase-sensitive measurements can distinguish these rotations. A global phase of a quantum ray is a distinct notion.
+\begin{theorem}[Explicit tomography and linear dimension bound]\label{th:tomography}
+For pairwise distinct positive radii $r_j$, $j=0,\ldots,m$, and $\vartheta_s=2\pi s/(2m+1)$, $s=0,\ldots,2m$, the $(m+1)(2m+1)$ intensity values at $w=r_je^{\ii\vartheta_s}$ determine $C$. For nonzero $c$, this recovers $c$ up to phase. There also exist $(m+1)^2$ sample points sufficient for arbitrary Hermitian-matrix linear reconstruction. Fewer real scalar samples cannot reconstruct every Hermitian matrix by a linear map.
+\end{theorem}
+\begin{proof}
+Define
+\[A_h(r_j)=\frac1{2m+1}\sum_{s=0}^{2m}(1+r_j^2)^m I_p(r_je^{\ii\vartheta_s})e^{-\ii h\vartheta_s}.\]
+The frequencies $k-l\in[-m,m]$ are distinct modulo $2m+1$. For $h=0,\ldots,m$ we obtain
+\[r_j^{-h}A_h(r_j)=\sum_{l=0}^{m-h}C_{l+h,l}(r_j^2)^l.\]
+Any $m-h+1$ radii give an invertible Vandermonde system; negative frequencies follow by Hermiticity. Equality of nonzero rank-one matrices gives identical ranges and coefficient norms, hence equality up to phase. The grid's linear measurement functionals span the real dual space because their common kernel is zero. Extract a basis of $(m+1)^2$ of them. The real dimension of the Hermitian matrix space is $(m+1)^2$, establishing the lower bound. This lower bound does not address minimal nonlinear rank-one phase retrieval.
+\end{proof}
+\begin{proposition}[Perturbation of the recovered ray]\label{prop:phase}
+For the injective linear measurement map $\mathcal M$ in Frobenius/Euclidean norms, let $s_{\min}>0$ be its least singular value. If $y=\mathcal M(C)+\xi$ with $\norm\xi_2\le\eps$, then $\widetilde C=\mathcal M^+y$ obeys $\norm{\widetilde C-C}_F\le\eps/s_{\min}$. Put $r=\norm c^2>0$ and suppose $\norm{\widetilde C-C}_{\rm op}\le\eta<r/2$. Its leading eigenvalue $\tilde r$ and normalized eigenvector $\tilde v$ satisfy
+\[|\tilde r-r|\le\eta,\qquad \sqrt{1-|\langle \tilde v,c/\sqrt r\rangle|^2}\le\frac\eta{r-\eta}.\]
+\end{proposition}
+\begin{proof}
+The pseudoinverse bound follows by singular-value decomposition. The variational characterization of the largest eigenvalue yields the eigenvalue bound. With $Q=I-cc^*/r$, the eigenvector equation yields $\tilde r Q\tilde v=Q(\widetilde C-C)\tilde v$. Take norms and use $\tilde r\ge r-\eta$. The norm $\norm{Q\tilde v}$ is exactly the sine of the projective angle.
+\end{proof}
+For normalized vectors the optimal-phase Euclidean error is at most $\sqrt2\norm{Q\tilde v}$. To reconstruct the amplitude too, use $\sqrt{\tilde r}$, with $|\sqrt{\tilde r}-\sqrt r|\le\eta/(\sqrt{\tilde r}+\sqrt r)$. These bounds lead to a root-stability certificate. Let $P(w)=\sum c_k w^k$ have isolated roots in pairwise disjoint disks whose boundaries contain no roots. For each boundary let $b_j=\min|P(w)|>0$, $M_j=\max(\sum_{k=0}^m|w|^{2k})^{1/2}$. If the coefficient error (after phase alignment) is less than $b_j/M_j$ for each contour, then $|\Delta P|<|P|$ there. Rouch\'e's theorem preserves the total multiplicity in each disk; the other chart controls roots near infinity. A multiple root is unstable as a collection of distinct fibres: $w^m-\delta$ approaches $w^m$ while splitting the multiple root. Thus exact tomography does not guarantee robust multiplicity reconstruction from finite noisy data. The measuring design should optimize conditioning, not merely impose a numerological sampling ratio.
+\section{Fibonacci fusion and Hopf--Bloch topology}\label{sec:anyons}
+\subsection{Fusion spaces and the two-anyon obstruction}
+The Fibonacci fusion rule is $\tau\otimes\tau=\one\oplus\tau$ \cite{trebst}. If $a_n,b_n$ count fusion paths of $n$ copies of $\tau$ to charges $\one,\tau$, then $(a_{n+1},b_{n+1})=(b_n,a_n+b_n)$, $(a_1,b_1)=(0,1)$. Induction gives $a_n=F_{n-1}$, $b_n=F_n$. The positive quantum dimension solves $d_\tau^2=1+d_\tau$, hence $d_\tau=\varphi$. It is not the ordinary dimension of a local Hilbert space. In a left-associated fusion path an intermediate vacuum charge forces adjacent intermediate charges to be $\tau$, and the other transitions are allowed. With fixed admissible endpoints the path space is thus a nonadjacent-word space with suitable endpoint conditions; for the total $\tau$ sector of $n\ge2$ copies the $n-2$ intermediate positions give the $F_n$-dimensional open constrained basis. This is a combinatorial correspondence with PXP, not a physical equality of models.
+
+Two $\tau$ anyons have one-dimensional fusion space at either fixed total charge. The direct sum of distinct superselection sectors is not an ordinary two-state logical qubit without additional resources allowing coherent charge exchange. Three anyons with total $\tau$, or four with total vacuum charge, do encode a two-dimensional fusion space. Neither a fixed-charge pair nor this two-dimensional encoding has the momentum and polarization continuum of a photon. Moreover, ordinary exchange of identical point particles in simply connected three-dimensional space has permutation rather than planar braid statistics. This objection is to a literal two-point-anyon photon model, not to all extended or higher-dimensional topological media. A finite-dimensional space cannot realize exact $[a,a^*]=I$ since the trace of a commutator is zero. Therefore a fusion basis does not by itself supply a radiation Fock space or a massless propagating mode.
+\subsection{An exact braid benchmark}
+For four $\tau$ anyons with total charge $\one$, use the two pair-fusion channels as the logical basis. Let $f=\varphi^{-1}$, $s=\sqrt f$, $u=e^{-4\pi\ii/5}$, $v=e^{3\pi\ii/5}$, and define
+\[F=\begin{pmatrix}f&s\\s&-f\end{pmatrix},\quad R=\diag(u,v),\quad B=FRF=\begin{pmatrix}f^2u+s^2v&fs(u-v)\\fs(u-v)&s^2u+f^2v\end{pmatrix}.\]
+These phases use one chirality convention. Since $f^2+f=1$, $F^2=I=F^*F$, so $B$ is unitary. Its trace is $u+v=2\ii e^{2\pi\ii/5}\sin(\pi/5)$.
+\begin{theorem}[Braid relation and transition probabilities]\label{th:braid}
+$RBR=BRB$. Taking $\rho(\sigma_1)=\rho(\sigma_3)=R$, $\rho(\sigma_2)=B$ defines a unitary representation of the four-strand braid group. For every integer $k$,
+\begin{equation}\label{eq:braid}p_k=|\bra1 B^k\ket0|^2=4\varphi^{-3}\sin^2(3\pi k/10),\qquad p_1=\varphi^{-1},\qquad B^{10}=I.\end{equation}
+The least positive projective period of $B$ is ten.
+\end{theorem}
+\begin{proof}
+Set $P=\ket0\bra0$, $Q=FPF$, $r=u/v=e^{3\pi\ii/5}$ and $b_0=r-1$. Then $R=v(I+b_0P)$ and $B=v(I+b_0Q)$, with $PQP=f^2P$, $QPQ=f^2Q$. Expanding the normalized difference of triple products gives $b_0(1+b_0+b_0^2 f^2)(P-Q)$. But $(r-1)^2/r=2\cos(3\pi/5)-2=-\varphi^2$, so the coefficient vanishes. The far generators commute. Since $B^k=FR^kF$, its off-diagonal entry is $fs(u^k-v^k)$. Use $|u^k-v^k|^2=4\sin^2(3\pi k/10)$ and $f^2s^2=\varphi^{-3}$. The value $\sin(3\pi/10)=\varphi/2$ gives $p_1=f$. Both diagonal phases have tenth power one, and their ratio has order ten, which proves minimality.
+\end{proof}
+The group generated by a single $B$ is finite here, and a single unitary's powers are in any case commutative. The density result for Fibonacci computation concerns the projective action of the full appropriate braid representation, not the powers of one gate \cite{trebst,freedman}. The two-matrix verification does not establish every pentagon and hexagon identity of a fusion category, nor does it claim new Lean verification. It is an exact operational benchmark, including the golden-ratio transition probability, for a separate topological quantum sector \cite{braidarchive}.
+\subsection{Hopf quotient and a global phase obstruction}
+A normalized logical qubit $\psi=(z_1,z_2)\in S^3\subset\C^2$ determines the Bloch vector
+\[\bm r=(2\Re(\bar z_1z_2),\,2\Im(\bar z_1z_2),\,|z_1|^2-|z_2|^2),\qquad \psi\psi^*=(I+\bm r\cdot\bm\sigma)/2.\]
+Here $|\bm r|=1$, and the fibres of the map are exactly common phases. Thus $S^1\hookrightarrow S^3\to S^2\simeq\C P^1$. Mixed states fill the closed Bloch ball with eigenvalues $(1\pm|\bm r|)/2$. An entangled pure extension can generate mixed marginals, but a mixed marginal alone does not establish a particular entanglement structure.
+\begin{proposition}[No global phase section]
+The Hopf fibration has no continuous global section.
+\end{proposition}
+\begin{proof}
+A section would make $(x,e^{\ii\theta})\mapsto s(x)e^{\ii\theta}$ a continuous bijection $S^2\times S^1\to S^3$, hence a homeomorphism by compactness. This contradicts $\pi_1(S^2\times S^1)=\mathbb Z$ and $\pi_1(S^3)=0$.
+\end{proof}
+Locally $\psi=(\cos(\theta/2),e^{\ii\phi}\sin(\theta/2))$ gives Berry connection $\mathcal A=\ii\psi^*\dd\psi=-\sin^2(\theta/2)\dd\phi$, with curvature $-\tfrac12\sin\theta\dd\theta\wedge\dd\phi$ and flux $-2\pi$. Its first Chern number has magnitude one. This is a connection over a projective state space, not electromagnetic curvature over space-time. Their identification requires a map of base spaces, physical units, observables and dynamics. The sphere of pure rays is not the physical surface on which anyons move.
+
+A unitary $U(2)$ acts by conjugation on the Bloch ball and induces a rotation in $SO(3)$. The projective $R$ rotation has angle of magnitude $3\pi/5$ about the $z$ axis, and $B$ has the corresponding axis $F\sigma_zF=2fs\sigma_x+(2f^2-1)\sigma_z$. Interpolation of discrete gates requires a chosen continuous Hamiltonian; the generic orbit is a small rather than a great circle. Topological robustness assumes an isolated gapped sector, appropriate adiabatic motion and preservation of the braid class. It does not exclude leakage, thermal effects or dissipation.
+\subsection{Root exchange is not an anyon gate}
+Consider the parameterized polynomial $p_t=(z_1^2-e^{2\pi\ii t/T}z_2^2)/\sqrt2$, $0\le t\le T$. Its two roots in $z_1/z_2$ are $\pm e^{\pi\ii t/T}$ and exchange. The normalized coefficient ray in the equal-norm orthogonal monomial basis is $\psi_t=(1,-e^{2\pi\ii t/T})/\sqrt2$. For the Fubini--Study convention $\dd s^2=\norm{\dd\psi}^2-|\psi^*\dd\psi|^2$, speed is $\pi/T$ and length $\pi$. The Berry phase is $\int_0^T\ii\psi_t^*\dot\psi_t\dd t=-\pi\pmod{2\pi}$. Distinct oriented Hopf fibres link once. These statements do not imply that the linking number alone determines the Berry phase for arbitrary paths. In this example the ray closes and the phase is scalar; a generic $B$ changes the ray. Free Maxwell evolution at a fixed degree multiplies all coefficients by a common phase and does not braid roots. Physical root exchange needs additional control or different dynamics. A shared projective structure is not an established functor from the anyon category to electromagnetism.
+\section{Vacuum and horizons: limits of reconstruction}\label{sec:horizon}
+The three suggested information channels for a gravitating object---geometric localization, material composition, and radiative calibration---can be represented by observation maps $M_g,M_m,M_\gamma$ with joint map $M=(M_g,M_m,M_\gamma)$. Their kernels may overlap, and independence is not established by naming three maps. Einstein's equations relate geometry to stress-energy. The exterior observable algebra of a black hole defines restricted data, not a proven complete code for the formation history. A finite partial-trace example already allows orthogonal interior states with identical exterior marginals. The closure criteria of Section \ref{sec:quotient} clarify the conditions for autonomous exterior evolution. In continuum quantum field theory, a literal tensor factorization of local inside/outside algebras is not guaranteed.
+
+An event horizon is a causal boundary, not a local operator that destroys matter. For example, in Schwarzschild space-time with $G=c=1$ a radial timelike geodesic of unit specific energy satisfies $\dot r^2=2M_{\rm BH}/r$; the infalling solution has $\dot r=-1$ at $r=2M_{\rm BH}$ and reaches it in finite proper time from any finite exterior radius. Thus the literal claim that only light crosses a horizon is false. No observer-independent ``percentage of wave character'' of light is defined at the horizon. Particle number in curved space-time can depend on the positive-frequency splitting and the detector \cite{birrell,hawking}. A freely falling detector may operate in a regular neighborhood of the horizon. The proposed redistribution of material and geometric information among local domains would require a precise dynamical channel with conservation laws and observable correlations; it remains open.
+
+A nonzero vacuum may mean nontrivial two-point correlations, positive spectral density, renormalized vacuum energy, or positive open-system rates. These quantities have different dimensions and mathematical meanings. Two uncoupled oscillators possess nonzero local vacuum fluctuations yet cannot transmit excitation to each other. A product of independent GAD systems can have a positive joint dissipative gap without any spatial transfer. Moreover Theorem \ref{th:beltrami} permits exact field zeros on a connected smooth carrier. Thus positivity, connectedness and spectral gaps do not imply absence of nodes, global delocalization, or nonvanishing energy flux. Local conservation must come from the field equations and exchanges with other sectors. In closed geometry, absence of an external boundary does not annul quasilocal fluxes or the local energy of a field in a fixed background; the global gravitational constraint is a different object.
+\section{Experimental discrimination and quantitative certificates}\label{sec:tests}
+\subsection{Spectral measurements}
+For a unit direction $\bm n=\bm k/|\bm k|$, the dispersion \eqref{eq:disp} implies
+\[L^2(\bm n)=\frac{a^2}{12}\sum_jn_j^4+\frac{g^2}{\Omega^4},\quad \omega_-(k\bm n)=vk\left(1-\tfrac12L^2(\bm n)k^2+O(k^4)\right),\]
+\[v_{g,\parallel}=\partial_k\omega_-=v\left(1-\tfrac32L^2(\bm n)k^2+O(k^4)\right).\]
+The derivative is the radial component of group velocity; in an anisotropic medium the group velocity may have a transverse component. The factor $\sum n_j^4$ ranges between $1/3$ and $1$. Thus an axis versus body-diagonal comparison gives $\Delta L^2=a^2/18$ and leading relative radial-speed difference $a^2 k^2/12$. Directional measurements separate the spacing contribution from the isotropic auxiliary coupling in this model. Unknown lattice orientation and preferred frame must be specified in data analysis.
+
+For two narrow packets traveling distance $D$ in a static homogeneous medium along a symmetry direction,
+\begin{equation}\label{eq:delay}\Delta t=\frac{3D}{2v}L^2(\bm n)(k_2^2-k_1^2)+O\bigl((D/v)\max_i k_i^4\bigr),\end{equation}
+where the remainder coefficient carries the requisite microscopic scales. This is a relative delay for specified emission times; it is not directly a cosmological prediction. A cosmological analysis must integrate redshift and expansion and control emission-time differences and environmental dispersion. Observations of gamma-ray bursts constrain some energy-dependent speed laws \cite{fermi,vasileiou}; they cannot be imported as bounds on all structural hypotheses. A reliable opposite leading sign in the continuous-time passive model would refute that model under its assumptions. The two-layer discrete-time model has a different correction (Section \ref{sec:fib}); a positive coefficient there is not a refutation of its mathematical consistency.
+
+For measured $\widehat y_j$ at $\lambda_j$ with certified errors $\epsilon_j$, test the existence of $c_0,\Omega>0$, real $g$ with $c_0^2\Omega^2>g^2$ and $|y_-(\lambda_j)-\widehat y_j|\le\epsilon_j$ simultaneously. On bounded parameter regions, interval arithmetic can exclude cells using \eqref{eq:spectrum} and branch separation; it must account for residual regions and denominator positivity. Proposition \ref{prop:inverse} provides a complementary coefficient test when a Taylor remainder is bounded. An independent calibrated estimate of $Z_-$ tests the ratio in \eqref{eq:weight}. Upper-branch spectroscopy is an additional potential discriminator. No actual observational fit is claimed.
+\subsection{Quantum and geometric protocols}
+The exchange-sensitive hypothesis predicts the HOM overlap and ensemble constraints of Section \ref{sec:quantum}. Prepare the same visible mode via different histories, control multiphoton contamination, timing, bandwidth, polarization, loss and detector resolution, and compare the swap statistic relative to distinguishable reference inputs. For $n$ independent accepted Bernoulli pairs with empirical coincidence rate $\widehat P$, Hoeffding's inequality gives $\Pr(|\widehat P-P|\ge\epsilon)\le2e^{-2n\epsilon^2}$. An absolute visibility error $\delta$ at confidence $1-\alpha$ requires $n\ge\lceil 2\log(2/\alpha)/\delta^2\rceil$ by this conservative bound: e.g., $\delta=0.01$, $\alpha=0.05$ gives $73{,}778$ pairs. This is a statistical sampling certificate, not a time estimate or a guarantee against systematic errors. Correlated sources need a different analysis. Preparing labels with independent GAD evolution allows the pure-versus-mixed asymptotic predictions of Theorem \ref{th:recovery} to be tested.
+
+The geometric experiment is a conditional analogue test of the round-sphere modes. Measure intensity on a grid, reconstruct $C$, check positive semidefiniteness and rank-one consistency, and report $s_{\min}$ and a root-contour stability margin. Integrated energy or helicity alone cannot distinguish the pair in Proposition \ref{prop:integral}. The topology experiment is a separate logical-qubit implementation of $R,B$ with fixed total charge, measuring $p_k$ and gate errors, including the tenth-step recurrence. Photonic polarization or path modes can simulate these matrices without containing physical anyons. Agreement in one or all analogue platforms tests the respective constructions, not their common microscopic origin.
+
+\section{Research status and formal verification obligations}\label{sec:lean}
+A scientific test must preserve the difference between mathematical existence, empirical realization and exact formal certification. The following register accounts for the main questions of the relational light program. ``Established'' refers exclusively to the stated mathematical models.
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
+\toprule Research question & Status & Result or outstanding obligation \\ \midrule\endfirsthead
+\toprule Research question & Status & Result or outstanding obligation \\ \midrule\endhead
+Light as dependent phenomenon & Constructive, conditional & Stable collective gauge-like branch in Section \ref{sec:gauge}; no proof of actual vacuum identity. \\
+Different support, same light & Established in class & Spectral equivalence, dark subspaces and minimal Hankel certificate (Section \ref{sec:inverse}). \\
+Present and future equivalence & Established & Invariant invisible kernel, predictive dimension, closure defect (Section \ref{sec:quotient}). \\
+History individuality & Conditional & Formal addresses and external records; transported labels constrained by HOM. \\
+Two Fibonacci summands & Refuted in general & Zeckendorf bijection uses unbounded possible term count. \\
+Two predecessors and wave laws & Conditional & Stable leapfrog scheme; no derivation or universal necessity from arithmetic. \\
+PXP and fusion paths & Combinatorial & Fixed endpoints and word bijections; dynamical equivalence not implied. \\
+Two literal anyons per photon & Unsupported in proposed form & Fixed charge pair has one-dimensional fusion space; extended topological substrate remains open. \\
+Gauge and causal calibration & Partial & Phase comparison and conformal null cone; universal matter cone and gauge emergence open. \\
+Vacuum dissipation & Negative result & Positive gap and mixed fixed state do not imply ideal exchange or spatial continuity. \\
+Compact $S^3$ light & Conditional geometry & Round-sphere null fields and finite-volume gap; actual topology and metric not inferred. \\
+Maxwell and hydrodynamics & Established profiles & Same polynomial and selected viscosity law; different physical equations. \\
+Tomography and history & Established in class & Intensity recovery, perturbation bound, no-go for integral-only topology. \\
+Hopf--Bloch and Berry & Established geometry & No global phase section; distinct state and physical base spaces. \\
+Braid benchmark & Established matrices & Two-generator relation and exact transition probabilities; no new full category certificate. \\
+Topological protection & Conditional & Requires isolated adiabatic sector and leakage control; arbitrary noise not excluded. \\
+Black-hole information & Partial, open & Three observation maps; causal crossing counterexample; redistribution channel unspecified. \\
+Mass, energy, dark energy & Open & Need interacting matter and gravity, renormalized stress, and common cone. \\
+Topological computation & Operational prototype & Gate, Bloch and GAD algorithm (Appendix \ref{app:repro}); no photon identification. \\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Proposed Lean 4 interfaces}
+The following modules are proposed proof obligations, not existing theorem names in mathlib or claims of machine verification. The supplied numerical checks complement but do not replace formal proofs. Previously published FBS3R certificates cannot be transferred automatically to these new statements.
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule Module & Formal inputs & Obligations \\ \midrule\endfirsthead
+\toprule Module & Formal inputs & Obligations \\ \midrule\endhead
+\texttt{PredictiveQuotient} & Finite-dimensional spaces, linear maps, kernels and adjoints & Quotient well-definedness, uniqueness, minimality, dimension bound, exponential intertwining. \\
+\texttt{CochainGauge} & Incidence matrices, $d_1d_0=0$, positive metrics & Gauss preservation, gauge quotient, orthogonal decomposition and Schur complement. \\
+\texttt{CoupledSpectrum} & Positive $c_0,\Omega,\lambda$, $b>0$, $b\lambda<\Omega^2$ & Characteristic identity, positive roots, bounds, weights and inverse coefficients. \\
+\texttt{SpectralMeasure} & Positive matrices, distinct eigenvalues, rational functions & Schur elimination, residue identity, Vandermonde rank; analytic branch separately. \\
+\texttt{HiddenHOM} & Density matrices, partial trace, swap and trace distance & Pure marginal, swap identity, fidelity inequalities, Bloch contraction and recovery. \\
+\texttt{Zeckendorf} & Natural recursion, bit lists, nonadjacency & Induction, disjoint intervals, bijection, constrained dimension. \\
+\texttt{Leapfrog} & Self-adjoint grid matrix and step size & Characteristic roots, invariant energy, strict stability, finite dependence. \\
+\texttt{FibonacciBraid} & $f>0$, $f^2+f=1$, unitary phases, ratio order ten & $F^2=I$, braid identity, period, transition probabilities; full category separately. \\
+\texttt{IntensityTomography} & Hermitian matrices, roots of unity and Vandermonde maps & Frequency orthogonality, injectivity, pseudoinverse and ray error. \\
+\texttt{RoundS3Curl} & Smooth frame, Hodge star and differential forms & Frame commutators, curl product rule, null field and Maxwell equations; global spectrum separately. \\
+\bottomrule
+\end{longtable}
+\normalsize
+Algebraic kernels can be isolated before using spectral or geometric infrastructure. For instance, for $0<y\le b\lambda<\Omega^2$ satisfying $(c_0^2\lambda-y)(\Omega^2-y)=g^2\lambda$, the identity
+\[(b\lambda-y)\Omega^2(\Omega^2-y)=g^2\lambda y\]
+is a field identity with nonzero denominators. The bound follows from positivity. The braid proof uses projection relations $PQP=f^2P$, $QPQ=f^2Q$ before any cyclotomic realization. A finite matrix proof of the braid relation cannot certify all coherence axioms of a category. Formalizing the approximate purity result requires purification and contractivity of partial trace; the exact positivity case can be formalized first. The analytic semigroup, full infinite-dimensional radiation algebra, and smooth geometric parts need different infrastructure. A future machine certificate should report Lean/mathlib versions, exact source, dependencies, axiom checks and reproducible build instructions; the present version provides no such certificate.
+\section{Open program: conditions for a relational photon}
+The combined mathematical results suggest a precise test of any proposed pregeometric theory. It must specify a state space, admissible operations, observation maps and a physical scaling parameter, then construct a low-energy sector with controlled closure and reachability. It must establish local constraints, transverse positive spectral weight and correct exchange statistics; a successful lower-branch fit is insufficient if hidden degrees of freedom produce detectable correlations inconsistent with quantum electrodynamics. Finally it must establish shared causal geometry, interacting matter and compatible gravitational constraints. Distinct microstates may be observationally identical, but if two theories induce identical probabilities for every admissible protocol, no decision statistic in that domain distinguishes them; with equal priors, the minimum binary discrimination error is $1/2$. New empirical content therefore requires a distinct observable consequence, not only a new interpretation.
+
+A central open question is to derive rather than impose the effective $U(1)$ redundancy and Gauss law. Known string-net and rotor constructions motivate this direction \cite{levin2005,levin2006,hermele}. The Fibonacci history and fusion spaces offer combinatorial candidates, but require a physical local algebra, Hamiltonian, invariant scaling and an identified transverse excitation. The common causal cone may need a dynamical symmetry or a renormalization-group mechanism; its existence cannot follow from a single measured speed. A finite cochain model on $S^3$ needs a convergence theorem controlling its spectral gap, discretization error and the domain of continuum effective theory. The multi-oscillator inverse results also motivate finite-data identifiability and stability under noise, rather than only exact rational-function equality.
+
+The structural dependence itself needs a distinction between active degrees of freedom that alter the branch, dark degrees of freedom that are observationally inert, and records outside the exchange algebra. An essential extension is to allow a genuinely evolving, interacting auxiliary sector rather than independent linear oscillators, and to bound the deviation from the observed light sector under such perturbations. This includes proving stability of the massless-like pole, energy exchange and causal propagation under interactions. Relations to gravity, quasilocal charges and the physical meaning of vacuum energy remain separate proof obligations. None of these open problems is resolved by identifying the state-space Hopf fibration with spatial topology.
+\section{Conclusion}
+The investigation converts the question of the relational nature of light into explicit mathematical conditions and tests. A coupled gauge-invariant Hamiltonian provides a stable transverse collective mode whose dispersion and configuration weight are controlled by structural dynamics. The low-frequency sector is dynamically autonomous, while projection of the full system retains memory. Within the homogeneous passive oscillator class, the spectrum determines a positive measure but not the complete structural space. The minimal active realization is characterized by Hankel rank, and nonzero passive coupling forbids exact linear dispersion on an interval. This is a constructive model of functional stability under mutually dependent conditions, not a microscopic identification of the physical photon.
+
+The operational and quantum results show why neither static equivalence nor dissipative erasure alone explains indistinguishability. The constrained Fibonacci and anyon models provide exact history and computational structures, not an automatic radiation dynamics. Round-sphere Maxwell fields furnish an independent geometric realization and sharp distinctions between local tomography and global integrated data. The resulting program retains positive, negative and conditional results without forcing a single unsupported ontology. Its principal contribution is a framework for deriving and testing the structural conditions under which lightlike behavior can arise. A derivation of the real vacuum and universal causal geometry remains an open physical problem.
+\appendix
+\section{Reproducible benchmarks}\label{app:repro}
+\subsection{Spectral reference case}
+Use dimensionless test units $c_0=\sqrt2$, $\Omega=2$, $g=2$, $b=1$. The exact expression is
+\[y_-=(4+2\lambda-\sqrt{16+4\lambda^2})/2=\lambda-\lambda^2/4+0\lambda^3+O(\lambda^4).\]
+Proposition \ref{prop:inverse} gives $\Omega^2=4$, $g^2=4$. For stable numerical evaluation at small $\lambda$, compute $y_-$ as $\Omega^2 b\lambda/y_+$ rather than subtracting near-equal numbers. Reference values (rounded) are
+\begin{center}\begin{tabular}{rrrr}\toprule
+$\lambda$&$y_-$&$y_-/\lambda$&$Z_-$\\\midrule
+0.1&0.097502&0.975016&0.974407\\
+0.5&0.438447&0.876894&0.863803\\
+1.0&0.763932&0.763932&0.723607\\\bottomrule\end{tabular}\end{center}
+The values are synthetic parameters and do not estimate the physical speed of light.
+\subsection{Topological master-model benchmark}
+For a word of gates $U_j\in\{R,B,R^*,B^*\}$, let $\rho_0=\ket0\bra0$ and $\rho_{j+1}=\mathcal G_{\Delta t}(U_j\rho_jU_j^*)$, with $\mathcal G$ from \eqref{eq:gad}. Read the logical probability $[\rho_j]_{11}$ and the Bloch vector. In ideal mode, check unitarity, the braid relation, $B^{10}=I$ and \eqref{eq:braid}. In noisy mode, check positivity, trace, contraction and the mixed stationary limit. A multi-qubit implementation would need charge-compatible fusion spaces, interqubit gates and leakage diagnostics. A numerical Bloch trajectory does not supply a physical braid path or a photon ontology.
+\subsection{Numerical material}
+The accompanying \texttt{reproduce.py} implements deterministic finite checks of the spectral formulas and bounds, moment ranks, Zeckendorf indexing, braid identities, GAD/HOM bounds and tomography design ranks. It also regenerates Figure \ref{fig:branches}. Its output is included separately. Floating-point checks illustrate the formulas and catch implementation errors; they are not independent proofs or a substitute for the analytic arguments or Lean verification. No observational data are used.
+\section*{Research and availability statement}
+This work is AI-assisted mathematical research by Andrei Preece and Boris Batenin. The mathematical claims are restricted to their stated assumptions. The associated source, figure, numerical test script and output accompany version 1.0. No new formal verification, independent peer review, or experimental validation is claimed. Repository references identify the relevant FBS3R preprints by title and date; external references provide mathematical and physical context. The work makes no claim that its conditional model is established as the microscopic theory of nature.
+\begin{thebibliography}{99}
+\bibitem{archive} FBS3R, \emph{FBS3R Research Archive}. \url{https://github.com/FBS3R/FBS3R-Research-Archive}.
+\bibitem{rte} A. Preece and B. Batenin, \emph{Relational Theory of Expression: Quasilocal Manifestation, Reconstruction, and Operational Equivalence}, FBS3R preprint, 21 July 2026. See \cite{archive}.
+\bibitem{drd} A. Preece and B. Batenin, \emph{Dependently Reconstructible Distinguishability (DRD): A Functorial Theory of Information Carriers, Graded Spectral Capacities, and Causal Integration on Compact $S^3$ Geometry}, FBS3R preprint, 3 July 2026. See \cite{archive}.
+\bibitem{causal} A. Preece and B. Batenin, \emph{Light as Causal Coherence Structure in Compact $S^3$ Geometry: Null Relational Propagation and Compact Causal Accessibility}, FBS3R preprint, 16 May 2026. See \cite{archive}.
+\bibitem{lightgeo} A. Preece and B. Batenin, \emph{Geometry of Light on the Round Three-Sphere: Hopf--Jacobi Dynamics, Maxwell Intensity, Dual Tomography, and Nonlinear Spectral Certificates}, FBS3R preprint, 13 October 2026. See \cite{archive}.
+\bibitem{pregeom} A. Preece and B. Batenin, \emph{Pregeometric Relational Dynamics and Universal Causal Structure: Spectral Constraints, Response Limits, Universal Null Calibration, Functional Consistency of Light, and a Quantitative Reconstruction Locality Interface}, FBS3R preprint, 17 October 2026. See \cite{archive}.
+\bibitem{braidarchive} A. Preece and B. Batenin, \emph{Exact Braid Algebra and Diamond-Norm Bounds for a Phenomenological Noisy Fibonacci Anyon Qubit}, FBS3R preprint, 9 November 2026. See \cite{archive}.
+\bibitem{bindu} FBS3R, \emph{BINDU Quantum Event Certificates}, research archive collection, 2026. See \cite{archive}.
+\bibitem{zeckendorf} E. Zeckendorf, Repr\'esentation des nombres naturels par une somme des nombres de Fibonacci ou de nombres de Lucas, \emph{Bull. Soc. Roy. Sci. Li\`ege} \textbf{41}, 179--182 (1972).
+\bibitem{levin2005} M. A. Levin and X.-G. Wen, String-net condensation: A physical mechanism for topological phases, \emph{Phys. Rev. B} \textbf{71}, 045110 (2005). \href{https://doi.org/10.1103/PhysRevB.71.045110}{doi:10.1103/PhysRevB.71.045110}.
+\bibitem{levin2006} M. Levin and X.-G. Wen, Quantum ether: Photons and electrons from a rotor model, \emph{Phys. Rev. B} \textbf{73}, 035122 (2006). \href{https://doi.org/10.1103/PhysRevB.73.035122}{doi:10.1103/PhysRevB.73.035122}.
+\bibitem{hermele} M. Hermele, M. P. A. Fisher, and L. Balents, Pyrochlore photons: The $U(1)$ spin liquid in a $S=1/2$ three-dimensional frustrated magnet, \emph{Phys. Rev. B} \textbf{69}, 064404 (2004). \href{https://doi.org/10.1103/PhysRevB.69.064404}{doi:10.1103/PhysRevB.69.064404}.
+\bibitem{gks} V. Gorini, A. Kossakowski, and E. C. G. Sudarshan, Completely positive dynamical semigroups of N-level systems, \emph{J. Math. Phys.} \textbf{17}, 821--825 (1976). \href{https://doi.org/10.1063/1.522979}{doi:10.1063/1.522979}.
+\bibitem{lindblad} G. Lindblad, On the generators of quantum dynamical semigroups, \emph{Commun. Math. Phys.} \textbf{48}, 119--130 (1976). \href{https://doi.org/10.1007/BF01608499}{doi:10.1007/BF01608499}.
+\bibitem{abramsky} S. Abramsky and A. Brandenburger, The sheaf-theoretic structure of non-locality and contextuality, \emph{New J. Phys.} \textbf{13}, 113036 (2011). \href{https://doi.org/10.1088/1367-2630/13/11/113036}{doi:10.1088/1367-2630/13/11/113036}.
+\bibitem{glauber} R. J. Glauber, The quantum theory of optical coherence, \emph{Phys. Rev.} \textbf{130}, 2529--2539 (1963). \href{https://doi.org/10.1103/PhysRev.130.2529}{doi:10.1103/PhysRev.130.2529}.
+\bibitem{hom} C. K. Hong, Z. Y. Ou, and L. Mandel, Measurement of subpicosecond time intervals between two photons by interference, \emph{Phys. Rev. Lett.} \textbf{59}, 2044--2046 (1987). \href{https://doi.org/10.1103/PhysRevLett.59.2044}{doi:10.1103/PhysRevLett.59.2044}.
+\bibitem{fvdg} C. A. Fuchs and J. van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states, \emph{IEEE Trans. Inf. Theory} \textbf{45}, 1216--1227 (1999). \href{https://doi.org/10.1109/18.761271}{doi:10.1109/18.761271}.
+\bibitem{welch} L. R. Welch, Lower bounds on the maximum cross correlation of signals, \emph{IEEE Trans. Inf. Theory} \textbf{20}, 397--399 (1974). \href{https://doi.org/10.1109/TIT.1974.1055219}{doi:10.1109/TIT.1974.1055219}.
+\bibitem{bar} C. B\"ar, The curl operator on odd-dimensional manifolds, \emph{J. Math. Phys.} \textbf{60}, 031501 (2019). \url{https://arxiv.org/abs/1702.02044}.
+\bibitem{trebst} S. Trebst, M. Troyer, Z. Wang, and A. W. W. Ludwig, A short introduction to Fibonacci anyon models, \emph{Prog. Theor. Phys. Suppl.} \textbf{176}, 384--407 (2008). \href{https://doi.org/10.1143/PTPS.176.384}{doi:10.1143/PTPS.176.384}.
+\bibitem{freedman} M. H. Freedman, M. J. Larsen, and Z. Wang, A modular functor which is universal for quantum computation, \emph{Commun. Math. Phys.} \textbf{227}, 605--622 (2002). \url{https://arxiv.org/abs/quant-ph/0001108}.
+\bibitem{birrell} N. D. Birrell and P. C. W. Davies, \emph{Quantum Fields in Curved Space}, Cambridge University Press (1982).
+\bibitem{hawking} S. W. Hawking, Particle creation by black holes, \emph{Commun. Math. Phys.} \textbf{43}, 199--220 (1975). \href{https://doi.org/10.1007/BF02345020}{doi:10.1007/BF02345020}.
+\bibitem{fermi} A. A. Abdo et al., A limit on the variation of the speed of light arising from quantum gravity effects, \emph{Nature} \textbf{462}, 331--334 (2009). \href{https://doi.org/10.1038/nature08574}{doi:10.1038/nature08574}.
+\bibitem{vasileiou} V. Vasileiou et al., Constraints on Lorentz invariance violation from Fermi-Large Area Telescope observations of gamma-ray bursts, \emph{Phys. Rev. D} \textbf{87}, 122001 (2013). \url{https://arxiv.org/abs/1305.3463}.
+\end{thebibliography}
+\end{document}
