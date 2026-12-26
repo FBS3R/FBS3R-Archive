@@ -1,0 +1,355 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[aps,pra,reprint,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\smin}{\sigma_{\min}}
+\begin{document}
+\title{Optimal Quantum Information Retention in Sequential Qubit Measurements: Sharp Bounds and Machine-Verified Algorithms}
+\author{Andrei Preece}
+\author{Boris Batenin}
+\noaffiliation
+\date{December 2026}
+\begin{abstract}
+We optimize the least retained trace distance under deterministic sequences of nonselective L\"uders measurements on a qubit. For free axes, the complete attainable logarithmic singular spectra have a weighted-frame characterization and an explicit optimum. For every positive-attenuation schedule, the subspace attaining the product baseline is exactly the common orthogonal complement of the active measurement axes, with a corresponding rank law and quantitative frame bound. For three equal strengths near a plane we prove the exact saturation threshold, sharp quadratic small-tilt asymptotic and a two-coordinate polynomial characterization of the physical optimum. A machine-verified compiler provides arbitrarily precise two-sided rational enclosures, including a normalized interval of width $3\cdot10^{-8}$. Within the binary midpoint certificate grammar, we prove global minimum leaf cost, exact memoization and sound geometric dual rejection. Every valid finite location input has an attained sparse rational optimal dual. A complete tight-support Cramer algorithm produces it without enumerating denominator values; the exact physical decision can omit all dual enumeration and generate a certificate on request. The integer arithmetic, streaming search, normalized cache, explicit serialized records and designated operation-charge bounds are verified in Lean, including fixed-shape Boolean addition and multiplication traces with exact gate counts. The physical and computational statements have explicit domain restrictions; the charges do not model unrestricted native runtime. All principal formal results are accompanied by pinned sources, exact theorem types, audit logs and independent finite checks.
+\end{abstract}
+\maketitle
+
+\section{Introduction and contributions}
+Sequential measurements can destroy information unevenly: retaining an average signal does not guarantee retention for the least favorable pair of states. We ask for the greatest trace-distance factor guaranteed for every pair, subject to prescribed measurement strengths and admissible axes. The operational optimization is distinct from average success in a random access code or sharing Bell nonlocality. The familiar relation between Bloch singular values and trace distance is used as a physical bridge; the contributions are the constrained optimization laws, the explicit attained thresholds, and a checked route from those laws to executable certificates.
+
+The article develops three linked layers. First, the physical spectral correspondence gives exact optima and sharp tilt constraints. Second, the reduced real algebraic model is tied to actual density matrices and two-sided rational enclosures. Third, a reusable certificate compiler proves acceptability, optimal tree costs, dual exclusion, and exact canonical memoization with an explicit cost model. Active capacity constraints, rational attainment and arithmetic-verified normalization are mathematical components of that same compiler. We distinguish physical theorems, exact mathematical identities, and verified computational claims throughout. Classical spectral, frame and Bernstein techniques are background, not claimed as original discoveries. Claims about physical devices, arbitrary ancilla-assisted channels, and unmodelled native execution cost are outside the scope.
+
+\section{Model and scope}
+A binary unbiased L\"uders instrument on a qubit has effects
+$E_\pm=(I\pm a\,u\cdot\bm\sigma)/2$, with $\|u\|_2=1$ and $0\leq a\leq1$.
+Write $Z_u=u\cdot\bm\sigma$ and $\Pi_\pm=(I\pm Z_u)/2$. The
+nonselective channel is $\rho\mapsto\sum_\pm K_\pm\rho K_\pm^\dagger$,
+where $K_\pm$ are the positive square roots of $E_\pm$:
+\[
+ K_\pm=\sqrt{(1\pm a)/2}\,\Pi_+
+       +\sqrt{(1\mp a)/2}\,\Pi_- .
+\]
+In the $Z_u$ eigenbasis, the diagonal entries are unchanged and
+the off-diagonal entries are multiplied by $\eta=\sqrt{1-a^2}$. Its
+real Bloch matrix is therefore
+\begin{equation}
+  M_{\eta,u}=\eta I+(1-\eta)uu^\mathsf{T}.
+  \label{eq:map}
+\end{equation}
+For $P=M_{\eta_n,u_n}\cdots M_{\eta_1,u_1}$, the greatest nonnegative
+$s$ such that the output trace distance is at least $s$ times the input
+trace distance for every pair of density states is $\smin(P)$.
+In the squared-distance formulation the corresponding threshold is $s^2$.
+The trace distance is half the Euclidean distance of the Bloch vectors,
+and every unit direction is realized by antipodal states.
+The strengths are fixed and the axes are chosen in advance. No recovery of
+discarded outcomes, ancillas, evolution between steps, or feedback is assumed.
+The Euclidean matrix problem is also meaningful in dimension $d>1$,
+but only $d=3$ is identified here with a physical instrument.
+
+The product-to-additive reduction below is a real rank-one case of
+classical multiplicative spectral theory~\cite{Klyachko}; prescribed
+frame spectra and constructive eigensteps are also
+established~\cite{Cahill}. Sequential spin measurements have been studied
+under different information--disturbance objectives~\cite{Silva,Mohan}.
+The relation between qubit trace-distance gains and Bloch singular
+values has also been studied directly~\cite{IbarrondoSanz}.
+Our focus is the concrete least-signal objective, the design change
+under physical axis restrictions, the sharp order of the
+nearly planar obstruction, and exact structural laws for arbitrary active and inactive schedules.
+
+\section{Free axes: complete spectra and optimal retention}
+Let $0<\eta_i\le1$, $w_i=-\log\eta_i$, $W=\sum_iw_i$, and let $w_{(i)}$
+list the weights in decreasing order, padded by zeros to at least $d$.
+\begin{theorem}\label{t:main}
+The attainable logarithmic singular spectra of $P$ are the spectra of
+real weighted frame operators $\sum_i w_i v_i v_i^\mathsf{T}$,
+$\|v_i\|=1$, shifted by $-W$. In particular
+\begin{align}
+  \max_{\{u_i\}} \smin(P)&=\exp(-W+\theta),\\
+  \theta&=\min_{0\le k<d}\frac{W-\sum_{i=1}^{k}w_{(i)}}{d-k}.
+  \label{eq:opt}
+\end{align}
+An isotropic singular spectrum is attainable iff
+$\max_i w_i\le W/d$, with the empty maximum interpreted as zero.
+\end{theorem}
+\begin{proof}
+Normalize each positive-strength factor to
+$A=I+(e^w-1)uu^\mathsf{T}$. If $B$ is a partial normalized product, its
+updated Gram satisfies
+\begin{equation}
+ (AB)^\mathsf{T}(AB)= D+(e^{2w}-1)B^\mathsf{T}uu^\mathsf{T}B,
+ \qquad D=B^\mathsf{T}B .
+ \label{eq:gram}
+\end{equation}
+Here $\det A=e^w$, so the Gram determinant is multiplied by $e^{2w}$.
+A positive rank-one update interlaces: for decreasing spectra $\beta$
+(new) and $\alpha$ (old),
+$\beta_1\ge\alpha_1\ge\beta_2\ge\cdots\ge\beta_d\ge\alpha_d$.
+Conversely interlacing suffices for a positive rank-one update.
+For strict interlacing, the characteristic-polynomial quotient is
+$1-\sum_j c_j/(z-\lambda_j)$, where the old eigenvalues $\lambda_j$
+are distinct and $c_j\ge0$ by the alternating-root sign rule. The
+matrix determinant lemma gives the update $D+qq^\mathsf{T}$ with
+squared eigenbasis coordinates $c_j$. For weak interlacing, perturb
+the two alternating spectra to strict interlacing and let the
+perturbation tend to zero. The squared norms of the witnesses are
+the trace increments and hence bounded. A converging subsequence
+and continuity of the characteristic polynomial give the weak
+interlacing result, including repeated eigenvalues.
+
+If the interlaced new Gram spectrum has the required determinant ratio,
+then $q^\mathsf{T}D^{-1}q=e^{2w}-1$. For $w>0$ the vector
+$u=B^{-\mathsf{T}}q/\sqrt{e^{2w}-1}$ is unit and realizes the update in
+Eq.~\eqref{eq:gram}. For $w=0$ the update is the identity. Taking half-logs
+preserves each interlacing inequality and converts the determinant
+increment to a trace increment $w$. The same rank-one converse then
+identifies the resulting transitions with those of adding
+$wvv^\mathsf{T}$ to an additive frame operator. Both processes start
+with the zero logarithmic or additive spectrum. This proves equality
+of the full final spectrum sets and gives a mathematical realization
+from additive eigensteps (with compactness in degenerate cases).
+
+By real Schur--Horn (see the frame formulation in Ref.~\cite{Cahill}),
+the decreasing frame spectrum, padded with zeros, majorizes the
+weights and has the same total $W$. Therefore its smallest coordinate
+is at most every tail mean in Eq.~\eqref{eq:opt}. Choose the smallest
+minimizer $k$. Comparing adjacent tail means gives
+$w_{(k)}\ge\theta\ge w_{(k+1)}$; at the left endpoint omit the first
+condition, and at $k=d-1$ the second follows directly from the definition
+of that tail mean. The spectrum with first $k$ entries $w_{(i)}$ and
+remaining entries $\theta$ has the required total and majorizes the
+weights: through $k$ the prefixes agree, later each remaining weight is
+at most $\theta$, and beyond $d$ the spectrum already has sum $W$.
+Thus it is attainable. Removing the normalization yields the result.
+For the isotropic condition, majorization of the weights by the flat
+spectrum is equivalent to its first prefix condition. A projective
+factor makes the product singular.
+\end{proof}
+Separately, in $d>1$, if a prescribed factor is projective ($\eta_i=0$),
+the worst-direction retention is zero for every schedule.
+
+
+\input{active-defect.tex}
+\section{Restricted axes}
+\begin{proposition}[Two measurements]
+In three dimensions the least singular value of two factors with transverse
+coefficients $\eta_1,\eta_2$ is $\eta_1\eta_2$ at every angle. For
+$c=|u_1^\mathsf{T}u_2|$ the other two squared singular values are the
+roots of $z^2-Tz+\eta_1^2\eta_2^2$, where
+$T=\eta_1^2+\eta_2^2+(1-\eta_1^2)(1-\eta_2^2)c^2$.
+\end{proposition}
+\begin{proof}
+A common normal attains the product lower bound. On a two-plane
+containing both axes the planar determinants multiply and expanding
+$\operatorname{tr}(M_1^2M_2^2)$ gives $T$. In the parallel case any
+plane containing the axis gives the same formula.
+\end{proof}
+
+
+\begin{proposition}[Cartesian scheduling]\label{p:cartesian}
+Restrict to the $d$ coordinate axes and let $L_j$ be the sum of weights
+assigned to axis $j$. For any assignment, retention is
+$\exp(-W+\min_jL_j)$. For equal weights $w$, the optimum is
+$\exp[-nw+w\lfloor n/d\rfloor]$.
+\end{proposition}
+\begin{proof}
+All factors are diagonal, and their product has entries $e^{-W+L_j}$.
+For equal weights, the smallest count is at most $\lfloor n/d\rfloor$
+and balanced counts attain that value. For integral weights in $d=3$ an
+exact optimizer tracks the reachable load pairs $(x,y)$, initialized at
+$(0,0)$. A weight $w$ updates the set by its union with translates by
+$(w,0)$ and $(0,w)$. The third load is the total processed weight minus $x+y$.
+Removing or prepending the first assignment proves the recurrence in both
+directions. The backward pass returns an assignment exactly when the
+target pair is reachable, and preserves the weights in order.
+\end{proof}
+
+\begin{proposition}[Nearly coplanar axes]\label{p:tilt}
+In dimension $3$, let $g=\prod_i\eta_i$ and $\delta\ge0$. Suppose a unit $x$ satisfies
+$|u_i^\mathsf{T}x|\le\delta$ at all stages. Then
+\begin{equation}
+ g\le\smin(P)\le
+ \sqrt{[g+(1-g)\delta^2]^2+(1-g)^2\delta^2}.
+ \label{eq:tilt}
+\end{equation}
+In particular, exactly coplanar axes in $d=3$ give retention $g$,
+and for fixed $g>0$ the maximal improvement allowed by this bound is
+$O(\delta^2)$. The quadratic order is attained by a three-step example.
+\end{proposition}
+\begin{proof}
+Each $M_i$ has least singular value $\eta_i$ and operator norm at most
+one, which proves the lower bound. Let $v_i=P_ix$ be the output after
+$i$ stages and $g_i$ the prefix product. Comparing $M_i$ to $\eta_i I$
+on the initial direction and telescoping gives
+$\|v_i-g_ix\|\le\delta\sum_{j\le i}(1-\eta_j)g_{j-1}
+=\delta(1-g_i)$, since suffix products contract.
+Write $v_i=r_i x+q_i$ with $q_i\perp x$, so
+$\|q_i\|\le\delta(1-g_i)$. Using the telescoping estimate before projecting
+gives the sharper control
+$|u_i^\mathsf{T}v_{i-1}|\le
+\|v_{i-1}-g_{i-1}x\|+g_{i-1}|u_i^\mathsf{T}x|\le\delta$.
+Thus $|r_i-\eta_i r_{i-1}|\le(1-\eta_i)\delta^2$, and the scalar
+recurrence gives $|r_n-g|\le(1-g)\delta^2$.
+Apply $\smin(P)\le\|Px\|$.
+For $g=0$ the exact value is zero by the preceding rank argument.
+\end{proof}
+
+The three-step construction below shows that the quadratic order is
+attainable for each fixed $0<\eta<1$ and gives the optimal coefficient
+within the exactly specified equal-strength three-step family.
+
+For four measurements with $\eta=1/8$, Cartesian scheduling gives
+$1/512$; Eq.~\eqref{eq:opt} gives $1/256$ for free axes. The free-axis
+value is physically attainable by the eigenstep construction in
+Theorem~\ref{t:main}. The example separates the two control models
+without assuming a common singular basis across the factors.
+
+\section{Sharp laws for constrained measurement axes}
+\input{tilt-results.tex}
+\section{Exact constrained physical value}
+\input{frontier-results.tex}
+\input{optimization-extension.tex}
+\input{exact-planar-value.tex}
+\input{radical-free-value.tex}
+\section{Proof-producing physical optimization}
+\input{finite-certificates.tex}
+\input{scalable-certificates.tex}
+\input{adaptive-compiler.tex}
+\section{Optimal certificate trees and verified search}
+\input{evolution-optimality.tex}
+\input{scalable-duality.tex}
+\input{unified-memo.tex}
+\section{Complexity and exact dual optimization}
+\input{reachable-bit-duality.tex}
+\input{exact-lp-arithmetic.tex}
+\input{verified-sparse-optimization.tex}
+\input{strong-dual-bit-pipeline.tex}
+\input{binary-operation-model.tex}
+\input{binary-control-memory.tex}
+\input{determinant-aware-dual.tex}
+\input{executable-cap-stream.tex}
+\input{explicit-control-cost.tex}
+\input{single-pass-metrics.tex}
+\input{primal-decision.tex}
+\input{tight-dual.tex}
+\input{boolean-gates.tex}
+\section{Decoding and verification}
+For a terminal observation $y=Pr+e$, $\|r\|\le1$, $\|e\|\le\epsilon$ with $\epsilon\ge0$,
+the exact deterministic minimax reconstruction error is
+$\min(1,\epsilon/\smin(P))$ for invertible $P$. The inverse estimator
+and the zero estimator give the two upper bounds; two antipodal
+vectors of length $\min(1,\epsilon/\smin(P))$ along a weakest right
+singular direction can produce the same observation $y=0$. If $P$ is
+singular, unit antipodes in its kernel give error one. This statement
+does not quantify finite-copy tomography, and the error bound assumes
+that a terminal vector readout has been calibrated.
+
+The claim map pairs the mathematical statements and numerical examples
+with exact Lean declaration types. The certificates include the positive
+Kraus square roots, trace-distance threshold on complex density states,
+spectral equivalence for the actual ordered product, exact Cartesian
+recurrence, near-plane and finite-tilt bounds, and deterministic terminal
+minimax error. Empty schedules retain all signal; projective schedules
+fall under the separate zero-gain endpoint. The finite-tilt results do not
+assume access to measurement outcomes or to a different input model.
+
+\section{Conclusion}
+The same qubit state dimension and invertibility can conceal large
+differences in the weakest surviving signal. Free axis control has
+a computable spectral benchmark; Cartesian and nearly planar controls
+depart from it in different ways. For three equal strengths the interior is characterized exactly by a
+polynomial feasibility test and a greatest endpoint, with strictly
+necessary tilt bounds. An explicit sufficient bound gives a complementary guarantee,
+and the active cap and strict equicorrelation obstruction constrain
+the optimizing geometry. The cap equality yields a canonical two-coordinate
+maximization, including a separate endpoint and a radical-free
+polynomial test for its whole attainable interval, while the equicorrelation
+subproblem admits a unique secular root. The endpoint has an explicit six-candidate test, and each interior
+fiber has at most eleven candidates. Quantitative schedule stability and
+an explicit cap mesh give certified global value enclosures of vanishing width.
+For rational attenuation and squared tilt, finite strict lower and upper
+checks certify rational enclosures of arbitrary precision. One concrete
+physical instance has a kernel-certified normalized enclosure of width
+$3\cdot10^{-8}$, using exact dyadic Bernstein subdivision.
+Factorized certificate search preserves success and minimizes the bounded
+interval width, while uniform parameter stability transports enclosures.
+The physical compiler and adaptive certificate search are now fully linked
+to actual density-state retention with a certified magnitude bound.
+An exact certificate-evolution law, all-axis minimum-leaf search,
+compact physical compilation, two-parameter planar lower search and
+explicit rational robustness of actual upper trees strengthen the
+proof-producing architecture. Certified lower bounds, budget pruning and canonical normalized
+memoization now accelerate the search without changing its mathematical result.
+The exact finite-location optimizer now has an attained rational dual certificate of explicitly bounded height and support. Its finite automatic discovery rule is integrated with the physical search and an unconditional declared charge bound, including the proposer's own primal materialization and visited-prefix arithmetic. The global declared array/list and binary-operation envelope accounts for the explicitly modeled coordinate, geometry, certificate, Cramer, score, cache-key computations and changing-budget control. The explicit serialized cache has exact recovery and payload lengths. Native allocation, copying and unmodeled execution overhead remain outside the declared charge model. The exact active-axis rank law identifies when the product baseline is attained, and the quantitative weighted frame bound gives a computable lower estimate. At fixed locations, tight-support Cramer discovery avoids enumeration of denominator values, while direct exact decisions eliminate the need for witness search; the certificate service remains available independently. Boolean gate-event models refine two selected arithmetic kernels, not the complete pipeline.
+A complete algebraic elimination of the remaining interior parameter
+and more general axis constraints remain open design questions.
+
+\paragraph{Code and data availability.}
+No experimental measurements were collected. The full formal source, pinned dependencies, exact-arithmetic benchmark scripts and results, two extension build logs, claim-to-declaration map and transitive axiom audit accompany this private author-review package. A persistent reviewer-accessible archive and final repository identifier must be established after author consent and before submission; code and data availability will be updated accordingly.
+
+\paragraph{Conflicts of interest.}
+Pending confirmation by the human authors. Funding, contribution statements and corresponding-author details are likewise to be confirmed before external submission.
+
+\paragraph{AI Use Disclosure.}
+OpenAI ChatGPT/Dot research assistants, with the functional Astra proof and review agents, assisted theorem-discovery suggestions, proof strategies, Lean formalization, exact-arithmetic checking, literature screening and manuscript drafting. Individual model/version identifiers are not fully recorded and require confirmation where available; no model/version is invented. The resulting proof terms were checked by Lean 4.36.0 using the pinned Mathlib environment, with two strict extension builds, transitive axiom audit and independent exact numerical tests. These checks do not replace independent human mathematical and bibliographic review; the authors must critically review and approve the scientific assertions and accept responsibility before submission. No AI system is an author. This disclosure is a private review draft, not an attestation of completed human review.
+
+\clearpage
+\begin{thebibliography}{14}
+\bibitem{Klyachko} A. A. Klyachko, Random walks on symmetric spaces and
+inequalities for matrix spectra, Linear Algebra Appl. \textbf{319}, 37 (2000),
+\href{https://doi.org/10.1016/S0024-3795(00)00219-6}{doi:10.1016/S0024-3795(00)00219-6}.
+\bibitem{Cahill} J. Cahill, M. C. Fickus, D. G. Mixon, M. J. Poteet,
+and N. K. Strawn, Constructing finite frames of a given spectrum and set of
+lengths, Appl. Comput. Harmon. Anal. \textbf{35}, 52--73 (2013),
+\href{https://doi.org/10.1016/j.acha.2012.08.001}{doi:10.1016/j.acha.2012.08.001}.
+\bibitem{Silva} R. Silva, N. Gisin, Y. Guryanova, and S. Popescu,
+Multiple observers can share the nonlocality of half of an entangled pair
+by using optimal weak measurements, Phys. Rev. Lett. \textbf{114}, 250401
+(2015), \href{https://doi.org/10.1103/PhysRevLett.114.250401}{doi:10.1103/PhysRevLett.114.250401}.
+\bibitem{Mohan} K. Mohan, A. Tavakoli, and N. Brunner, Sequential random
+access codes and self-testing of quantum measurement instruments,
+New J. Phys. \textbf{21}, 083034 (2019),
+\href{https://arxiv.org/abs/1905.06726}{arXiv:1905.06726}.
+\bibitem{IbarrondoSanz} R. Ibarrondo and M. Sanz, Contraction and expansion
+values of quantum channels, \href{https://arxiv.org/abs/2607.04950}{arXiv:2607.04950}.
+\bibitem{Arrowhead} N. Jakov\v{c}evi\'c Stor, I. Slapni\v{c}ar,
+and J. L. Barlow, Accurate eigenvalue decomposition of
+arrowhead matrices and applications, \href{https://arxiv.org/abs/1302.7203}{arXiv:1302.7203}.
+\bibitem{BPR} S. Basu, R. Pollack, and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed. (Springer, 2006),
+\href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+\bibitem{Piyavskii} S. A. Piyavskii, An algorithm for finding the
+absolute extremum of a function, USSR Comput. Math. Math. Phys.
+\textbf{12}, 57--67 (1972),
+\href{https://doi.org/10.1016/0041-5553(72)90115-2}{doi:10.1016/0041-5553(72)90115-2}.
+\bibitem{Shubert} B. O. Shubert, A sequential method seeking the
+global maximum of a function, SIAM J. Numer. Anal. \textbf{9},
+379--388 (1972), \href{https://doi.org/10.1137/0709036}{doi:10.1137/0709036}.
+\bibitem{TitiGarloff} J. Titi and J. Garloff, Matrix methods for the
+tensorial Bernstein form, Appl. Math. Comput. \textbf{346}, 254--271 (2019),
+\href{https://doi.org/10.1016/j.amc.2018.08.049}{doi:10.1016/j.amc.2018.08.049}.
+\bibitem{MunozNarkawicz} C. Mu\~noz and A. Narkawicz, Formalization of a
+representation of Bernstein polynomials and applications to global
+optimization, J. Autom. Reason. \textbf{51}, 151--196 (2013),
+\href{https://shemesh.larc.nasa.gov/fm/pvs/Bernstein/}{NASA PVS Bernstein library}.
+\bibitem{Aglin2020} G. Aglin, S. Nijssen, and P. Schaus,
+Learning optimal decision trees using caching branch-and-bound search,
+Proc. AAAI Conf. Artif. Intell. \textbf{34}, 3146--3153 (2020),
+\href{https://doi.org/10.1609/aaai.v34i04.5711}{doi:10.1609/aaai.v34i04.5711}.
+\bibitem{BronKerbosch} C. Bron and J. Kerbosch, Algorithm 457: Finding all cliques of an undirected graph, Commun. ACM \textbf{16}, 575--577 (1973), \href{https://doi.org/10.1145/362342.362367}{doi:10.1145/362342.362367}.
+\bibitem{ApplegateExact} D. L. Applegate, W. Cook, S. Dash, and D. G. Espinoza, Exact solutions to linear programming problems, Oper. Res. Lett. \textbf{35}, 693--699 (2007), \href{https://doi.org/10.1016/j.orl.2006.12.010}{doi:10.1016/j.orl.2006.12.010}.
+\bibitem{DvorakKolmogorov2026} M. Dvo\v{r}\'ak and V. Kolmogorov, Duality theory in linear optimization and its extensions -- formally verified, Ann. Formalized Math. \textbf{2}, afm:14253 (2026), \href{https://doi.org/10.46298/afm.14253}{doi:10.46298/afm.14253}.
+\bibitem{LeanLP} leanprover, LP: Linear programming in Lean 4, \url{https://github.com/leanprover/lp} (accessed December 22, 2026).
+\bibitem{OpenAILP380} OpenAI, Strongly polynomial-time linear programming: scope of Lean formalization, family 380 (2026), \url{https://github.com/openai/math/blob/main/lean/docs/380.md}.
+\bibitem{Hadamard1893} J. Hadamard, R\'esolution d\'une question relative aux d\'eterminants, Bull. Sci. Math. (2) \textbf{17}, 240--246 (1893).
+\bibitem{BertotMagaudZimmermann2002} Y. Bertot, N. Magaud, and P. Zimmermann, A proof of GMP square root (2002), \url{https://publis.icube.unistra.fr/docs/2141/hal.pdf}.
+\bibitem{BovingBitblast} H. B\"oving et al., Interactive bit vector reasoning using verified bitblasting, OOPSLA (2025), \href{https://2025.splashcon.org/details/OOPSLA/192/Interactive-Bit-Vector-Reasoning-using-Verified-Bitblasting}{conference record}.
+\bibitem{PolyAdd} R. Drechsler, PolyAdd: Polynomial formal verification of adder circuits, 24th International Symposium on Design and Diagnostics of Electronic Circuits and Systems (DDECS), 2021, \href{https://arxiv.org/abs/2009.03242}{arXiv:2009.03242}.
+\end{thebibliography}
+\end{document}
+
