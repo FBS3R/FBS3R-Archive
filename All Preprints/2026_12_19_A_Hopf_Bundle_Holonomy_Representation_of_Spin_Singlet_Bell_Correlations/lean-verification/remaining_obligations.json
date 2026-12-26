@@ -1,0 +1,192 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "obligations": [
+    {
+      "id": "REPLAY",
+      "statement": "Replay prior pinned project and preserve exact source/log provenance",
+      "depends_on": [],
+      "status": "KERNEL_VERIFIED",
+      "checked_declarations": [],
+      "scope_or_next_step": "Pin retained; fresh replay and clean extension logs included."
+    },
+    {
+      "id": "TOPOLOGY",
+      "statement": "Topology/fundamental-group claims, including smooth manifold boundary",
+      "depends_on": [],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.GlobalHopf.compact_spinors",
+        "HopfBell.GlobalHopf.compact_directions"
+      ],
+      "scope_or_next_step": "Compactness checked. Need manifold boundary, simple connectedness and specific π₁ statements for these spaces."
+    },
+    {
+      "id": "ORBIT",
+      "statement": "Surjective continuous Bloch map identifies unit phase orbits",
+      "depends_on": [],
+      "status": "KERNEL_VERIFIED",
+      "checked_declarations": [
+        "HopfBell.GlobalHopf.continuous_project",
+        "HopfBell.GlobalHopf.project_surjective",
+        "HopfBell.GlobalHopf.circle_fiber_iff"
+      ],
+      "scope_or_next_step": "Concrete normalized-spinor model."
+    },
+    {
+      "id": "BUNDLE",
+      "statement": "Equivariant north/south local trivializations and quotient-projective identification",
+      "depends_on": [
+        "ORBIT"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.GlobalHopf.project_quotient",
+        "HopfBell.GlobalHopf.north_circle_chart_projection",
+        "HopfBell.GlobalHopf.south_circle_chart_projection",
+        "HopfBell.GlobalHopf.rayHomeomorph_mk"
+      ],
+      "scope_or_next_step": "Topological principal-circle data and normalized-ray space proved. Residual: equivalence with a separately defined projective space and smooth bundle instance."
+    },
+    {
+      "id": "CONNECTION",
+      "statement": "Global connection from pullbacks and transition compatibility",
+      "depends_on": [
+        "BUNDLE"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.Geometry.berry_vertical_generator",
+        "HopfBell.Geometry.berry_constant_phase_invariant",
+        "HopfBell.Geometry.berry_horizontal_split",
+        "HopfBell.BerryCharts.south_transition",
+        "HopfBell.BerryCharts.south_curvature"
+      ],
+      "scope_or_next_step": "Ambient Berry form and compatible chart coefficients proved. Need intrinsic smooth differential form/connection and curvature integration framework."
+    },
+    {
+      "id": "LUNE",
+      "statement": "Actual oriented piecewise smooth meridian boundary with area 2w, including both endpoints",
+      "depends_on": [],
+      "status": "KERNEL_VERIFIED",
+      "checked_declarations": [
+        "HopfBell.MeridianTransport.loop_closed",
+        "HopfBell.MeridianTransport.loop_continuous",
+        "HopfBell.MeridianTransport.oriented_area_jacobian",
+        "HopfBell.MeridianTransport.chart_interior_injective",
+        "HopfBell.Geometry.bell_lune_area"
+      ],
+      "scope_or_next_step": "Concrete oriented meridian model with coordinate area. No canonical choice of loop for each pair asserted."
+    },
+    {
+      "id": "LIFT",
+      "statement": "Continuous piecewise horizontal lift with inverse endpoint phase and uniqueness",
+      "depends_on": [
+        "LUNE"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.MeridianTransport.loopLift_continuous",
+        "HopfBell.MeridianTransport.loopLift_horizontal",
+        "HopfBell.MeridianTransport.loop_projects",
+        "HopfBell.MeridianTransport.endpoint_multiplier",
+        "HopfBell.ScalarTransport.scalarTransport_unique"
+      ],
+      "scope_or_next_step": "Explicit global-by-pieces meridian lift and scalar uniqueness in one chart. Need regularity of phase comparing arbitrary competing lifts, constancy on open arms, and gluing at the poles."
+    },
+    {
+      "id": "LUNE_REP",
+      "statement": "Singlet representation by actual meridian transport with explicit sign convention",
+      "depends_on": [
+        "LIFT"
+      ],
+      "status": "KERNEL_VERIFIED",
+      "checked_declarations": [
+        "HopfBell.singlet_equals_meridian_endpoint",
+        "HopfBell.singlet_equals_horizontal_meridian",
+        "HopfBell.regularized_lune_converges_to_meridian",
+        "HopfBell.meridian_equal_settings",
+        "HopfBell.meridian_opposite_settings"
+      ],
+      "scope_or_next_step": "Endpoint of the displayed actual horizontal lift, and its inverse under the manuscript convention. Not an arbitrary-loop theorem."
+    },
+    {
+      "id": "SOLID_ANGLE",
+      "statement": "Spanning surfaces, area form and integer degree ambiguity defining geometric solid angle",
+      "depends_on": [],
+      "status": "NOT_FORMALIZED",
+      "checked_declarations": [],
+      "scope_or_next_step": "Construct oriented admissible spanning surfaces or chains and prove that the difference of area integrals is 4π times an integer. Periodicity of scalar exponentials alone cannot do this."
+    },
+    {
+      "id": "GLOBAL_STOKES",
+      "statement": "Patched global flux formula and loop/gauge independence",
+      "depends_on": [
+        "CONNECTION",
+        "SOLID_ANGLE"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.Geometry.chart_rectangle_stokes",
+        "HopfBell.ScalarTransport.scalarTransport_gauge",
+        "HopfBell.ScalarTransport.scalarTransport_gauge_winding",
+        "HopfBell.ScalarTransport.scalarTransport_comp",
+        "HopfBell.ScalarTransport.scalarTransport_reverse"
+      ],
+      "scope_or_next_step": "For arbitrary admissible curves: define patchwise parallel transport, prove subdivision and gauge independence, then Stokes with compatible local curvature and overlap winding."
+    },
+    {
+      "id": "CHERN",
+      "statement": "Topological first Chern class and positive orientation/curvature identification",
+      "depends_on": [
+        "CONNECTION"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.Clutching.circleTransition_winding_iff",
+        "HopfBell.Clutching.coordinate_flux_eq_circle_winding"
+      ],
+      "scope_or_next_step": "Identify the winding with an independently defined c₁ of the associated complex line bundle, with orientation."
+    },
+    {
+      "id": "CHARGE",
+      "statement": "Integer tensor/dual bundles and scaled curvature linked to scalar rigidity",
+      "depends_on": [
+        "CHERN"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.Clutching.circleTransition_tensor",
+        "HopfBell.Clutching.circleTransition_dual",
+        "HopfBell.Clutching.north_curvature",
+        "HopfBell.Clutching.south_curvature",
+        "HopfBell.meridian_endpoint_power_eq_flux",
+        "HopfBell.meridian_endpoint_power_rigidity"
+      ],
+      "scope_or_next_step": "Construct global clutching line bundles, tensor/dual isomorphisms and induced transport. Powers of a proved multiplier and transition laws are not those constructions."
+    },
+    {
+      "id": "PAULI",
+      "statement": "General Pauli multiplication identity and spectrum",
+      "depends_on": [],
+      "status": "KERNEL_VERIFIED",
+      "checked_declarations": [
+        "HopfBell.Pauli.observable_product",
+        "HopfBell.Pauli.observable_dichotomic_spectrum"
+      ],
+      "scope_or_next_step": "Characteristic determinant certifies both roots precisely."
+    },
+    {
+      "id": "FS",
+      "statement": "Intrinsic projective metric identification",
+      "depends_on": [
+        "BUNDLE"
+      ],
+      "status": "PARTIALLY_FORMALIZED",
+      "checked_declarations": [
+        "HopfBell.FubiniStudy.overlap_norm_sq",
+        "HopfBell.FubiniStudy.fs_half_angle"
+      ],
+      "scope_or_next_step": "Construct the intrinsic projective metric and prove its relation to the normalized-ray quotient."
+    }
+  ]
+}

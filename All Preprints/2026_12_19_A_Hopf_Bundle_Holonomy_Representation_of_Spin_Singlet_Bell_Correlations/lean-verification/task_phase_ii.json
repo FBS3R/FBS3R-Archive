@@ -1,0 +1,393 @@
+
+{
+  "task": {
+    "id": "PREECE_BATENIN_HOPF_BELL_LEAN4_PHASE_II",
+    "mode": "execute",
+    "priority": "high",
+    "orchestrator": "DOT",
+    "agent_model": "Astra",
+    "type": "continuation_of_formal_mathematical_verification",
+    "objective": "Complete all unresolved mathematical proof obligations identified during Phase I and achieve full Lean 4 kernel verification of the original preprint wherever mathematically justified."
+  },
+  "input": {
+    "project_archive": "Preece_Batenin_Hopf_Bell_Lean4_Verification(1).zip",
+    "verification_report": "VERIFICATION_REPORT(1).md",
+    "authoritative_source": "source.tex",
+    "source_sha256": "0a83d0bd6eeb25b626faa8bd22ea0467f5d8a9a38920902ec17650760f78ad23",
+    "read_all_existing_lean_modules": true,
+    "read_traceability_records": true,
+    "read_independent_review": true,
+    "read_previous_axiom_audit": true,
+    "read_previous_build_logs": true
+  },
+  "baseline": {
+    "status": "PARTIALLY_VERIFIED",
+    "lean_version": "4.19.0",
+    "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "audited_public_declarations": 106,
+    "verified_claim_groups": 9,
+    "partially_formalized_claim_groups": 8,
+    "not_formalized_claim_groups": 1,
+    "outside_formal_scope_claim_groups": 2,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "preserve_all_verified_results": true,
+    "preserve_original_archive": true,
+    "rebuild_baseline_before_extension": true
+  },
+  "orchestration": {
+    "delegate_to_astra_agents": true,
+    "parallelize_independent_proof_obligations": true,
+    "prioritize_global_geometric_dependencies": true,
+    "allow_agents_to_develop_auxiliary_mathematics": true,
+    "allow_alternative_equivalent_formalizations": true,
+    "require_proof_of_equivalence_to_source": true,
+    "require_independent_adversarial_review": true,
+    "iterate_until_proofs_compile_or_precise_blockers_are_identified": true,
+    "continue_other_modules_when_one_module_is_blocked": true,
+    "avoid_repeating_completed_phase_one_work": true
+  },
+  "formalization_policy": {
+    "allow_sorry": false,
+    "allow_admit": false,
+    "allow_custom_unproved_axioms": false,
+    "allow_unverified_placeholders": false,
+    "allow_circular_definitions": false,
+    "allow_circular_proofs": false,
+    "allow_silent_theorem_weakening": false,
+    "allow_undisclosed_additional_hypotheses": false,
+    "allow_numerical_evidence_as_proof": false,
+    "allow_standard_lean_foundational_axioms": true,
+    "allow_proved_local_auxiliary_libraries": true,
+    "allow_constructive_specialized_geometry": true,
+    "require_actual_kernel_verification": true,
+    "require_transitive_axiom_audit": true,
+    "preserve_source_quantifiers": true,
+    "preserve_source_scope": true,
+    "preserve_original_preprint": true
+  },
+  "agents": [
+    {
+      "id": "ASTRA_II_00",
+      "role": "Baseline audit and unresolved obligation inventory",
+      "tasks": [
+        "Extract and rebuild the Phase I project.",
+        "Verify the source SHA-256 hash.",
+        "Confirm all previously audited declarations.",
+        "Read the complete original manuscript.",
+        "Identify every unresolved claim in the traceability records.",
+        "Convert every missing mathematical result into an explicit proof obligation.",
+        "Construct a dependency graph for all remaining obligations.",
+        "Distinguish mathematical gaps from missing formal library infrastructure.",
+        "Assign unresolved obligations to specialized agents."
+      ],
+      "outputs": [
+        "PHASE_II_BASELINE.md",
+        "remaining_obligations.json",
+        "phase_ii_dependency_graph.json"
+      ]
+    },
+    {
+      "id": "ASTRA_II_01",
+      "role": "Global Hopf principal bundle",
+      "priority": "critical",
+      "tasks": [
+        "Extend the existing normalized spinor and Hopf projection definitions.",
+        "Construct the global Hopf principal U(1) bundle over S2.",
+        "Prove continuity of the projection and phase action.",
+        "Prove freeness of the phase action.",
+        "Prove transitivity of the action on each fiber.",
+        "Construct northern and southern local trivializations.",
+        "Prove continuity and compatibility of the trivializations.",
+        "Formalize the quotient of S3 by the U(1) action.",
+        "Establish the topological identification of CP1 with S2.",
+        "Verify all remaining topological assertions explicitly stated in the manuscript."
+      ],
+      "acceptance_condition": "A genuine global principal bundle or an explicitly proved equivalent construction, not merely an algebraic fiber characterization."
+    },
+    {
+      "id": "ASTRA_II_02",
+      "role": "Global Berry connection and chart compatibility",
+      "priority": "critical",
+      "tasks": [
+        "Reuse the verified northern-chart Berry coefficients.",
+        "Construct the complementary southern-chart section.",
+        "Derive its connection form directly from the spinor section.",
+        "Define and verify the transition function on the chart overlap.",
+        "Prove the gauge transformation law for the connection.",
+        "Prove compatibility of local connection forms.",
+        "Establish regularity at the appropriate poles.",
+        "Construct the global connection on the Hopf bundle.",
+        "Prove that the local curvature forms define one global curvature form.",
+        "Verify the normalization and orientation conventions."
+      ],
+      "acceptance_condition": "The connection must be globally defined through compatible local data, with all required compatibility conditions proved."
+    },
+    {
+      "id": "ASTRA_II_03",
+      "role": "Parallel transport and horizontal lifts",
+      "priority": "critical",
+      "tasks": [
+        "Define horizontal tangent vectors using the Berry connection.",
+        "Define horizontal lifts of admissible base paths.",
+        "Derive the scalar transport differential equation.",
+        "Prove existence and uniqueness for the relevant path classes.",
+        "Construct explicit transport solutions where possible.",
+        "Prove compatibility of transport across chart transitions.",
+        "Prove composition of transport along concatenated paths.",
+        "Prove the inverse transport law under path reversal.",
+        "Define closed-loop holonomy from horizontal transport.",
+        "Prove gauge invariance of closed-loop holonomy.",
+        "Prove independence from the initial choice of fiber representative."
+      ],
+      "acceptance_condition": "Holonomy must be derived from actual horizontal transport, not defined as the desired curvature-flux exponential."
+    },
+    {
+      "id": "ASTRA_II_04",
+      "role": "Global Stokes theorem and Bell-lune holonomy",
+      "priority": "critical",
+      "tasks": [
+        "Reuse the verified coordinate Stokes identity.",
+        "Reuse the verified regularized boundary-integral limit.",
+        "Construct the actual meridian-lune boundary as a piecewise smooth closed path.",
+        "Handle pole crossings using compatible local trivializations.",
+        "Construct horizontal transport along each boundary segment.",
+        "Prove the required transition and endpoint identities.",
+        "Establish the relation between the regularized boundary limit and transport along the actual boundary.",
+        "Prove the curvature-flux representation of the global holonomy.",
+        "Prove independence from admissible spanning-surface choices.",
+        "Verify the oriented spherical-lune area formula.",
+        "Handle theta = 0 and theta = pi separately when necessary.",
+        "Establish the full geometric holonomy representation of the singlet correlation."
+      ],
+      "alternative_strategies": [
+        "Construct explicit horizontal lifts along meridian segments.",
+        "Compute transition phases at chart crossings.",
+        "Use path concatenation and gauge compatibility.",
+        "Use a specialized constructive proof for the Hopf bundle.",
+        "Use a general holonomy-curvature theorem only if its hypotheses and proof dependencies are fully established."
+      ],
+      "acceptance_condition": "The actual global transport along the prescribed lune boundary must be related by proof to the curvature-flux phase."
+    },
+    {
+      "id": "ASTRA_II_05",
+      "role": "Chern class and topological charge",
+      "priority": "critical",
+      "tasks": [
+        "Reuse the verified normalized curvature integral.",
+        "Formalize the transition function on the equatorial overlap.",
+        "Define and prove the relevant winding number.",
+        "Establish the integer topological charge of the Hopf bundle.",
+        "Prove the identification of the normalized curvature integral with the first Chern number.",
+        "Construct integer tensor powers of the associated complex line bundle.",
+        "Construct dual bundles for negative charges.",
+        "Handle the trivial charge q = 0.",
+        "Derive the induced connection on tensor powers and dual bundles.",
+        "Prove curvature scaling F_q = qF.",
+        "Prove holonomy scaling for every integer charge.",
+        "Derive the charged Bell kernel from the actual charged bundle geometry.",
+        "Connect the resulting geometric theorem to both existing rigidity proofs."
+      ],
+      "acceptance_condition": "The integer parameter q must be related to genuine bundle topology, rather than introduced only as a parameter in a cosine function."
+    },
+    {
+      "id": "ASTRA_II_06",
+      "role": "Orientation and sign convention audit",
+      "tasks": [
+        "Inspect the original Berry connection convention A = -i times the spinor inner product with its differential.",
+        "Derive the sign of the horizontal transport equation.",
+        "Compare the transport holonomy with the positive exponential used in the manuscript.",
+        "Determine the precise relationship between holonomy and inverse holonomy.",
+        "Formalize path orientation reversal.",
+        "Formalize complex conjugation and inverse phase identities.",
+        "Prove invariance of the real correlation kernel under holonomy inversion.",
+        "Prove that charge-sign degeneracy is unaffected.",
+        "Document any required convention clarification in a separate author note."
+      ],
+      "constraints": [
+        "Do not silently modify the source.",
+        "Do not conceal a sign discrepancy.",
+        "Do not treat an unproved convention change as a theorem.",
+        "Distinguish an exact source theorem from a corrected or convention-adjusted theorem."
+      ],
+      "output": "ORIENTATION_AND_CONVENTIONS.md"
+    },
+    {
+      "id": "ASTRA_II_07",
+      "role": "Residual mathematical claims",
+      "tasks": [
+        "Review every partially formalized claim group from Phase I.",
+        "Review every claim group previously marked not formalized.",
+        "Complete missing Fubini-Study geometric identifications.",
+        "Complete any unresolved gauge and rotational invariance statements.",
+        "Complete all remaining appendix identities.",
+        "Verify all required limiting and degenerate cases.",
+        "Formalize geometric loop equivalence only to the extent asserted by the manuscript.",
+        "Do not introduce a stronger geometric uniqueness claim absent from the source.",
+        "Separate dynamical Noether claims from established algebraic symmetry.",
+        "Formalize conditional Noether statements if their required dynamical assumptions are explicitly supplied."
+      ],
+      "acceptance_condition": "Every unresolved source claim must receive a proof or a precise documented explanation of why it remains outside the verified scope."
+    },
+    {
+      "id": "ASTRA_II_08",
+      "role": "Independent geometric proof review",
+      "independent": true,
+      "tasks": [
+        "Review the complete global Hopf bundle construction.",
+        "Review local trivializations and transition functions.",
+        "Review the global connection construction.",
+        "Review horizontal lift existence and uniqueness.",
+        "Review the actual meridian-lune transport.",
+        "Verify that a latitude has not been substituted for the lune boundary without proof.",
+        "Review the global curvature-flux theorem.",
+        "Review the topological Chern-class identification.",
+        "Review tensor and dual bundle constructions.",
+        "Review the orientation convention.",
+        "Detect hidden assumptions and circular reasoning.",
+        "Compare all final theorem statements against the original source.",
+        "Audit every new public theorem and its transitive dependencies."
+      ],
+      "outputs": [
+        "PHASE_II_INDEPENDENT_REVIEW.md",
+        "GEOMETRIC_PROOF_AUDIT.md",
+        "coverage_audit_v2.json"
+      ]
+    },
+    {
+      "id": "ASTRA_II_09",
+      "role": "Integration and final kernel verification",
+      "tasks": [
+        "Integrate all successfully proved extensions.",
+        "Preserve the Phase I public theorem interface where possible.",
+        "Run the complete Lean build.",
+        "Resolve compilation errors.",
+        "Run a clean rebuild.",
+        "Audit all public declarations using #print axioms.",
+        "Verify absence of sorryAx and custom unproved axioms.",
+        "Update the source-to-theorem traceability matrix.",
+        "Compare Phase I and Phase II verification coverage.",
+        "Generate the final reproducible archive.",
+        "Assign the final verification status strictly according to evidence."
+      ]
+    }
+  ],
+  "critical_proof_chain": [
+    "Global Hopf principal U(1) bundle",
+    "Compatible local Berry connection forms",
+    "Global connection",
+    "Horizontal lifts",
+    "Global parallel transport",
+    "Closed-loop holonomy",
+    "Actual meridian-lune boundary",
+    "Curvature-flux holonomy identity",
+    "Topological Chern-number identification",
+    "Integer tensor and dual bundle powers",
+    "Charged geometric holonomy",
+    "Singlet holonomy representation",
+    "Geometric Chern-charge rigidity"
+  ],
+  "library_gap_strategy": {
+    "inspect_existing_mathlib_infrastructure": true,
+    "prefer_existing_proved_theorems": true,
+    "develop_missing_specialized_lemmas": true,
+    "develop_minimal_auxiliary_geometry_if_required": true,
+    "prefer_constructive_hopf_specific_proofs_when_general_infrastructure_is_missing": true,
+    "require_equivalence_of_specialized_constructions": true,
+    "allow_toolchain_upgrade_only_if_necessary": true,
+    "require_documented_reason_for_upgrade": true,
+    "require_full_regression_build_after_upgrade": true,
+    "never_replace_missing_library_results_with_unproved_axioms": true
+  },
+  "verification_protocol": {
+    "build_command": "lake build",
+    "require_clean_build": true,
+    "require_zero_compilation_errors": true,
+    "require_zero_sorry": true,
+    "require_zero_admit": true,
+    "require_zero_custom_unproved_axioms": true,
+    "require_transitive_axiom_audit": true,
+    "require_phase_one_regression_verification": true,
+    "require_source_hash_verification": true,
+    "require_independent_review": true,
+    "require_exact_compiler_logs": true,
+    "require_complete_claim_traceability": true
+  },
+  "completion_criteria": {
+    "target_status": "FULLY_VERIFIED",
+    "require_all_in_scope_mathematical_claims_proved": true,
+    "require_global_holonomy_representation_proved": true,
+    "require_topological_chern_identification_proved": true,
+    "require_charged_bundle_geometry_proved": true,
+    "require_no_undisclosed_additional_hypotheses": true,
+    "require_all_phase_one_results_preserved": true,
+    "require_orientation_issue_explicitly_resolved": true,
+    "do_not_count_physical_interpretations_as_proved_mathematical_theorems": true,
+    "allowed_final_statuses": [
+      "FULLY_VERIFIED",
+      "PARTIALLY_VERIFIED",
+      "VERIFICATION_BLOCKED",
+      "VERIFICATION_FAILED"
+    ],
+    "assign_fully_verified_only_if_all_criteria_are_satisfied": true
+  },
+  "failure_handling": {
+    "on_missing_library_infrastructure": "Construct the minimal necessary proved infrastructure and attempt alternative exact proof strategies.",
+    "on_failed_proof_attempt": "Diagnose the obstruction and attempt a mathematically equivalent proof.",
+    "on_sign_convention_discrepancy": "Formalize both conventions and report their exact relationship.",
+    "on_source_theorem_discrepancy": "Preserve the source, identify the precise discrepancy and provide a separate author note.",
+    "on_resource_limit": "Preserve all compiled progress and produce a precise continuation checkpoint.",
+    "on_unresolved_obligation": "Record the exact missing theorem, its hypotheses, dependencies, attempted approaches and required next step.",
+    "never_claim_unperformed_kernel_verification": true,
+    "never_claim_full_verification_on_partial_evidence": true
+  },
+  "deliverables": {
+    "language": "English",
+    "project_version": "0.2",
+    "archive": "Preece_Batenin_Hopf_Bell_Lean4_Verification_v0.2.zip",
+    "include": [
+      "Complete Lean project",
+      "Original source.tex",
+      "Original Phase I orchestration JSON",
+      "Phase II orchestration JSON",
+      "lean-toolchain",
+      "lakefile.toml",
+      "lake-manifest.json",
+      "README.md",
+      "SPECIFICATION.md",
+      "TRACEABILITY.md",
+      "claims.json",
+      "remaining_obligations.json",
+      "dependency_graph.json",
+      "PHASE_II_BASELINE.md",
+      "PHASE_II_VERIFICATION_REPORT.md",
+      "PHASE_II_INDEPENDENT_REVIEW.md",
+      "GEOMETRIC_PROOF_AUDIT.md",
+      "ORIENTATION_AND_CONVENTIONS.md",
+      "PHASE_I_TO_PHASE_II_COMPARISON.md",
+      "verification_manifest.json",
+      "coverage_audit_v2.json",
+      "axiom_audit.txt",
+      "build.log"
+    ],
+    "include_exact_theorem_inventory": true,
+    "include_reproduction_instructions": true,
+    "include_all_new_auxiliary_proofs": true,
+    "include_unresolved_obligations_if_any": true,
+    "include_continuation_checkpoint_if_incomplete": true
+  },
+  "run": {
+    "start_immediately": true,
+    "execute_all_required_agents": true,
+    "resume_existing_project": true,
+    "perform_actual_formalization": true,
+    "perform_actual_compilation": true,
+    "perform_kernel_verification": true,
+    "perform_independent_audit": true,
+    "generate_final_artifacts": true,
+    "return_complete_project": true,
+    "return_final_report": true,
+    "return_reproducible_archive": true,
+    "return_plan_only": false
+  }
+}

@@ -1,0 +1,532 @@
+[
+  {
+    "name": "HopfBell.CHSH.singlet_tsirelson",
+    "file": "HopfBell/CHSH.lean",
+    "line": 21
+  },
+  {
+    "name": "HopfBell.CHSH.maximizing_settings_unit",
+    "file": "HopfBell/CHSH.lean",
+    "line": 56
+  },
+  {
+    "name": "HopfBell.CHSH.maximizing_value",
+    "file": "HopfBell/CHSH.lean",
+    "line": 65
+  },
+  {
+    "name": "HopfBell.CHSH.maximizing_magnitude",
+    "file": "HopfBell/CHSH.lean",
+    "line": 72
+  },
+  {
+    "name": "HopfBell.CHSH.maximizing_violation",
+    "file": "HopfBell/CHSH.lean",
+    "line": 77
+  },
+  {
+    "name": "HopfBell.CHSH.deterministic_bound",
+    "file": "HopfBell/CHSH.lean",
+    "line": 84
+  },
+  {
+    "name": "HopfBell.CHSH.operator_square",
+    "file": "HopfBell/CHSH.lean",
+    "line": 94
+  },
+  {
+    "name": "HopfBell.CHSH.stochastic_pointwise_bound",
+    "file": "HopfBell/CHSH.lean",
+    "line": 109
+  },
+  {
+    "name": "HopfBell.CHSH.bell_local_stochastic_bound",
+    "file": "HopfBell/CHSH.lean",
+    "line": 133
+  },
+  {
+    "name": "HopfBell.CHSH.bell_local_bound",
+    "file": "HopfBell/CHSH.lean",
+    "line": 161
+  },
+  {
+    "name": "HopfBell.CHSH.no_local_factorization",
+    "file": "HopfBell/CHSH.lean",
+    "line": 183
+  },
+  {
+    "name": "HopfBell.CHSH.no_stochastic_local_factorization",
+    "file": "HopfBell/CHSH.lean",
+    "line": 202
+  },
+  {
+    "name": "HopfBell.chern_charge_rigidity_analytic",
+    "file": "HopfBell/ChernRigidity.lean",
+    "line": 24
+  },
+  {
+    "name": "HopfBell.odd_charge_of_anticorrelation",
+    "file": "HopfBell/ChernRigidity.lean",
+    "line": 69
+  },
+  {
+    "name": "HopfBell.charged_kernel_of_odd",
+    "file": "HopfBell/ChernRigidity.lean",
+    "line": 82
+  },
+  {
+    "name": "HopfBell.chern_charge_necessity_chebyshev",
+    "file": "HopfBell/ChernRigidity.lean",
+    "line": 131
+  },
+  {
+    "name": "HopfBell.chern_charge_rigidity",
+    "file": "HopfBell/ChernRigidity.lean",
+    "line": 154
+  },
+  {
+    "name": "HopfBell.FubiniStudy.overlap_norm_sq",
+    "file": "HopfBell/FubiniStudy.lean",
+    "line": 10
+  },
+  {
+    "name": "HopfBell.FubiniStudy.fs_half_angle",
+    "file": "HopfBell/FubiniStudy.lean",
+    "line": 25
+  },
+  {
+    "name": "HopfBell.Geometry.hopf_norm_identity",
+    "file": "HopfBell/Geometry.lean",
+    "line": 16
+  },
+  {
+    "name": "HopfBell.Geometry.hopf_maps_unit_sphere",
+    "file": "HopfBell/Geometry.lean",
+    "line": 22
+  },
+  {
+    "name": "HopfBell.Geometry.hopf_phase_invariant",
+    "file": "HopfBell/Geometry.lean",
+    "line": 28
+  },
+  {
+    "name": "HopfBell.Geometry.section_normalized",
+    "file": "HopfBell/Geometry.lean",
+    "line": 46
+  },
+  {
+    "name": "HopfBell.Geometry.section_projects",
+    "file": "HopfBell/Geometry.lean",
+    "line": 57
+  },
+  {
+    "name": "HopfBell.Geometry.berry_derivative",
+    "file": "HopfBell/Geometry.lean",
+    "line": 90
+  },
+  {
+    "name": "HopfBell.Geometry.berry_gauge_identity",
+    "file": "HopfBell/Geometry.lean",
+    "line": 100
+  },
+  {
+    "name": "HopfBell.Geometry.berry_gauge_unit",
+    "file": "HopfBell/Geometry.lean",
+    "line": 110
+  },
+  {
+    "name": "HopfBell.Geometry.section_phi_derivatives",
+    "file": "HopfBell/Geometry.lean",
+    "line": 121
+  },
+  {
+    "name": "HopfBell.Geometry.section_theta_derivatives",
+    "file": "HopfBell/Geometry.lean",
+    "line": 129
+  },
+  {
+    "name": "HopfBell.Geometry.berry_on_phi",
+    "file": "HopfBell/Geometry.lean",
+    "line": 144
+  },
+  {
+    "name": "HopfBell.Geometry.berry_on_theta",
+    "file": "HopfBell/Geometry.lean",
+    "line": 159
+  },
+  {
+    "name": "HopfBell.Geometry.polar_curvature_integral",
+    "file": "HopfBell/Geometry.lean",
+    "line": 171
+  },
+  {
+    "name": "HopfBell.Geometry.lune_flux",
+    "file": "HopfBell/Geometry.lean",
+    "line": 175
+  },
+  {
+    "name": "HopfBell.Geometry.lune_area",
+    "file": "HopfBell/Geometry.lean",
+    "line": 182
+  },
+  {
+    "name": "HopfBell.Geometry.bell_lune_area",
+    "file": "HopfBell/Geometry.lean",
+    "line": 186
+  },
+  {
+    "name": "HopfBell.Geometry.full_sphere_coordinate_flux",
+    "file": "HopfBell/Geometry.lean",
+    "line": 189
+  },
+  {
+    "name": "HopfBell.Geometry.normalized_coordinate_flux",
+    "file": "HopfBell/Geometry.lean",
+    "line": 192
+  },
+  {
+    "name": "HopfBell.Geometry.bell_flux_phase_real",
+    "file": "HopfBell/Geometry.lean",
+    "line": 199
+  },
+  {
+    "name": "HopfBell.Geometry.chart_rectangle_boundary_formula",
+    "file": "HopfBell/Geometry.lean",
+    "line": 215
+  },
+  {
+    "name": "HopfBell.Geometry.chart_rectangle_flux_formula",
+    "file": "HopfBell/Geometry.lean",
+    "line": 221
+  },
+  {
+    "name": "HopfBell.Geometry.chart_rectangle_stokes",
+    "file": "HopfBell/Geometry.lean",
+    "line": 229
+  },
+  {
+    "name": "HopfBell.Geometry.regularized_lune_boundary_limit",
+    "file": "HopfBell/Geometry.lean",
+    "line": 235
+  },
+  {
+    "name": "HopfBell.Geometry.regularized_lune_phase_limit",
+    "file": "HopfBell/Geometry.lean",
+    "line": 248
+  },
+  {
+    "name": "HopfBell.Geometry.regularized_bell_kernel_limit",
+    "file": "HopfBell/Geometry.lean",
+    "line": 258
+  },
+  {
+    "name": "HopfBell.Geometry.common_phase_of_projectors",
+    "file": "HopfBell/GeometryFibers.lean",
+    "line": 8
+  },
+  {
+    "name": "HopfBell.Geometry.hopf_fiber_common_phase",
+    "file": "HopfBell/GeometryFibers.lean",
+    "line": 37
+  },
+  {
+    "name": "HopfBell.Geometry.hopf_fiber_iff",
+    "file": "HopfBell/GeometryFibers.lean",
+    "line": 60
+  },
+  {
+    "name": "HopfBell.Geometry.latitude_closed",
+    "file": "HopfBell/LatitudeTransport.lean",
+    "line": 9
+  },
+  {
+    "name": "HopfBell.Geometry.latitude_horizontal_initial",
+    "file": "HopfBell/LatitudeTransport.lean",
+    "line": 17
+  },
+  {
+    "name": "HopfBell.Geometry.latitude_horizontal_derivative",
+    "file": "HopfBell/LatitudeTransport.lean",
+    "line": 20
+  },
+  {
+    "name": "HopfBell.Geometry.latitude_horizontal_kernel",
+    "file": "HopfBell/LatitudeTransport.lean",
+    "line": 30
+  },
+  {
+    "name": "HopfBell.singlet_equals_coordinate_flux",
+    "file": "HopfBell/MainTheorems.lean",
+    "line": 11
+  },
+  {
+    "name": "HopfBell.coordinateFluxKernel_eq_singlet",
+    "file": "HopfBell/MainTheorems.lean",
+    "line": 22
+  },
+  {
+    "name": "HopfBell.coordinate_flux_CHSH_bound",
+    "file": "HopfBell/MainTheorems.lean",
+    "line": 30
+  },
+  {
+    "name": "HopfBell.Pauli.measurementEffect_hermitian",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 18
+  },
+  {
+    "name": "HopfBell.Pauli.measurementEffects_complete",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 22
+  },
+  {
+    "name": "HopfBell.Pauli.measurementEffect_idempotent",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 27
+  },
+  {
+    "name": "HopfBell.Pauli.born_joint",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 40
+  },
+  {
+    "name": "HopfBell.Pauli.dot_bounds",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 48
+  },
+  {
+    "name": "HopfBell.Pauli.jointProbability_nonnegative",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 55
+  },
+  {
+    "name": "HopfBell.Pauli.marginal_A",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 62
+  },
+  {
+    "name": "HopfBell.Pauli.marginal_B",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 67
+  },
+  {
+    "name": "HopfBell.Pauli.no_signaling_A",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 71
+  },
+  {
+    "name": "HopfBell.Pauli.no_signaling_B",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 76
+  },
+  {
+    "name": "HopfBell.Pauli.probabilities_sum_one",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 81
+  },
+  {
+    "name": "HopfBell.Pauli.probability_correlation",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 86
+  },
+  {
+    "name": "HopfBell.CHSH.operator_tsirelson",
+    "file": "HopfBell/OperatorNorm.lean",
+    "line": 7
+  },
+  {
+    "name": "HopfBell.Pauli.singlet_outer_product",
+    "file": "HopfBell/Pauli.lean",
+    "line": 37
+  },
+  {
+    "name": "HopfBell.Pauli.pauli_trace",
+    "file": "HopfBell/Pauli.lean",
+    "line": 56
+  },
+  {
+    "name": "HopfBell.Pauli.pauli_trace_mul",
+    "file": "HopfBell/Pauli.lean",
+    "line": 59
+  },
+  {
+    "name": "HopfBell.Pauli.density_pauli_expansion",
+    "file": "HopfBell/Pauli.lean",
+    "line": 64
+  },
+  {
+    "name": "HopfBell.Pauli.density_trace",
+    "file": "HopfBell/Pauli.lean",
+    "line": 71
+  },
+  {
+    "name": "HopfBell.Pauli.singlet_normalized",
+    "file": "HopfBell/Pauli.lean",
+    "line": 75
+  },
+  {
+    "name": "HopfBell.Pauli.reduced_A",
+    "file": "HopfBell/Pauli.lean",
+    "line": 84
+  },
+  {
+    "name": "HopfBell.Pauli.reduced_B",
+    "file": "HopfBell/Pauli.lean",
+    "line": 90
+  },
+  {
+    "name": "HopfBell.Pauli.local_expectation_A",
+    "file": "HopfBell/Pauli.lean",
+    "line": 96
+  },
+  {
+    "name": "HopfBell.Pauli.local_expectation_B",
+    "file": "HopfBell/Pauli.lean",
+    "line": 102
+  },
+  {
+    "name": "HopfBell.Pauli.singlet_correlation",
+    "file": "HopfBell/Pauli.lean",
+    "line": 108
+  },
+  {
+    "name": "HopfBell.Pauli.expectation_as_trace",
+    "file": "HopfBell/Pauli.lean",
+    "line": 114
+  },
+  {
+    "name": "HopfBell.Pauli.singlet_bra_ket_correlation",
+    "file": "HopfBell/Pauli.lean",
+    "line": 126
+  },
+  {
+    "name": "HopfBell.Pauli.observable_square",
+    "file": "HopfBell/Pauli.lean",
+    "line": 132
+  },
+  {
+    "name": "HopfBell.Pauli.observable_hermitian",
+    "file": "HopfBell/Pauli.lean",
+    "line": 139
+  },
+  {
+    "name": "HopfBell.Pauli.total_spin_annihilates_numerator",
+    "file": "HopfBell/Pauli.lean",
+    "line": 147
+  },
+  {
+    "name": "HopfBell.Pauli.total_spin_annihilates",
+    "file": "HopfBell/Pauli.lean",
+    "line": 155
+  },
+  {
+    "name": "HopfBell.Pauli.diagonal_action_singlet",
+    "file": "HopfBell/Pauli.lean",
+    "line": 164
+  },
+  {
+    "name": "HopfBell.Pauli.singlet_invariant",
+    "file": "HopfBell/Pauli.lean",
+    "line": 171
+  },
+  {
+    "name": "HopfBell.Pauli.pauli_square",
+    "file": "HopfBell/Pauli.lean",
+    "line": 176
+  },
+  {
+    "name": "HopfBell.Pauli.pauli_xy",
+    "file": "HopfBell/Pauli.lean",
+    "line": 183
+  },
+  {
+    "name": "HopfBell.Pauli.pauli_yz",
+    "file": "HopfBell/Pauli.lean",
+    "line": 188
+  },
+  {
+    "name": "HopfBell.Pauli.pauli_zx",
+    "file": "HopfBell/Pauli.lean",
+    "line": 193
+  },
+  {
+    "name": "HopfBell.fluxPhase_real",
+    "file": "HopfBell/Phase.lean",
+    "line": 9
+  },
+  {
+    "name": "HopfBell.fluxPhase_lune_real",
+    "file": "HopfBell/Phase.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.fluxPhase_period",
+    "file": "HopfBell/Phase.lean",
+    "line": 20
+  },
+  {
+    "name": "HopfBell.unit_lune_real",
+    "file": "HopfBell/Phase.lean",
+    "line": 29
+  },
+  {
+    "name": "HopfBell.equal_settings_phase",
+    "file": "HopfBell/Phase.lean",
+    "line": 34
+  },
+  {
+    "name": "HopfBell.opposite_settings_phase",
+    "file": "HopfBell/Phase.lean",
+    "line": 37
+  },
+  {
+    "name": "HopfBell.quarter_angle_phase",
+    "file": "HopfBell/Phase.lean",
+    "line": 40
+  },
+  {
+    "name": "HopfBell.half_angle_phase",
+    "file": "HopfBell/Phase.lean",
+    "line": 45
+  },
+  {
+    "name": "HopfBell.three_quarter_angle_phase",
+    "file": "HopfBell/Phase.lean",
+    "line": 49
+  },
+  {
+    "name": "HopfBell.phase_CHSH_witness",
+    "file": "HopfBell/Phase.lean",
+    "line": 55
+  },
+  {
+    "name": "HopfBell.Symmetry.correlation_coordinates",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 12
+  },
+  {
+    "name": "HopfBell.Symmetry.dot_rotational_invariance",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 18
+  },
+  {
+    "name": "HopfBell.Symmetry.scalar_rotational_invariance",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 24
+  },
+  {
+    "name": "HopfBell.Symmetry.scalar_SO3_invariance",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 31
+  },
+  {
+    "name": "HopfBell.Symmetry.relativeAngle_rotational_invariance",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 43
+  },
+  {
+    "name": "HopfBell.Symmetry.angle_function_rotational_invariance",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 51
+  }
+]

@@ -1,0 +1,476 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+[clean target] ChernRigidity
+✔ [2795/2795] Built HopfBell.ChernRigidity
+Build completed successfully.
+
+[clean target] Phase
+✔ [2796/2796] Built HopfBell.Phase
+Build completed successfully.
+
+[clean target] Geometry
+⚠ [6653/6653] Built HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] Pauli
+⚠ [6653/6653] Built HopfBell.Pauli
+warning: ././././HopfBell/Pauli.lean:112:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:137:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:144:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] CHSH
+✔ [6653/6653] Built HopfBell.CHSH
+Build completed successfully.
+
+[clean target] Symmetry
+✔ [6653/6653] Built HopfBell.Symmetry
+Build completed successfully.
+
+[clean target] NoSignaling
+⚠ [6653/6654] Replayed HopfBell.Pauli
+warning: ././././HopfBell/Pauli.lean:112:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:137:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:144:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6654] Built HopfBell.NoSignaling
+warning: ././././HopfBell/NoSignaling.lean:46:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/NoSignaling.lean:46:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] GeometryFibers
+⚠ [6653/6654] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6654/6654] Built HopfBell.GeometryFibers
+Build completed successfully.
+
+[clean target] FubiniStudy
+⚠ [6653/6654] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6654/6654] Built HopfBell.FubiniStudy
+Build completed successfully.
+
+[clean target] LatitudeTransport
+⚠ [6653/6654] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6654] Built HopfBell.LatitudeTransport
+warning: ././././HopfBell/LatitudeTransport.lean:43:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] OperatorNorm
+✔ [6654/6654] Built HopfBell.OperatorNorm
+Build completed successfully.
+
+[clean target] MainTheorems
+⚠ [6653/6659] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6659] Replayed HopfBell.Pauli
+warning: ././././HopfBell/Pauli.lean:112:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:137:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:144:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6655/6659] Replayed HopfBell.NoSignaling
+warning: ././././HopfBell/NoSignaling.lean:46:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/NoSignaling.lean:46:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6659/6659] Built HopfBell.MainTheorems
+Build completed successfully.
+
+[clean target] ScalarTransport
+⚠ [2793/2793] Built HopfBell.ScalarTransport
+info: ././././HopfBell/ScalarTransport.lean:128:4: Try this: ring_nf
+warning: ././././HopfBell/ScalarTransport.lean:116:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] GlobalConnection
+⚠ [6653/6654] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6654/6654] Built HopfBell.GlobalConnection
+Build completed successfully.
+
+[clean target] BerryCharts
+⚠ [6653/6654] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6654] Built HopfBell.BerryCharts
+warning: ././././HopfBell/BerryCharts.lean:70:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/BerryCharts.lean:70:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] MeridianTransport
+⚠ [6653/6654] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6654] Built HopfBell.MeridianTransport
+warning: ././././HopfBell/MeridianTransport.lean:62:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/MeridianTransport.lean:62:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] LuneSurface
+⚠ [6653/6655] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6655] Replayed HopfBell.MeridianTransport
+warning: ././././HopfBell/MeridianTransport.lean:62:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/MeridianTransport.lean:62:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6655/6655] Built HopfBell.LuneSurface
+warning: ././././HopfBell/LuneSurface.lean:18:9: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:19:5: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:24:11: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:25:5: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:26:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] GlobalHopf
+⚠ [6653/6655] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6655/6655] Built HopfBell.GlobalHopf
+warning: ././././HopfBell/GlobalHopf.lean:97:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/GlobalHopf.lean:101:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+
+[clean target] CompactSpheres
+⚠ [6653/6656] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6655/6656] Replayed HopfBell.GlobalHopf
+warning: ././././HopfBell/GlobalHopf.lean:97:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/GlobalHopf.lean:101:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6656/6656] Built HopfBell.CompactSpheres
+Build completed successfully.
+
+[clean target] HopfRayQuotient
+⚠ [6653/6656] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6655/6656] Replayed HopfBell.GlobalHopf
+warning: ././././HopfBell/GlobalHopf.lean:97:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/GlobalHopf.lean:101:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6656/6656] Built HopfBell.HopfRayQuotient
+Build completed successfully.
+
+[clean target] Clutching
+⚠ [6653/6656] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [6656/6656] Built HopfBell.Clutching
+info: ././././HopfBell/Clutching.lean:32:2: Try this: ring_nf
+info: ././././HopfBell/Clutching.lean:46:2: Try this: ring_nf
+info: ././././HopfBell/Clutching.lean:60:2: Try this: ring_nf
+Build completed successfully.
+
+[clean target] PauliResidual
+⚠ [6653/6654] Replayed HopfBell.Pauli
+warning: ././././HopfBell/Pauli.lean:112:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:137:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:144:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6654/6654] Built HopfBell.PauliResidual
+Build completed successfully.
+
+[clean target] GeometricBell
+⚠ [6653/6661] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6654/6661] Replayed HopfBell.Pauli
+warning: ././././HopfBell/Pauli.lean:112:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:137:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:144:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6655/6661] Replayed HopfBell.NoSignaling
+warning: ././././HopfBell/NoSignaling.lean:46:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/NoSignaling.lean:46:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6660/6661] Replayed HopfBell.MeridianTransport
+warning: ././././HopfBell/MeridianTransport.lean:62:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/MeridianTransport.lean:62:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [6661/6661] Built HopfBell.GeometricBell
+info: ././././HopfBell/GeometricBell.lean:69:2: Try this: ring_nf
+Build completed successfully.
+
+[complete project build]
+⚠ [6655/6677] Replayed HopfBell.Pauli
+warning: ././././HopfBell/Pauli.lean:112:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:137:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Pauli.lean:144:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6656/6677] Replayed HopfBell.NoSignaling
+warning: ././././HopfBell/NoSignaling.lean:46:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/NoSignaling.lean:46:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6657/6677] Replayed HopfBell.Geometry
+warning: ././././HopfBell/Geometry.lean:92:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:136:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:138:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:140:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/Geometry.lean:141:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6663/6677] Replayed HopfBell.LatitudeTransport
+warning: ././././HopfBell/LatitudeTransport.lean:43:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6665/6677] Replayed HopfBell.ScalarTransport
+info: ././././HopfBell/ScalarTransport.lean:128:4: Try this: ring_nf
+warning: ././././HopfBell/ScalarTransport.lean:116:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6667/6677] Replayed HopfBell.BerryCharts
+warning: ././././HopfBell/BerryCharts.lean:70:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/BerryCharts.lean:70:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6668/6677] Replayed HopfBell.MeridianTransport
+warning: ././././HopfBell/MeridianTransport.lean:62:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/MeridianTransport.lean:62:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6669/6677] Replayed HopfBell.LuneSurface
+warning: ././././HopfBell/LuneSurface.lean:18:9: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:19:5: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:24:11: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:25:5: `HasDerivAt.prod` has been deprecated: use `HasDerivAt.prodMk` instead
+warning: ././././HopfBell/LuneSurface.lean:26:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6670/6677] Replayed HopfBell.GlobalHopf
+warning: ././././HopfBell/GlobalHopf.lean:97:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././HopfBell/GlobalHopf.lean:101:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [6673/6677] Replayed HopfBell.Clutching
+info: ././././HopfBell/Clutching.lean:32:2: Try this: ring_nf
+info: ././././HopfBell/Clutching.lean:46:2: Try this: ring_nf
+info: ././././HopfBell/Clutching.lean:60:2: Try this: ring_nf
+ℹ [6675/6677] Replayed HopfBell.GeometricBell
+info: ././././HopfBell/GeometricBell.lean:69:2: Try this: ring_nf
+✔ [6676/6677] Built HopfBell
+Build completed successfully.

@@ -1,0 +1,92 @@
+{
+  "module_imports": {
+    "HopfBell": [
+      "HopfBell.ChernRigidity",
+      "HopfBell.Phase",
+      "HopfBell.Pauli",
+      "HopfBell.NoSignaling",
+      "HopfBell.Geometry",
+      "HopfBell.CHSH",
+      "HopfBell.MainTheorems",
+      "HopfBell.Symmetry",
+      "HopfBell.FubiniStudy",
+      "HopfBell.OperatorNorm",
+      "HopfBell.LatitudeTransport",
+      "HopfBell.GeometryFibers",
+      "HopfBell.ScalarTransport",
+      "HopfBell.GlobalConnection",
+      "HopfBell.BerryCharts",
+      "HopfBell.MeridianTransport",
+      "HopfBell.LuneSurface",
+      "HopfBell.GlobalHopf",
+      "HopfBell.CompactSpheres",
+      "HopfBell.HopfRayQuotient",
+      "HopfBell.Clutching",
+      "HopfBell.PauliResidual",
+      "HopfBell.GeometricBell"
+    ],
+    "HopfBell.BerryCharts": [
+      "HopfBell.Geometry"
+    ],
+    "HopfBell.CHSH": [],
+    "HopfBell.ChernRigidity": [],
+    "HopfBell.Clutching": [
+      "HopfBell.Geometry",
+      "HopfBell.Phase"
+    ],
+    "HopfBell.CompactSpheres": [
+      "HopfBell.GlobalHopf"
+    ],
+    "HopfBell.FubiniStudy": [
+      "HopfBell.Geometry"
+    ],
+    "HopfBell.GeometricBell": [
+      "HopfBell.MainTheorems",
+      "HopfBell.MeridianTransport"
+    ],
+    "HopfBell.Geometry": [],
+    "HopfBell.GeometryFibers": [
+      "HopfBell.Geometry"
+    ],
+    "HopfBell.GlobalConnection": [
+      "HopfBell.Geometry"
+    ],
+    "HopfBell.GlobalHopf": [
+      "HopfBell.GeometryFibers"
+    ],
+    "HopfBell.HopfRayQuotient": [
+      "HopfBell.GlobalHopf"
+    ],
+    "HopfBell.LatitudeTransport": [
+      "HopfBell.Geometry"
+    ],
+    "HopfBell.LuneSurface": [
+      "HopfBell.MeridianTransport"
+    ],
+    "HopfBell.MainTheorems": [
+      "HopfBell.Geometry",
+      "HopfBell.NoSignaling",
+      "HopfBell.Phase",
+      "HopfBell.CHSH"
+    ],
+    "HopfBell.MeridianTransport": [
+      "HopfBell.Geometry"
+    ],
+    "HopfBell.NoSignaling": [
+      "HopfBell.Pauli"
+    ],
+    "HopfBell.OperatorNorm": [
+      "HopfBell.CHSH"
+    ],
+    "HopfBell.Pauli": [],
+    "HopfBell.PauliResidual": [
+      "HopfBell.Pauli"
+    ],
+    "HopfBell.Phase": [
+      "HopfBell.ChernRigidity"
+    ],
+    "HopfBell.ScalarTransport": [],
+    "HopfBell.Symmetry": []
+  },
+  "geometric_obligations": "phase_ii_dependency_graph.json"
+}

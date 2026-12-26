@@ -1,0 +1,16 @@
+{
+  "project_status": "PARTIALLY_VERIFIED",
+  "claim_status_counts": {
+    "KERNEL_VERIFIED": 9,
+    "PARTIALLY_FORMALIZED": 8,
+    "NOT_FORMALIZED": 1,
+    "OUTSIDE_FORMAL_SCOPE": 2
+  },
+  "audited_public_declarations": 106,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "claim_to_lean_name_check": "PASS"
+}

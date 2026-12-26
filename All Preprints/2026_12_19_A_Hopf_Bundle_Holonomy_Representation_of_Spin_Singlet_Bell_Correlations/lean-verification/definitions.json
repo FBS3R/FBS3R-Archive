@@ -1,0 +1,492 @@
+[
+  {
+    "name": "HopfBell.BerryCharts.southCoefficient",
+    "file": "HopfBell/BerryCharts.lean",
+    "line": 41
+  },
+  {
+    "name": "HopfBell.CHSH.Vec3",
+    "file": "HopfBell/CHSH.lean",
+    "line": 9
+  },
+  {
+    "name": "HopfBell.CHSH.dot",
+    "file": "HopfBell/CHSH.lean",
+    "line": 11
+  },
+  {
+    "name": "HopfBell.CHSH.unit",
+    "file": "HopfBell/CHSH.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.CHSH.singlet",
+    "file": "HopfBell/CHSH.lean",
+    "line": 15
+  },
+  {
+    "name": "HopfBell.CHSH.value",
+    "file": "HopfBell/CHSH.lean",
+    "line": 17
+  },
+  {
+    "name": "HopfBell.CHSH.aMax",
+    "file": "HopfBell/CHSH.lean",
+    "line": 51
+  },
+  {
+    "name": "HopfBell.CHSH.aMax'",
+    "file": "HopfBell/CHSH.lean",
+    "line": 52
+  },
+  {
+    "name": "HopfBell.CHSH.bMax",
+    "file": "HopfBell/CHSH.lean",
+    "line": 53
+  },
+  {
+    "name": "HopfBell.CHSH.bMax'",
+    "file": "HopfBell/CHSH.lean",
+    "line": 54
+  },
+  {
+    "name": "HopfBell.chargedLuneKernel",
+    "file": "HopfBell/ChernRigidity.lean",
+    "line": 9
+  },
+  {
+    "name": "HopfBell.Clutching.transition",
+    "file": "HopfBell/Clutching.lean",
+    "line": 10
+  },
+  {
+    "name": "HopfBell.Clutching.circleTransition",
+    "file": "HopfBell/Clutching.lean",
+    "line": 50
+  },
+  {
+    "name": "HopfBell.Clutching.northSpinor",
+    "file": "HopfBell/Clutching.lean",
+    "line": 70
+  },
+  {
+    "name": "HopfBell.Clutching.southSpinor",
+    "file": "HopfBell/Clutching.lean",
+    "line": 74
+  },
+  {
+    "name": "HopfBell.Clutching.HasLiftWinding",
+    "file": "HopfBell/Clutching.lean",
+    "line": 107
+  },
+  {
+    "name": "HopfBell.Clutching.northCoeff",
+    "file": "HopfBell/Clutching.lean",
+    "line": 171
+  },
+  {
+    "name": "HopfBell.Clutching.southCoeff",
+    "file": "HopfBell/Clutching.lean",
+    "line": 172
+  },
+  {
+    "name": "HopfBell.FubiniStudy.overlap",
+    "file": "HopfBell/FubiniStudy.lean",
+    "line": 7
+  },
+  {
+    "name": "HopfBell.meridianEndpoint",
+    "file": "HopfBell/GeometricBell.lean",
+    "line": 9
+  },
+  {
+    "name": "HopfBell.Geometry.hopfX",
+    "file": "HopfBell/Geometry.lean",
+    "line": 12
+  },
+  {
+    "name": "HopfBell.Geometry.hopfY",
+    "file": "HopfBell/Geometry.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.Geometry.hopfZ",
+    "file": "HopfBell/Geometry.lean",
+    "line": 14
+  },
+  {
+    "name": "HopfBell.Geometry.berryCoefficient",
+    "file": "HopfBell/Geometry.lean",
+    "line": 86
+  },
+  {
+    "name": "HopfBell.Geometry.curvatureCoefficient",
+    "file": "HopfBell/Geometry.lean",
+    "line": 88
+  },
+  {
+    "name": "HopfBell.Geometry.berryForm",
+    "file": "HopfBell/Geometry.lean",
+    "line": 96
+  },
+  {
+    "name": "HopfBell.Geometry.luneFlux",
+    "file": "HopfBell/Geometry.lean",
+    "line": 168
+  },
+  {
+    "name": "HopfBell.Geometry.luneArea",
+    "file": "HopfBell/Geometry.lean",
+    "line": 179
+  },
+  {
+    "name": "HopfBell.Geometry.fluxPhase",
+    "file": "HopfBell/Geometry.lean",
+    "line": 197
+  },
+  {
+    "name": "HopfBell.Geometry.chartRectangleBoundary",
+    "file": "HopfBell/Geometry.lean",
+    "line": 206
+  },
+  {
+    "name": "HopfBell.Geometry.chartRectangleFlux",
+    "file": "HopfBell/Geometry.lean",
+    "line": 212
+  },
+  {
+    "name": "HopfBell.GlobalHopf.Spinors",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 12
+  },
+  {
+    "name": "HopfBell.GlobalHopf.Directions",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.GlobalHopf.Phases",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 14
+  },
+  {
+    "name": "HopfBell.GlobalHopf.project",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 16
+  },
+  {
+    "name": "HopfBell.GlobalHopf.act",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 22
+  },
+  {
+    "name": "HopfBell.GlobalHopf.North",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 60
+  },
+  {
+    "name": "HopfBell.GlobalHopf.radius",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 61
+  },
+  {
+    "name": "HopfBell.GlobalHopf.northSection",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 85
+  },
+  {
+    "name": "HopfBell.GlobalHopf.flipDirection",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 125
+  },
+  {
+    "name": "HopfBell.GlobalHopf.flipSpinor",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 128
+  },
+  {
+    "name": "HopfBell.GlobalHopf.OverNorth",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 157
+  },
+  {
+    "name": "HopfBell.GlobalHopf.northBase",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 158
+  },
+  {
+    "name": "HopfBell.GlobalHopf.northPhase",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 164
+  },
+  {
+    "name": "HopfBell.GlobalHopf.northEncode",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 189
+  },
+  {
+    "name": "HopfBell.GlobalHopf.northTrivialization",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 207
+  },
+  {
+    "name": "HopfBell.GlobalHopf.South",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 228
+  },
+  {
+    "name": "HopfBell.GlobalHopf.OverSouth",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 229
+  },
+  {
+    "name": "HopfBell.GlobalHopf.flipBase",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 241
+  },
+  {
+    "name": "HopfBell.GlobalHopf.flipTotal",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 261
+  },
+  {
+    "name": "HopfBell.GlobalHopf.southTrivialization",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 287
+  },
+  {
+    "name": "HopfBell.GlobalHopf.phaseMul",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 297
+  },
+  {
+    "name": "HopfBell.GlobalHopf.phaseOne",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 299
+  },
+  {
+    "name": "HopfBell.GlobalHopf.phaseCircle",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 362
+  },
+  {
+    "name": "HopfBell.GlobalHopf.circleAct",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 397
+  },
+  {
+    "name": "HopfBell.GlobalHopf.northCircleChart",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 423
+  },
+  {
+    "name": "HopfBell.GlobalHopf.southCircleChart",
+    "file": "HopfBell/GlobalHopf.lean",
+    "line": 426
+  },
+  {
+    "name": "HopfBell.GlobalHopf.raySetoid",
+    "file": "HopfBell/HopfRayQuotient.lean",
+    "line": 7
+  },
+  {
+    "name": "HopfBell.GlobalHopf.Rays",
+    "file": "HopfBell/HopfRayQuotient.lean",
+    "line": 11
+  },
+  {
+    "name": "HopfBell.GlobalHopf.rayProjection",
+    "file": "HopfBell/HopfRayQuotient.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.GlobalHopf.rayEquiv",
+    "file": "HopfBell/HopfRayQuotient.lean",
+    "line": 20
+  },
+  {
+    "name": "HopfBell.GlobalHopf.rayHomeomorph",
+    "file": "HopfBell/HopfRayQuotient.lean",
+    "line": 34
+  },
+  {
+    "name": "HopfBell.Geometry.latitude",
+    "file": "HopfBell/LatitudeTransport.lean",
+    "line": 6
+  },
+  {
+    "name": "HopfBell.Geometry.latitudeHorizontal",
+    "file": "HopfBell/LatitudeTransport.lean",
+    "line": 14
+  },
+  {
+    "name": "HopfBell.MeridianTransport.polarTangent",
+    "file": "HopfBell/LuneSurface.lean",
+    "line": 7
+  },
+  {
+    "name": "HopfBell.MeridianTransport.azimuthTangent",
+    "file": "HopfBell/LuneSurface.lean",
+    "line": 10
+  },
+  {
+    "name": "HopfBell.MeridianTransport.cross3",
+    "file": "HopfBell/LuneSurface.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.coordinateFluxKernel",
+    "file": "HopfBell/MainTheorems.lean",
+    "line": 19
+  },
+  {
+    "name": "HopfBell.MeridianTransport.base",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 8
+  },
+  {
+    "name": "HopfBell.MeridianTransport.lift",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.MeridianTransport.project",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 16
+  },
+  {
+    "name": "HopfBell.MeridianTransport.velocity",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 55
+  },
+  {
+    "name": "HopfBell.MeridianTransport.loop",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 73
+  },
+  {
+    "name": "HopfBell.MeridianTransport.loopLift",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 74
+  },
+  {
+    "name": "HopfBell.MeridianTransport.transportMultiplier",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 154
+  },
+  {
+    "name": "HopfBell.MeridianTransport.positiveHolonomy",
+    "file": "HopfBell/MeridianTransport.lean",
+    "line": 158
+  },
+  {
+    "name": "HopfBell.Pauli.outcome",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 8
+  },
+  {
+    "name": "HopfBell.Pauli.jointProbability",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 10
+  },
+  {
+    "name": "HopfBell.Pauli.measurementEffect",
+    "file": "HopfBell/NoSignaling.lean",
+    "line": 15
+  },
+  {
+    "name": "HopfBell.Pauli.Q",
+    "file": "HopfBell/Pauli.lean",
+    "line": 9
+  },
+  {
+    "name": "HopfBell.Pauli.M",
+    "file": "HopfBell/Pauli.lean",
+    "line": 10
+  },
+  {
+    "name": "HopfBell.Pauli.Bipartite",
+    "file": "HopfBell/Pauli.lean",
+    "line": 11
+  },
+  {
+    "name": "HopfBell.Pauli.σ",
+    "file": "HopfBell/Pauli.lean",
+    "line": 13
+  },
+  {
+    "name": "HopfBell.Pauli.tensor",
+    "file": "HopfBell/Pauli.lean",
+    "line": 18
+  },
+  {
+    "name": "HopfBell.Pauli.observable",
+    "file": "HopfBell/Pauli.lean",
+    "line": 20
+  },
+  {
+    "name": "HopfBell.Pauli.dot",
+    "file": "HopfBell/Pauli.lean",
+    "line": 24
+  },
+  {
+    "name": "HopfBell.Pauli.singletNumerator",
+    "file": "HopfBell/Pauli.lean",
+    "line": 27
+  },
+  {
+    "name": "HopfBell.Pauli.density",
+    "file": "HopfBell/Pauli.lean",
+    "line": 30
+  },
+  {
+    "name": "HopfBell.Pauli.singlet",
+    "file": "HopfBell/Pauli.lean",
+    "line": 34
+  },
+  {
+    "name": "HopfBell.Pauli.partialTraceB",
+    "file": "HopfBell/Pauli.lean",
+    "line": 53
+  },
+  {
+    "name": "HopfBell.Pauli.partialTraceA",
+    "file": "HopfBell/Pauli.lean",
+    "line": 54
+  },
+  {
+    "name": "HopfBell.Pauli.cross",
+    "file": "HopfBell/PauliResidual.lean",
+    "line": 7
+  },
+  {
+    "name": "HopfBell.fluxPhase",
+    "file": "HopfBell/Phase.lean",
+    "line": 6
+  },
+  {
+    "name": "HopfBell.ScalarTransport.spinorPair",
+    "file": "HopfBell/ScalarTransport.lean",
+    "line": 23
+  },
+  {
+    "name": "HopfBell.ScalarTransport.scalarTransport",
+    "file": "HopfBell/ScalarTransport.lean",
+    "line": 42
+  },
+  {
+    "name": "HopfBell.Symmetry.Direction",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 8
+  },
+  {
+    "name": "HopfBell.Symmetry.correlation",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 10
+  },
+  {
+    "name": "HopfBell.Symmetry.relativeAngle",
+    "file": "HopfBell/Symmetry.lean",
+    "line": 41
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "direction": "prerequisite -> dependent",
+  "nodes": [
+    "REPLAY",
+    "TOPOLOGY",
+    "ORBIT",
+    "BUNDLE",
+    "CONNECTION",
+    "LUNE",
+    "LIFT",
+    "LUNE_REP",
+    "SOLID_ANGLE",
+    "GLOBAL_STOKES",
+    "CHERN",
+    "CHARGE",
+    "PAULI",
+    "FS"
+  ],
+  "edges": [
+    [
+      "ORBIT",
+      "BUNDLE"
+    ],
+    [
+      "BUNDLE",
+      "CONNECTION"
+    ],
+    [
+      "LUNE",
+      "LIFT"
+    ],
+    [
+      "LIFT",
+      "LUNE_REP"
+    ],
+    [
+      "CONNECTION",
+      "GLOBAL_STOKES"
+    ],
+    [
+      "SOLID_ANGLE",
+      "GLOBAL_STOKES"
+    ],
+    [
+      "CONNECTION",
+      "CHERN"
+    ],
+    [
+      "CHERN",
+      "CHARGE"
+    ],
+    [
+      "BUNDLE",
+      "FS"
+    ]
+  ]
+}

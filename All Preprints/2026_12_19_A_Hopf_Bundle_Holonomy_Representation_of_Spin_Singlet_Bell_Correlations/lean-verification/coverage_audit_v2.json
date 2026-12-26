@@ -1,0 +1,22 @@
+{
+  "project_status": "PARTIALLY_VERIFIED",
+  "claim_status_counts": {
+    "KERNEL_VERIFIED": 11,
+    "PARTIALLY_FORMALIZED": 7,
+    "OUTSIDE_FORMAL_SCOPE": 2
+  },
+  "phase_i_audited_public_declarations": 106,
+  "phase_ii_audited_public_theorems": 252,
+  "additional_public_theorems": 146,
+  "audited_public_definitions_and_abbreviations": 98,
+  "phase_ii_audited_public_declarations": 350,
+  "source_and_existing_module_hashes": "UNCHANGED",
+  "phase_i_replay": "PASS",
+  "phase_ii_clean_build": "PASS",
+  "phase_ii_full_axiom_audit": "PASS",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

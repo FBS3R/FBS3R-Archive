@@ -1,0 +1,33 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "source_original": "2026_04_30_A_Hopf_Bundle_Holonomy_Representation_of_Spin_Singlet_Bell_Correlations_PRA(2).tex",
+  "source_sha256": "0a83d0bd6eeb25b626faa8bd22ea0467f5d8a9a38920902ec17650760f78ad23",
+  "task_json_sha256": "c3090c1a32647bbc4bbf08e4f850db214f5b3730a1f29346933bb0f1e32f3743",
+  "lean_toolchain": "leanprover/lean4:v4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "clean_project_build": "PASS",
+  "public_axiom_audit": "PASS",
+  "audit_log_sha256": "793b06a665739c7f75f275dd55212022336ee1799adaab4e55efebd78cb853eb",
+  "build_log_sha256": "439a8312758e1643d6fda308b9d515cfae91631717a3bf42c036b7028eb7fd8b",
+  "public_declarations": 106,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_hashes": {
+    "HopfBell.lean": "e231772561065753d773a1e5d1aa67539e0d62f54925d98470ded276f35ce5ef",
+    "HopfBell/CHSH.lean": "6a546e4bd84c730ea4afa19eb0b61d3d7dacd0ca6a2ee711b5364f6cecefb4a5",
+    "HopfBell/ChernRigidity.lean": "c02d505a1ca79764815f16fc6911c791b600e1f423165ae1cc0613ca51e06add",
+    "HopfBell/FubiniStudy.lean": "a114acdc200b33faa3d103e683bacae6da02d09d6b9c14c8e6fa979c9c11c06f",
+    "HopfBell/Geometry.lean": "72f4acaa1ee7a5f22c01feff8b7366de01bd03ccbd97549e817e8c954003ee6b",
+    "HopfBell/GeometryFibers.lean": "81f62c163e032274e85c45b7b685672d668ecf93ae9251183297bf80d487e19e",
+    "HopfBell/LatitudeTransport.lean": "9fd1d6e61f66e1c5bac954efb5328e92de1117ea070d56ecf5b4f417fcb588d2",
+    "HopfBell/MainTheorems.lean": "a0fbf101cc101bf2d8c33108f8568e0a138163ea686d25e0a1dd3a0a048b29be",
+    "HopfBell/NoSignaling.lean": "60192714ea5137d5b6ac8b1f516c2310c85d355d815e587755a962d2f7b4eb5f",
+    "HopfBell/OperatorNorm.lean": "2a67928100339615ef79fa41bea197e8d5df78a06236f861cf40359427525fda",
+    "HopfBell/Pauli.lean": "9985601c53e0591bc41d155b643498f049765c6322f0de520d6c7107edcfc1ff",
+    "HopfBell/Phase.lean": "28c7dd6f330ee44f6ef2a6f75c3d39df8dc8f16c45c772ebedb36e19a9f2492e",
+    "HopfBell/Symmetry.lean": "70018243ae7dfc91f504ddeb2a3a99c06c8706acf6e1b175d82973681388236f"
+  }
+}

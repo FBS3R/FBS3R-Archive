@@ -1,0 +1,347 @@
+{
+  "status_evidence": "Clean Phase II build, fresh Phase I replay, public-declaration axiom audit; checked components only in partial rows.",
+  "claims": [
+    {
+      "id": "ALG-01",
+      "source_file": "source.tex",
+      "source_lines": "87–132,617–634",
+      "claim": "Singlet normalization, density expansion and tensor observable trace correlation",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Pauli.singlet_normalized",
+        "HopfBell.Pauli.singlet_outer_product",
+        "HopfBell.Pauli.density_trace",
+        "HopfBell.Pauli.density_pauli_expansion",
+        "HopfBell.Pauli.singlet_correlation",
+        "HopfBell.Pauli.singlet_bra_ket_correlation"
+      ],
+      "scope_or_gap": "Concrete complex matrices and binary product basis."
+    },
+    {
+      "id": "ALG-02",
+      "source_file": "source.tex",
+      "source_lines": "601–615,355–357",
+      "claim": "Pauli product, trace, commutators and unit observable spectrum",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Pauli.pauli_trace",
+        "HopfBell.Pauli.pauli_trace_mul",
+        "HopfBell.Pauli.pauli_square",
+        "HopfBell.Pauli.pauli_xy",
+        "HopfBell.Pauli.pauli_yz",
+        "HopfBell.Pauli.pauli_zx",
+        "HopfBell.Pauli.observable_hermitian",
+        "HopfBell.Pauli.observable_square",
+        "HopfBell.Pauli.observable_product",
+        "HopfBell.Pauli.observable_characteristic_det",
+        "HopfBell.Pauli.observable_dichotomic_spectrum"
+      ],
+      "scope_or_gap": "Full arbitrary-vector Pauli product and exact dichotomic characteristic determinant, with cyclic Pauli commutators."
+    },
+    {
+      "id": "ALG-03",
+      "source_file": "source.tex",
+      "source_lines": "105–110,187–190,570–573",
+      "claim": "Angle and minus-cosine form of singlet kernel",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Pauli.dot_bounds",
+        "HopfBell.singlet_equals_coordinate_flux"
+      ],
+      "scope_or_gap": "The integrated coordinate-phase identity uses arccos; this does not assert global holonomy."
+    },
+    {
+      "id": "TOP-01",
+      "source_file": "source.tex",
+      "source_lines": "134–154,479–487",
+      "claim": "Normalized spinor sphere, Bloch projection and phase invariance",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Geometry.hopf_norm_identity",
+        "HopfBell.Geometry.hopf_maps_unit_sphere",
+        "HopfBell.Geometry.hopf_phase_invariant",
+        "HopfBell.Geometry.section_projects",
+        "HopfBell.Geometry.hopf_fiber_iff",
+        "HopfBell.GlobalHopf.continuous_project",
+        "HopfBell.GlobalHopf.project_surjective",
+        "HopfBell.GlobalHopf.circle_fiber_iff"
+      ],
+      "scope_or_gap": "Continuous onto projection; equal-image spinors are exactly unit-circle orbits."
+    },
+    {
+      "id": "TOP-02",
+      "source_file": "source.tex",
+      "source_lines": "139–154",
+      "claim": "Projective identification, Hopf bundle topology and homotopy claims",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.GlobalHopf.project_quotient",
+        "HopfBell.GlobalHopf.north_circle_chart_projection",
+        "HopfBell.GlobalHopf.south_circle_chart_projection",
+        "HopfBell.GlobalHopf.compact_spinors",
+        "HopfBell.GlobalHopf.compact_directions",
+        "HopfBell.GlobalHopf.rayHomeomorph_mk",
+        "HopfBell.GlobalHopf.ray_equivalent_iff"
+      ],
+      "scope_or_gap": "Open quotient, compact total/base spaces, explicit north/south equivariant product homeomorphisms, and a homeomorphism of normalized phase-orbits to the base. Unverified: equivalence with a separately defined projective space, smooth manifold structure, simple connectedness and fundamental groups."
+    },
+    {
+      "id": "BER-01",
+      "source_file": "source.tex",
+      "source_lines": "156–175",
+      "claim": "Northern spinor section, connection and curvature",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.Geometry.section_normalized",
+        "HopfBell.Geometry.section_projects",
+        "HopfBell.Geometry.section_phi_derivatives",
+        "HopfBell.Geometry.section_theta_derivatives",
+        "HopfBell.Geometry.berry_on_phi",
+        "HopfBell.Geometry.berry_on_theta",
+        "HopfBell.Geometry.berry_derivative",
+        "HopfBell.BerryCharts.south_transition",
+        "HopfBell.BerryCharts.south_pullback_phi",
+        "HopfBell.BerryCharts.south_pullback_theta",
+        "HopfBell.BerryCharts.south_curvature",
+        "HopfBell.BerryCharts.gauge_shift",
+        "HopfBell.Geometry.berry_vertical_generator",
+        "HopfBell.Geometry.berry_constant_phase_invariant",
+        "HopfBell.Geometry.berry_horizontal_split"
+      ],
+      "scope_or_gap": "Both chart pullbacks and transitions checked, with common curvature coefficient. Abstract smooth-manifold connection object not constructed."
+    },
+    {
+      "id": "BER-02",
+      "source_file": "source.tex",
+      "source_lines": "343–354",
+      "claim": "Gauge covariance and invariance of closed holonomy",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.Geometry.berry_gauge_identity",
+        "HopfBell.Geometry.berry_gauge_unit",
+        "HopfBell.fluxPhase_period",
+        "HopfBell.ScalarTransport.scalarTransport_gauge",
+        "HopfBell.ScalarTransport.scalarTransport_gauge_winding",
+        "HopfBell.ScalarTransport.scalarTransport_unique"
+      ],
+      "scope_or_gap": "Local scalar ODE and gauge law with composition, reversal and integer-period invariance. No general patched holonomy or arbitrary-loop surface comparison."
+    },
+    {
+      "id": "CHERN-01",
+      "source_file": "source.tex",
+      "source_lines": "243–252,488–491,666–676",
+      "claim": "Normalized sphere curvature flux, first Chern class, charged bundle curvature",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.Geometry.polar_curvature_integral",
+        "HopfBell.Geometry.full_sphere_coordinate_flux",
+        "HopfBell.Geometry.normalized_coordinate_flux",
+        "HopfBell.Clutching.circleTransition_winding_iff",
+        "HopfBell.Clutching.coordinate_flux_eq_circle_winding",
+        "HopfBell.Clutching.north_curvature",
+        "HopfBell.Clutching.south_curvature"
+      ],
+      "scope_or_gap": "Circle transition winding is computed and equals normalized coordinate curvature flux. General cohomological first Chern class and tensor/dual bundle equivalences are not constructed."
+    },
+    {
+      "id": "LUNE-01",
+      "source_file": "source.tex",
+      "source_lines": "196–213,494–499,636–640",
+      "claim": "Bell-lune class, area and existence including endpoints",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.Geometry.lune_area",
+        "HopfBell.Geometry.bell_lune_area",
+        "HopfBell.equal_settings_phase",
+        "HopfBell.opposite_settings_phase",
+        "HopfBell.MeridianTransport.loop_closed",
+        "HopfBell.MeridianTransport.loop_continuous",
+        "HopfBell.MeridianTransport.oriented_area_jacobian",
+        "HopfBell.MeridianTransport.chart_interior_injective"
+      ],
+      "scope_or_gap": "Actual closed two-meridian path; oriented area pullback and injective interior parameter chart; not a canonical geometric loop selected from the measurement vectors."
+    },
+    {
+      "id": "HOL-01",
+      "source_file": "source.tex",
+      "source_lines": "176–181,210–232,568–587,636–640",
+      "claim": "Actual closed-loop connection holonomy and representation",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.Geometry.chart_rectangle_boundary_formula",
+        "HopfBell.Geometry.chart_rectangle_flux_formula",
+        "HopfBell.Geometry.chart_rectangle_stokes",
+        "HopfBell.Geometry.regularized_lune_boundary_limit",
+        "HopfBell.Geometry.regularized_lune_phase_limit",
+        "HopfBell.Geometry.regularized_bell_kernel_limit",
+        "HopfBell.singlet_equals_coordinate_flux",
+        "HopfBell.Geometry.latitude_closed",
+        "HopfBell.Geometry.latitude_horizontal_initial",
+        "HopfBell.Geometry.latitude_horizontal_derivative",
+        "HopfBell.Geometry.latitude_horizontal_kernel",
+        "HopfBell.MeridianTransport.loopLift_continuous",
+        "HopfBell.MeridianTransport.loopLift_horizontal",
+        "HopfBell.MeridianTransport.loop_projects",
+        "HopfBell.MeridianTransport.endpoint_multiplier",
+        "HopfBell.singlet_equals_meridian_endpoint",
+        "HopfBell.meridian_equal_settings",
+        "HopfBell.meridian_opposite_settings",
+        "HopfBell.meridian_horizontal_real",
+        "HopfBell.singlet_equals_horizontal_meridian",
+        "HopfBell.regularized_lune_converges_to_meridian"
+      ],
+      "scope_or_gap": "Actual continuous piecewise horizontal lift across the pole and exact inverse endpoint phase give the kernel for this path. Arbitrary-loop global Stokes and choice of spanning surface not formalized."
+    },
+    {
+      "id": "HOL-02",
+      "source_file": "source.tex",
+      "source_lines": "189–195,222–232,633–657",
+      "claim": "Scalar exponential identity and phase representative periodicity",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.fluxPhase_real",
+        "HopfBell.fluxPhase_lune_real",
+        "HopfBell.fluxPhase_period",
+        "HopfBell.unit_lune_real",
+        "HopfBell.Geometry.bell_flux_phase_real",
+        "HopfBell.quarter_angle_phase",
+        "HopfBell.half_angle_phase",
+        "HopfBell.three_quarter_angle_phase"
+      ],
+      "scope_or_gap": "Prescribed flux exponentials, not geometric holonomies."
+    },
+    {
+      "id": "RIG-01",
+      "source_file": "source.tex",
+      "source_lines": "254–332",
+      "claim": "Scalar integer-charge rigidity, all θ in closed interval",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.chern_charge_rigidity",
+        "HopfBell.chern_charge_rigidity_analytic",
+        "HopfBell.chern_charge_necessity_chebyshev",
+        "HopfBell.odd_charge_of_anticorrelation",
+        "HopfBell.charged_kernel_of_odd",
+        "HopfBell.meridian_endpoint_power_eq_flux",
+        "HopfBell.meridian_endpoint_power_rigidity"
+      ],
+      "scope_or_gap": "Both scalar proofs carry to integer powers of the inverse meridian endpoint. Full tensor-bundle construction is not inferred."
+    },
+    {
+      "id": "SYM-01",
+      "source_file": "source.tex",
+      "source_lines": "368–388",
+      "claim": "Diagonal singlet symmetry, total-spin annihilation and correlation rotation",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Pauli.diagonal_action_singlet",
+        "HopfBell.Pauli.singlet_invariant",
+        "HopfBell.Pauli.total_spin_annihilates",
+        "HopfBell.Symmetry.dot_rotational_invariance",
+        "HopfBell.Symmetry.scalar_SO3_invariance",
+        "HopfBell.Symmetry.relativeAngle_rotational_invariance",
+        "HopfBell.Symmetry.angle_function_rotational_invariance"
+      ],
+      "scope_or_gap": "Determinant-one matrix theorem includes SU(2); generator identity is componentwise, and scalar invariance does not identify rotated geometric loops."
+    },
+    {
+      "id": "SYM-02",
+      "source_file": "source.tex",
+      "source_lines": "382–391",
+      "claim": "Dynamical conservation interpretation",
+      "status": "OUTSIDE_FORMAL_SCOPE",
+      "lean_declarations": [],
+      "scope_or_gap": "Dynamics and invariance assumptions would have to be supplied."
+    },
+    {
+      "id": "PROB-01",
+      "source_file": "source.tex",
+      "source_lines": "501–522",
+      "claim": "Born joint probabilities, normalization, positivity and recovered correlation",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Pauli.measurementEffect_hermitian",
+        "HopfBell.Pauli.measurementEffect_idempotent",
+        "HopfBell.Pauli.measurementEffects_complete",
+        "HopfBell.Pauli.born_joint",
+        "HopfBell.Pauli.jointProbability_nonnegative",
+        "HopfBell.Pauli.probabilities_sum_one",
+        "HopfBell.Pauli.probability_correlation"
+      ],
+      "scope_or_gap": "Born trace as definition of probability, not a derivation of the Born rule."
+    },
+    {
+      "id": "PROB-02",
+      "source_file": "source.tex",
+      "source_lines": "386–406,510–520",
+      "claim": "Reduced states, zero local means and both marginal independence claims",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.Pauli.reduced_A",
+        "HopfBell.Pauli.reduced_B",
+        "HopfBell.Pauli.local_expectation_A",
+        "HopfBell.Pauli.local_expectation_B",
+        "HopfBell.Pauli.marginal_A",
+        "HopfBell.Pauli.marginal_B",
+        "HopfBell.Pauli.no_signaling_A",
+        "HopfBell.Pauli.no_signaling_B"
+      ],
+      "scope_or_gap": "Independence for the stated projective spin measurements."
+    },
+    {
+      "id": "CHSH-01",
+      "source_file": "source.tex",
+      "source_lines": "407–420",
+      "claim": "Operator square and operator-norm Tsirelson bound",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.CHSH.operator_square",
+        "HopfBell.CHSH.operator_tsirelson"
+      ],
+      "scope_or_gap": "The square identity holds for ring involutions with cross-wing commutation. The general norm bound holds for self-adjoint involutions in a nontrivial unital C*-ring with separate commuting subsystems."
+    },
+    {
+      "id": "CHSH-02",
+      "source_file": "source.tex",
+      "source_lines": "421–442,530–564,659–665",
+      "claim": "Singlet Tsirelson, maximizing settings, exact violation and Bell-local obstruction",
+      "status": "KERNEL_VERIFIED",
+      "lean_declarations": [
+        "HopfBell.CHSH.singlet_tsirelson",
+        "HopfBell.CHSH.maximizing_settings_unit",
+        "HopfBell.CHSH.maximizing_value",
+        "HopfBell.CHSH.maximizing_magnitude",
+        "HopfBell.CHSH.maximizing_violation",
+        "HopfBell.CHSH.deterministic_bound",
+        "HopfBell.CHSH.bell_local_bound",
+        "HopfBell.CHSH.no_local_factorization",
+        "HopfBell.CHSH.bell_local_stochastic_bound",
+        "HopfBell.CHSH.no_stochastic_local_factorization",
+        "HopfBell.phase_CHSH_witness",
+        "HopfBell.coordinate_flux_CHSH_bound"
+      ],
+      "scope_or_gap": "One common probability measure; integrable products of bounded conditional means. Transfer to the real coordinate-flux phase is verified; not a transfer to independently constructed global holonomy."
+    },
+    {
+      "id": "FS-01",
+      "source_file": "source.tex",
+      "source_lines": "444–461",
+      "claim": "Spinor overlap and Fubini–Study half angle",
+      "status": "PARTIALLY_FORMALIZED",
+      "lean_declarations": [
+        "HopfBell.FubiniStudy.overlap_norm_sq",
+        "HopfBell.FubiniStudy.fs_half_angle"
+      ],
+      "scope_or_gap": "Scalar distance formula in coordinates; no intrinsic metric on CP¹ constructed."
+    },
+    {
+      "id": "SCOPE-01",
+      "source_file": "source.tex",
+      "source_lines": "66–85,334–341,463–476,492,679–694",
+      "claim": "Interpretive limits, physical 2π rotation sentence and no new operational claims",
+      "status": "OUTSIDE_FORMAL_SCOPE",
+      "lean_declarations": [],
+      "scope_or_gap": "No new physical postulates, cosmology, Bell-local mechanism, topology-derived Born rule or universal encoding uniqueness; 2π rotation distinction in independent review."
+    }
+  ]
+}

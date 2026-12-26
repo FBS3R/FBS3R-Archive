@@ -1,0 +1,508 @@
+
+{
+  "task": {
+    "id": "PREECE_BATENIN_HOPF_BELL_LEAN4",
+    "mode": "execute",
+    "priority": "high",
+    "type": "formal_mathematical_verification",
+    "orchestrator": "DOT",
+    "agent_model": "Astra",
+    "execution_strategy": "parallel_formalization_with_independent_review",
+    "objective": "Produce a complete, reproducible, kernel-checked Lean 4 formalization of the mathematical content of the supplied preprint."
+  },
+  "source": {
+    "title": "A Hopf-Bundle Holonomy Representation of Spin-Singlet Bell Correlations",
+    "authors": [
+      "Andrei Preece",
+      "Boris Batenin"
+    ],
+    "date": "April 2026",
+    "file": "2026_04_30_A_Hopf_Bundle_Holonomy_Representation_of_Spin_Singlet_Bell_Correlations_PRA(1).tex",
+    "format": "LaTeX",
+    "authority": "primary_source",
+    "preserve_original": true,
+    "read_entire_source": true,
+    "include_appendices": true
+  },
+  "execution_environment": {
+    "language": "Lean 4",
+    "library": "mathlib4",
+    "build_system": "Lake",
+    "pin_toolchain": true,
+    "pin_mathlib_revision": true,
+    "verify_environment_before_execution": true,
+    "inspect_available_mathlib_definitions": true,
+    "use_actual_lean_compiler": true,
+    "use_actual_kernel_verification": true
+  },
+  "orchestration": {
+    "delegate_to_astra_agents": true,
+    "parallelize_independent_modules": true,
+    "resolve_dependencies_before_integration": true,
+    "require_independent_proof_review": true,
+    "iterate_on_compilation_errors": true,
+    "continue_independent_tasks_if_module_is_blocked": true,
+    "do_not_stop_after_generating_lean_code": true,
+    "do_not_stop_after_informal_review": true,
+    "completion_requires_actual_build_results": true
+  },
+  "formalization_policy": {
+    "preserve_source_definitions": true,
+    "preserve_theorem_quantifiers": true,
+    "preserve_hypotheses": true,
+    "preserve_orientation_conventions": true,
+    "preserve_scope_and_limitations": true,
+    "exact_symbolic_mathematics": true,
+    "numerical_checks_are_not_proofs": true,
+    "allow_sorry": false,
+    "allow_admit": false,
+    "allow_unverified_proof_placeholders": false,
+    "allow_custom_unproved_axioms": false,
+    "allow_circular_reasoning": false,
+    "allow_weakened_theorems_as_substitutes": false,
+    "allow_unreported_assumptions": false,
+    "allow_standard_lean_foundational_axioms": true,
+    "audit_transitive_axiom_dependencies": true,
+    "distinguish_conditional_from_unconditional_results": true,
+    "distinguish_mathematical_theorems_from_physical_interpretations": true,
+    "do_not_modify_the_preprint": true
+  },
+  "agents": [
+    {
+      "id": "ASTRA_00",
+      "role": "Source analysis and formal specification",
+      "tasks": [
+        "Parse the entire LaTeX manuscript.",
+        "Extract every definition, proposition, theorem, lemma, corollary and mathematical identity.",
+        "Assign stable identifiers to all mathematical claims.",
+        "Construct a theorem dependency graph.",
+        "Identify explicit and implicit hypotheses.",
+        "Classify mathematical statements, physical interpretations and scope restrictions.",
+        "Produce a source-to-Lean traceability matrix."
+      ],
+      "output": [
+        "SPECIFICATION.md",
+        "claims.json",
+        "dependency_graph.json"
+      ]
+    },
+    {
+      "id": "ASTRA_01",
+      "role": "Pauli algebra and spin-singlet formalization",
+      "module": "HopfBell/Pauli.lean",
+      "tasks": [
+        "Define the three Pauli matrices over complex numbers.",
+        "Prove the Pauli multiplication identities.",
+        "Prove the Pauli commutator identities.",
+        "Prove tracelessness and trace orthogonality.",
+        "Define spin observables for real unit vectors.",
+        "Prove the dot-product and cross-product multiplication identity.",
+        "Prove that spin observables have eigenvalues plus or minus one.",
+        "Define the normalized spin-singlet state.",
+        "Construct its density matrix.",
+        "Prove the explicit density-matrix representation.",
+        "Derive the singlet correlation directly from the tensor-product expectation value.",
+        "Prove E(a,b) = -dot(a,b) = -cos(theta)."
+      ],
+      "source_sections": [
+        "sec:standard",
+        "app:pauli",
+        "app:density"
+      ]
+    },
+    {
+      "id": "ASTRA_02",
+      "role": "Hopf bundle and spinor topology",
+      "module": "HopfBell/HopfGeometry.lean",
+      "tasks": [
+        "Define normalized complex two-component spinors.",
+        "Formalize the identification of normalized spinors with S3.",
+        "Define the U(1) phase action.",
+        "Define the Bloch projection through Pauli expectation values.",
+        "Prove that the Bloch projection takes values in S2.",
+        "Prove invariance under the phase action.",
+        "Prove surjectivity of the Bloch projection.",
+        "Prove that equal Bloch vectors correspond precisely to the same phase orbit.",
+        "Formalize the identification CP1 with S2.",
+        "Establish the principal U(1) bundle structure of the Hopf fibration.",
+        "Verify the stated compactness, connectedness, simple connectedness, boundary and fundamental-group properties."
+      ],
+      "source_sections": [
+        "sec:hopf"
+      ],
+      "requirement": "An algebraic map alone must not be reported as a complete formalization of the topological principal bundle."
+    },
+    {
+      "id": "ASTRA_03",
+      "role": "Berry connection, curvature and Chern number",
+      "module": "HopfBell/BerryConnection.lean",
+      "tasks": [
+        "Formalize the normalized northern-chart spinor section.",
+        "Derive the Berry connection from A = -i times the spinor inner product with its differential.",
+        "Prove A = (1 - cos(vartheta))/2 times dphi.",
+        "Derive the curvature F = dA.",
+        "Prove F = sin(vartheta)/2 times dvartheta wedge dphi.",
+        "Formalize chart domains and coordinate singularities.",
+        "Construct the required complementary chart and transition functions.",
+        "Verify compatibility of the local connection forms.",
+        "Prove the gauge transformation law A -> A + d(alpha).",
+        "Compute the curvature integral over S2.",
+        "Prove that the normalized curvature integral equals one.",
+        "Justify the identification of this integral with the first Chern number.",
+        "Formalize integer tensor powers and dual bundles with curvature F_q = qF."
+      ],
+      "source_sections": [
+        "sec:hopf",
+        "sec:gauge",
+        "subsec:chernrigidity",
+        "app:checks"
+      ],
+      "requirement": "Do not replace differential-geometric derivations with definitions that already encode their conclusions."
+    },
+    {
+      "id": "ASTRA_04",
+      "role": "Bell lune and holonomy representation",
+      "module": "HopfBell/Holonomy.lean",
+      "tasks": [
+        "Define theta as arccos of the scalar product of two unit measurement vectors.",
+        "Prove theta belongs to the closed interval [0, pi].",
+        "Formalize the oriented solid-angle equivalence modulo 4*pi.",
+        "Define the Bell-lune class using solid angle 2*(pi-theta).",
+        "Establish existence of a suitable loop representative.",
+        "Handle the degenerate cases theta = 0 and theta = pi.",
+        "Verify the area formula for a spherical lune.",
+        "Define closed-loop holonomy through the connection or parallel transport.",
+        "Derive the curvature-flux representation using an appropriate Stokes theorem or equivalent formal construction.",
+        "Prove U(Gamma) = exp(i*Omega(Gamma)/2).",
+        "Prove independence from the choice of solid-angle representative.",
+        "Prove gauge invariance of closed-loop holonomy.",
+        "Prove Re(exp(i*(pi-theta))) = -cos(theta).",
+        "Combine the geometric result with the independently derived singlet expectation value.",
+        "Prove perfect anticorrelation at equal settings.",
+        "Prove perfect correlation at opposite settings."
+      ],
+      "source_sections": [
+        "sec:holonomy",
+        "sec:gauge",
+        "sec:recipe",
+        "app:solidangle"
+      ],
+      "critical_constraint": "The phase identity alone is not sufficient to certify the geometric holonomy representation theorem."
+    },
+    {
+      "id": "ASTRA_05",
+      "role": "Chern-charge rigidity",
+      "module": "HopfBell/ChernRigidity.lean",
+      "priority": "critical",
+      "tasks": [
+        "Define the integer charge q in Int.",
+        "Define E_q(theta) = cos(q*(pi-theta)).",
+        "Derive the charged kernel from the charged holonomy.",
+        "Prove that exact agreement at theta = 0 implies odd q.",
+        "Prove the reduction to cos(q*theta) = cos(theta) for odd q.",
+        "Reduce signed integer charge to its absolute value.",
+        "Formalize the Chebyshev polynomial identity T_m(cos(theta)) = cos(m*theta).",
+        "Prove that cosine maps [0, pi] onto [-1, 1].",
+        "Prove that a real polynomial vanishing on a nonempty interval is identically zero.",
+        "Establish the degree and leading coefficient of T_m.",
+        "Exclude all odd absolute charges m >= 3.",
+        "Prove necessity and sufficiency of q = 1 or q = -1.",
+        "Provide a second independent analytic proof of the rigidity theorem.",
+        "Verify the distinction between charge-sign degeneracy and the positive orientation convention."
+      ],
+      "mandatory_theorem": {
+        "name": "chern_charge_rigidity",
+        "statement": "For every q in Int, (for every real theta in [0, pi], cos((q : Real)*(pi-theta)) = -cos(theta)) if and only if (q = 1 or q = -1).",
+        "proof_primary": "Chebyshev polynomial argument from the manuscript",
+        "proof_secondary": "Independent exact analytic argument",
+        "scope": "Restricted to the prescribed Hopf-bundle Bell-lune kernel."
+      },
+      "source_sections": [
+        "subsec:chernrigidity",
+        "thm:chernrigidity"
+      ]
+    },
+    {
+      "id": "ASTRA_06",
+      "role": "Rotational symmetry and conservation",
+      "module": "HopfBell/Symmetry.lean",
+      "tasks": [
+        "Formalize the diagonal SU(2) action on the singlet state.",
+        "Prove invariance of the singlet under U tensor U.",
+        "Prove that the total spin generators annihilate the singlet.",
+        "Prove invariance of the scalar product under SO(3).",
+        "Prove rotational invariance of the singlet correlation.",
+        "Prove rotational invariance of the holonomy kernel.",
+        "Separate the proved algebraic symmetry from any dynamical Noether conservation statement requiring additional hypotheses."
+      ],
+      "source_sections": [
+        "sec:noether"
+      ]
+    },
+    {
+      "id": "ASTRA_07",
+      "role": "Born probabilities and no-signaling",
+      "module": "HopfBell/NoSignaling.lean",
+      "tasks": [
+        "Define the two-valued measurement outcomes.",
+        "Define the spectral measurement projectors.",
+        "Derive the joint probabilities from the singlet density matrix and Born rule.",
+        "Prove P(alpha,beta|a,b) = (1-alpha*beta*dot(a,b))/4.",
+        "Prove nonnegativity of the probabilities.",
+        "Prove normalization of the joint distribution.",
+        "Prove both marginal distributions equal one half.",
+        "Prove independence of each marginal from the remote measurement setting.",
+        "Recover the singlet correlation from the joint probabilities.",
+        "Formalize the partial trace.",
+        "Prove both reduced density matrices equal I/2.",
+        "Prove vanishing local spin expectation values."
+      ],
+      "source_sections": [
+        "sec:bell",
+        "sec:probabilities"
+      ]
+    },
+    {
+      "id": "ASTRA_08",
+      "role": "CHSH obstruction and Tsirelson bound",
+      "module": "HopfBell/CHSH.lean",
+      "tasks": [
+        "Define the CHSH correlation expression.",
+        "Formalize deterministic Bell-local response functions with values in {-1,+1}.",
+        "Formalize a common normalized probability measure for hidden variables.",
+        "Prove the pointwise classical CHSH bound.",
+        "Derive the integrated Bell-local bound |S| <= 2.",
+        "Define the four coplanar settings used in the manuscript.",
+        "Prove that all four settings are unit vectors.",
+        "Compute the four correlations exactly.",
+        "Prove S = -2*sqrt(2).",
+        "Prove |S| = 2*sqrt(2) > 2.",
+        "Prove impossibility of Bell-local factorization for the singlet kernel.",
+        "Prove the Tsirelson bound for arbitrary unit-vector settings of the singlet kernel.",
+        "Verify any general operator-form Tsirelson statement appearing in the manuscript.",
+        "Transfer the verified CHSH results to the holonomy kernel using the representation theorem."
+      ],
+      "source_sections": [
+        "sec:bell",
+        "subsec:nolocalfactorization",
+        "app:checks"
+      ]
+    },
+    {
+      "id": "ASTRA_09",
+      "role": "Independent adversarial mathematical review",
+      "independent": true,
+      "tasks": [
+        "Review all formal theorem statements against the original manuscript.",
+        "Check that no theorem has been silently weakened.",
+        "Check that conclusions are not embedded in definitions or hypotheses.",
+        "Inspect quantifiers and boundary cases.",
+        "Inspect the distinction between abstract phase kernels and actual geometric holonomy.",
+        "Inspect Chern-number normalization and orientation conventions.",
+        "Inspect the relationship between local connection forms and global holonomy.",
+        "Inspect all Bell-locality and probability assumptions.",
+        "Detect circular dependencies.",
+        "Audit the transitive axiom dependencies of every central theorem.",
+        "Identify any mathematical statement not established by the formalization.",
+        "Reject unsupported claims of complete verification."
+      ],
+      "output": [
+        "INDEPENDENT_REVIEW.md",
+        "axiom_audit.txt",
+        "coverage_audit.json"
+      ]
+    },
+    {
+      "id": "ASTRA_10",
+      "role": "Integration and reproducibility",
+      "tasks": [
+        "Integrate all Lean modules into one Lake project.",
+        "Resolve namespace and dependency conflicts.",
+        "Compile the complete project.",
+        "Execute the Lean kernel checks.",
+        "Run the axiom audit on all public theorems.",
+        "Verify absence of sorry, admit and unproved custom axioms.",
+        "Repeat the build from a clean environment.",
+        "Generate the final verification report.",
+        "Package the complete reproducible project."
+      ]
+    }
+  ],
+  "integration": {
+    "project_name": "HopfBell",
+    "root_module": "HopfBell.lean",
+    "modules": [
+      "HopfBell/Pauli.lean",
+      "HopfBell/HopfGeometry.lean",
+      "HopfBell/BerryConnection.lean",
+      "HopfBell/Holonomy.lean",
+      "HopfBell/ChernRigidity.lean",
+      "HopfBell/Symmetry.lean",
+      "HopfBell/NoSignaling.lean",
+      "HopfBell/CHSH.lean",
+      "HopfBell/MainTheorems.lean"
+    ],
+    "dependency_order": [
+      "SourceSpecification",
+      "Pauli",
+      "HopfGeometry",
+      "BerryConnection",
+      "Holonomy",
+      "ChernRigidity",
+      "Symmetry",
+      "NoSignaling",
+      "CHSH",
+      "MainTheorems"
+    ],
+    "required_public_theorems": [
+      "singlet_correlation",
+      "hopf_projection_phase_invariance",
+      "hopf_fiber_characterization",
+      "berry_connection_formula",
+      "berry_curvature_formula",
+      "hopf_chern_number",
+      "bell_lune_exists",
+      "bell_lune_solid_angle",
+      "holonomy_solid_angle_formula",
+      "holonomy_gauge_invariance",
+      "holonomy_representation",
+      "charged_holonomy_kernel",
+      "chern_charge_rigidity",
+      "chern_charge_rigidity_independent",
+      "singlet_su2_invariance",
+      "singlet_total_spin_zero",
+      "correlation_rotation_invariance",
+      "born_joint_probability",
+      "singlet_reduced_state_left",
+      "singlet_reduced_state_right",
+      "no_signaling_left",
+      "no_signaling_right",
+      "bell_local_chsh_bound",
+      "singlet_tsirelson_bound",
+      "chsh_exact_violation",
+      "no_bell_local_factorization"
+    ]
+  },
+  "verification_protocol": {
+    "build_command": "lake build",
+    "require_zero_compilation_errors": true,
+    "require_zero_sorry_warnings": true,
+    "require_zero_unproved_custom_axioms": true,
+    "require_axiom_inspection": "#print axioms",
+    "require_clean_rebuild": true,
+    "require_source_claim_mapping": true,
+    "require_independent_review": true,
+    "require_exact_compiler_logs": true,
+    "require_environment_manifest": true,
+    "claim_statuses": [
+      "KERNEL_VERIFIED",
+      "CONDITIONALLY_VERIFIED",
+      "PARTIALLY_FORMALIZED",
+      "BLOCKED_BY_LIBRARY_GAP",
+      "NOT_FORMALIZED",
+      "OUTSIDE_FORMAL_SCOPE",
+      "FAILED"
+    ],
+    "success_condition": "Every mathematical claim within the declared formalization scope has a corresponding Lean theorem accepted by the kernel without unproved custom axioms or undisclosed additional hypotheses."
+  },
+  "failure_handling": {
+    "on_missing_mathlib_theorem": "Attempt to construct and prove the required auxiliary theorem.",
+    "on_missing_geometric_infrastructure": "Develop the minimal necessary formal infrastructure or report the precise unresolved dependency.",
+    "on_compilation_error": "Diagnose, repair and rebuild.",
+    "on_ambiguous_source_statement": "Record the ambiguity and preserve the original source.",
+    "on_mathematical_discrepancy": "Provide the exact source location, formal statement and mathematical explanation.",
+    "on_unavailable_lean_runtime": "Report the execution blocker. Never claim kernel verification without running Lean.",
+    "on_incomplete_geometric_formalization": "Retain verified algebraic and analytic results, but mark the complete geometric representation theorem as unverified or conditional.",
+    "never_fabricate_verification_results": true
+  },
+  "scientific_scope": {
+    "verify": [
+      "Standard spin-singlet correlation",
+      "Hopf-bundle holonomy representation",
+      "Berry connection and curvature",
+      "Unit Chern-number normalization",
+      "Restricted integer Chern-charge rigidity",
+      "Gauge invariance",
+      "Rotational symmetry",
+      "Born joint probabilities",
+      "No-signaling",
+      "Tsirelson bound",
+      "CHSH obstruction to Bell-local factorization"
+    ],
+    "do_not_claim": [
+      "Derivation of the Born rule from topology alone",
+      "A local hidden-variable model",
+      "A superluminal causal mechanism",
+      "Modification of quantum mechanics",
+      "New experimental predictions",
+      "Uniqueness over all geometric representations",
+      "Cosmological implications of the normalized spinor manifold"
+    ]
+  },
+  "deliverables": {
+    "language": "English",
+    "files": [
+      "lean-toolchain",
+      "lakefile.toml",
+      "lake-manifest.json",
+      "HopfBell.lean",
+      "HopfBell/",
+      "README.md",
+      "SPECIFICATION.md",
+      "claims.json",
+      "dependency_graph.json",
+      "TRACEABILITY.md",
+      "VERIFICATION_REPORT.md",
+      "INDEPENDENT_REVIEW.md",
+      "verification_manifest.json",
+      "coverage_audit.json",
+      "axiom_audit.txt",
+      "build.log"
+    ],
+    "archive": "Preece_Batenin_Hopf_Bell_Lean4_Verification.zip",
+    "include_complete_lean_sources": true,
+    "include_reproduction_instructions": true,
+    "include_verified_theorem_inventory": true,
+    "include_unresolved_dependencies": true,
+    "include_exact_source_revision_hash": true,
+    "include_lean_toolchain_version": true,
+    "include_mathlib_commit_hash": true
+  },
+  "final_report": {
+    "title": "Formal Verification in Lean 4 of A Hopf-Bundle Holonomy Representation of Spin-Singlet Bell Correlations",
+    "sections": [
+      "Executive verification summary",
+      "Formalization environment",
+      "Source theorem inventory",
+      "Definitions and mathematical dependencies",
+      "Kernel-verified theorems",
+      "Geometric formalization coverage",
+      "Chern-charge rigidity verification",
+      "Independent proof comparison",
+      "CHSH and no-signaling verification",
+      "Axiom dependency audit",
+      "Compilation and reproducibility results",
+      "Unresolved statements and limitations",
+      "Final verification status"
+    ],
+    "allowed_final_status": [
+      "FULLY_VERIFIED",
+      "PARTIALLY_VERIFIED",
+      "VERIFICATION_BLOCKED",
+      "VERIFICATION_FAILED"
+    ],
+    "require_evidence_for_final_status": true
+  },
+  "run": {
+    "start_immediately": true,
+    "execute_all_agents": true,
+    "perform_formalization": true,
+    "compile_and_verify": true,
+    "perform_independent_audit": true,
+    "generate_final_artifacts": true,
+    "return_complete_project": true,
+    "return_verification_report": true,
+    "return_reproducible_archive": true,
+    "return_plan_only": false
+  }
+}
